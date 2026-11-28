@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-11-28T13:37:39Z",
+ "generated_at": "2026-11-28T21:24:21Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2026-11-28",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3381,
-  "charges": 816,
+  "transactions_read": 3383,
+  "charges": 821,
   "stats": {
-   "status:posted": 2560,
+   "status:posted": 2565,
    "rail:rtp": 11,
    "rail:ach": 913,
    "rail:fee": 105,
    "rail:wire": 34,
    "status:failed": 809,
-   "rail:card": 1866,
+   "rail:card": 1868,
    "rail:other": 452,
-   "status:pending": 12
+   "status:pending": 9
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -198,11 +198,11 @@
   "2026-11": {
    "ADS_CARD": 364547.73,
    "DSP": 8500.0,
-   "KLV": 5905.0,
-   "MC": 9045.74,
+   "KLV": 6165.0,
+   "MC": 9285.74,
    "MT": 2801.26,
    "SBW": 3500.0,
-   "SHOP": 8376.6,
+   "SHOP": 8382.55,
    "SUP": 24326.32,
    "SW": 1433.43,
    "TAX": 2775.0,
@@ -303,11 +303,11 @@
   },
   "2026-11": {
    "DSP": 8500.0,
-   "KLV": 5905.0,
-   "MC": 8246.57,
+   "KLV": 6165.0,
+   "MC": 8486.57,
    "MT": 3114.02,
    "SBW": 3500.0,
-   "SHOP": 8376.6,
+   "SHOP": 8382.55,
    "SUP": 24326.32,
    "SW": 1433.43,
    "TAX": 2831.26,
@@ -365,10 +365,7 @@
    "MC": 82.5
   }
  },
- "pending": {
-  "SHOP": 5.95,
-  "MC": 240.0
- },
+ "pending": {},
  "charges": [
   {
    "d": "2026-04-02",
@@ -7580,6 +7577,46 @@
    "v": "Klaviyo",
    "l": "KLV",
    "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-11-28",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 240.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-11-28",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-11-28",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-11-28",
+   "v": "Shopify",
+   "l": "SHOP",
+   "a": 1.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-11-28",
+   "v": "Shopify",
+   "l": "SHOP",
+   "a": 4.95,
    "k": "card",
    "cy": "M"
   }
