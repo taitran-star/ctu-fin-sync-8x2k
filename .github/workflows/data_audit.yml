@@ -1,0 +1,79 @@
+name: Cattasaurus data audit (is the P&L data right?)
+
+# Layer 1 of the P&L checker: reads the files the sync workflows wrote, asks GitHub how those
+# workflows are doing, and writes data/data_audit.json for the dashboard. No business API is
+# called and no secret is used. Started by the ticker every 30 minutes (the cron below is only
+# a fallback - GitHub's own schedule is not reliable for this repo).
+on:
+  schedule:
+    - cron: "22,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit data/data_audit.json
+  actions: write    # read the runs of the sync workflows; start a sync again when its file is late
+
+concurrency:
+  group: data-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Sync to the latest main
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard origin/main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Audit the data files and the sync workflows
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/data_audit.py
+
+      - name: Start again the syncs whose file is late (the audit decides which, at most 4 per run)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY' > /tmp/heal.txt
+          import json
+          print("\n".join(json.load(open("data/data_audit.json")).get("heal") or []))
+          PY
+          while read -r f; do
+            [ -z "$f" ] && continue
+            busy=$(gh run list --workflow "$f" --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 1)
+            if [ "$busy" = "0" ]; then
+              if gh workflow run "$f" --ref main; then echo "started again: $f"; else echo "::warning::could not start $f"; fi
+            else
+              echo "already running or queued: $f"
+            fi
+          done < /tmp/heal.txt
+
+      - name: Commit the audit result
+        if: always()
+        run: |
+          git config user.name "cattasaurus-audit-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ ! -f data/data_audit.json ]; then echo "No audit file."; exit 0; fi
+          git add data/data_audit.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Data audit ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $i failed, retrying in 10s..."
+            sleep 10
+          done
+          echo "Could not push after 5 attempts." && exit 1
