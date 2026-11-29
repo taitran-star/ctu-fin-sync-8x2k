@@ -15,7 +15,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 45   # was 15 until 2026-11-29: the 63-day re-walk (2 API calls per subscription) outgrew it in peak season and every run was cancelled
+    timeout-minutes: 45   # a normal run takes about 3 minutes since loop-1.4 (per-subscription cache); the script itself stops fetching after 33 minutes and saves its progress, so this limit should never be what ends a run
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -40,10 +40,12 @@ jobs:
         run: python fetch_loop_subscriptions.py
 
       - name: Commit updated data file if changed
+        if: always()   # also after a failed fetch: the cache then still carries the progress that run made
         run: |
           git config user.name "cattasaurus-loop-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/loop_subscriptions.json
+          if [ -f data/loop_subscriptions_cache.json ]; then git add data/loop_subscriptions_cache.json; fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
