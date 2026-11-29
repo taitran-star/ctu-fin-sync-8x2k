@@ -113,3 +113,115 @@ jobs:
           cshape "C6 campaign · 45d · spend only"                                             "campaign_id,date_start,spend" "$RANGE_45"
           cshape "C7 campaign · 45d · spend,impressions,clicks,actions (old one-call)"       "campaign_id,campaign_name,date_start,spend,impressions,clicks,actions,action_values" "$RANGE_45"
           echo; echo "Done."
+
+      - name: D. Credit line - which fields can this token read? (amounts are never printed)
+        env:
+          TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.META_AD_ACCOUNT_ID }}
+          MANUAL_LIMIT: "1054905"   # meta_credit.limit in data/finance_inputs.json (already public)
+        run: |
+          echo "::add-mask::$TOKEN"
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.parse, urllib.request
+          TOKEN = os.environ["TOKEN"]; API = "v25.0"; MAN = float(os.environ["MANUAL_LIMIT"])
+          ACT = os.environ["ACCOUNT"]; ACT = ACT if ACT.startswith("act_") else "act_" + ACT
+
+          def get(path, fields):
+              url = f"https://graph.facebook.com/{API}/{path}?" + urllib.parse.urlencode({"fields": fields, "access_token": TOKEN})
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as r:
+                      return json.loads(r.read().decode())
+              except urllib.error.HTTPError as e:
+                  try:
+                      return json.loads(e.read().decode())
+                  except Exception:
+                      return {"error": {"message": f"HTTP {e.code}"}}
+              except Exception as e:   # never print the URL: it holds the token
+                  return {"error": {"message": type(e).__name__}}
+
+          def shape(v):   # the structure of an answer without any of its values
+              if isinstance(v, dict):
+                  return {k: shape(x) for k, x in v.items()}
+              if isinstance(v, list):
+                  return [shape(v[0])] if v else []
+              return type(v).__name__
+
+          def amount(v):
+              try:
+                  if isinstance(v, dict):
+                      if v.get("amount") is not None:
+                          return float(v["amount"])
+                      if v.get("amount_in_hundredths") is not None:
+                          return float(v["amount_in_hundredths"]) / 100
+                      return None
+                  return float(v)
+              except (TypeError, ValueError):
+                  return None
+
+          def err(d):
+              e = d.get("error") or {}
+              return f"ERROR code {e.get('code')} subcode {e.get('error_subcode')}: {str(e.get('message'))[:160]}"
+
+          def versus(label, v):
+              a = amount(v)
+              if a is None:
+                  print(f"   {label}: present, not an amount - shape {shape(v)}")
+              else:
+                  rel = "EQUAL to" if abs(a - MAN) < 1 else ("HIGHER than" if a > MAN else "LOWER than")
+                  print(f"   {label}: {rel} the manual limit - shape {shape(v)}")
+
+          print("=== D1 ad account fields, one at a time")
+          biz = None
+          for f in ("business", "funding_source_details", "extended_credit_invoice_group", "is_prepay_account", "spend_cap", "balance"):
+              d = get(ACT, f)
+              if "error" in d:
+                  print(f"   {f}: {err(d)}")
+              elif f not in d:
+                  print(f"   {f}: not returned")
+              elif f == "business":
+                  biz = (d[f] or {}).get("id"); print(f"   business: readable ({'id present' if biz else 'no id'})")
+              elif f == "is_prepay_account":
+                  print(f"   is_prepay_account: {d[f]}")
+              elif f == "spend_cap":
+                  print(f"   spend_cap: {'set' if (amount(d[f]) or 0) > 0 else 'none'}")
+              elif f == "funding_source_details":
+                  print(f"   funding_source_details: type {(d[f] or {}).get('type')} - shape {shape(d[f])}")
+              else:
+                  print(f"   {f}: readable - shape {shape(d[f])}")
+
+          print("=== D2 the business's credit lines (/BUSINESS/extendedcredits)")
+          if not biz:
+              print("   skipped: the ad account's business could not be read")
+          else:
+              fields = "id,credit_type,is_access_revoked,max_balance,online_max_balance,balance,credit_available"
+              d = get(f"{biz}/extendedcredits", fields)
+              if "error" in d:
+                  print("   all fields:", err(d))
+                  for f in fields.split(",")[1:]:
+                      x = get(f"{biz}/extendedcredits", f)
+                      print(f"   {f} alone:", err(x) if "error" in x else f"readable, {len(x.get('data') or [])} line(s)")
+              else:
+                  rows = d.get("data") or []
+                  print(f"   {len(rows)} credit line(s)")
+                  for i, r in enumerate(rows):
+                      print(f"   line {i + 1}: credit_type {r.get('credit_type')}, access revoked {r.get('is_access_revoked')}, fields {sorted(r)}")
+                      for f in ("max_balance", "online_max_balance"):
+                          if f in r:
+                              versus(f, r[f])
+                      for f in ("balance", "credit_available"):
+                          print(f"   {f}: {'present - shape ' + str(shape(r[f])) if f in r else 'not returned'}")
+
+          print("=== D3 billing threshold (/ACT/adspaymentcycle)")
+          d = get(f"{ACT}/adspaymentcycle", "threshold_amount,requested_threshold_amount,updated_time")
+          if "error" in d:
+              print("  ", err(d))
+          else:
+              rows = d.get("data") or []
+              print(f"   {len(rows)} row(s)")
+              for r in rows[:2]:
+                  print(f"   fields {sorted(r)}, updated {str(r.get('updated_time'))[:10]}")
+                  if "threshold_amount" in r:
+                      versus("threshold_amount", r["threshold_amount"])
+                      versus("threshold_amount / 100", (amount(r["threshold_amount"]) or 0) / 100)
+          print("Done. EQUAL / HIGHER / LOWER compare with the manual limit only; no amount is printed.")
+          PY
