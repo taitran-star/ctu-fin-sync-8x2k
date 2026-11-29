@@ -15,7 +15,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45   # was 15 until 2026-11-29: the 63-day re-walk (2 API calls per subscription) outgrew it in peak season and every run was cancelled
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
