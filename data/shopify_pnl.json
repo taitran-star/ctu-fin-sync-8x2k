@@ -60,8 +60,8 @@
         "sales": 71397.92
       },
       "email": {
-        "orders": 2342,
-        "sales": 277271.44
+        "orders": 2344,
+        "sales": 277478.44
       },
       "email_other": {
         "orders": 16,
@@ -368946,9 +368946,9 @@
       "net_sales": 50651.26,
       "orders": 457,
       "orders_cancelled": 5,
-      "orders_fulfilled": 435,
+      "orders_fulfilled": 436,
       "orders_paid": 457,
-      "orders_partially_fulfilled": 2,
+      "orders_partially_fulfilled": 1,
       "orders_placed": 457,
       "orders_refunded": 6,
       "payment_fee_types": {
@@ -370910,7 +370910,7 @@
       "net_sales": 71287.11,
       "orders": 637,
       "orders_cancelled": 2,
-      "orders_fulfilled": 309,
+      "orders_fulfilled": 310,
       "orders_paid": 637,
       "orders_partially_fulfilled": 12,
       "orders_placed": 637,
@@ -371686,7 +371686,7 @@
       "net_sales": 112408.53,
       "orders": 999,
       "orders_cancelled": 3,
-      "orders_fulfilled": 77,
+      "orders_fulfilled": 79,
       "orders_paid": 999,
       "orders_partially_fulfilled": 24,
       "orders_placed": 999,
@@ -371946,8 +371946,8 @@
           },
           "Email #1A: Scratching Furniture": {
             "medium": "email",
-            "orders": 27,
-            "sales": 2959.68
+            "orders": 28,
+            "sales": 3057.68
           },
           "Email #1B: Shy and anxious cats": {
             "medium": "email",
@@ -372033,8 +372033,8 @@
             "sales": 1231.0
           },
           "meta_paid": {
-            "orders": 401,
-            "sales": 44994.56
+            "orders": 402,
+            "sales": 45092.56
           },
           "organic_search": {
             "orders": 43,
@@ -372131,8 +372131,8 @@
             "sales": 306.0
           },
           "meta_paid>email": {
-            "orders": 68,
-            "sales": 7590.26
+            "orders": 69,
+            "sales": 7688.26
           },
           "meta_paid>google_ads": {
             "orders": 17,
@@ -372208,11 +372208,11 @@
             "sales": 2254.0
           },
           "email": {
-            "new": 104,
-            "orders": 122,
-            "paid_first": 73,
+            "new": 105,
+            "orders": 123,
+            "paid_first": 74,
             "returning": 18,
-            "sales": 13783.42
+            "sales": 13881.42
           },
           "google_ads": {
             "new": 86,
@@ -372294,7 +372294,7 @@
         },
         "no_journey": 0,
         "orders": 643,
-        "pending": 1
+        "pending": 0
       },
       "discounts": 67583.0,
       "fees_missing_orders": 100,
@@ -372637,54 +372637,87 @@
     },
     "2026-11-29": {
       "attribution": {
-        "email_detail": {},
-        "first_touch": {},
-        "journeys": {},
-        "last_touch": {},
+        "email_detail": {
+          "E45-2HOURS LEFT banner vs no banner": {
+            "medium": "email",
+            "orders": 1,
+            "sales": 109.0
+          }
+        },
+        "first_touch": {
+          "meta_paid": {
+            "orders": 1,
+            "sales": 109.0
+          }
+        },
+        "journeys": {
+          "meta_paid>email": {
+            "orders": 1,
+            "sales": 109.0
+          }
+        },
+        "last_touch": {
+          "email": {
+            "new": 1,
+            "orders": 1,
+            "paid_first": 1,
+            "returning": 0,
+            "sales": 109.0
+          }
+        },
         "no_journey": 0,
-        "orders": 1,
+        "orders": 2,
         "pending": 1
       },
-      "discounts": 149.0,
+      "discounts": 268.0,
       "fees_missing_orders": 0,
       "gateways": {
         "shopify_payments": {
-          "amount": 124.82,
-          "orders": 1
+          "amount": 313.02,
+          "orders": 2
         }
       },
-      "gross_sales": 258.0,
+      "gross_sales": 547.98,
       "markets": {
         "US": {
-          "discounts": 149.0,
-          "gross_sales": 258.0,
-          "orders": 1,
+          "discounts": 268.0,
+          "gross_sales": 547.98,
+          "orders": 2,
           "refunded_total": 0,
           "returns": 0,
           "sku_refund_units": {},
           "sku_sales": {
+            "PKBKBD-M-BG": 39.0,
             "PKCTCV-JMB-BL": 129.0,
-            "PKCTCV-JMB-SG": 129.0
+            "PKCTCV-JMB-LGR": 119.0,
+            "PKCTCV-JMB-RNG": 129.0,
+            "PKCTCV-JMB-SG": 129.0,
+            "RETURN-OFFSET": 2.98
           },
           "sku_units": {
+            "PKBKBD-M-BG": 1,
             "PKCTCV-JMB-BL": 1,
-            "PKCTCV-JMB-SG": 1
+            "PKCTCV-JMB-LGR": 1,
+            "PKCTCV-JMB-RNG": 1,
+            "PKCTCV-JMB-SG": 1,
+            "RETURN-OFFSET": 1
           }
         }
       },
-      "net_sales": 109.0,
-      "orders": 1,
+      "net_sales": 279.98,
+      "orders": 2,
       "orders_cancelled": 0,
       "orders_fulfilled": 0,
-      "orders_paid": 1,
-      "orders_partially_fulfilled": 0,
-      "orders_placed": 1,
+      "orders_paid": 2,
+      "orders_partially_fulfilled": 1,
+      "orders_placed": 2,
       "orders_refunded": 0,
       "payment_fee_types": {
+        "amazon_pay_base": 4.53,
         "domestic_card_not_present": 3.11
       },
-      "payment_fees": 3.11,
-      "payment_fees_orders": 1,
+      "payment_fees": 7.64,
+      "payment_fees_orders": 2,
       "refunded_shipping": 0,
       "refunded_tax": 0,
       "refunded_total": 0,
@@ -372692,53 +372725,61 @@
       "shipping": 4.99,
       "sku_refund_units": {},
       "sku_sales": {
+        "PKBKBD-M-BG": 39.0,
         "PKCTCV-JMB-BL": 129.0,
-        "PKCTCV-JMB-SG": 129.0
+        "PKCTCV-JMB-LGR": 119.0,
+        "PKCTCV-JMB-RNG": 129.0,
+        "PKCTCV-JMB-SG": 129.0,
+        "RETURN-OFFSET": 2.98
       },
       "sku_units": {
+        "PKBKBD-M-BG": 1,
         "PKCTCV-JMB-BL": 1,
-        "PKCTCV-JMB-SG": 1
+        "PKCTCV-JMB-LGR": 1,
+        "PKCTCV-JMB-RNG": 1,
+        "PKCTCV-JMB-SG": 1,
+        "RETURN-OFFSET": 1
       },
       "snowball_commission": 0,
       "snowball_commission_net": 0,
       "snowball_orders": 0,
       "snowball_revenue": 0,
       "snowball_reversals": 0,
-      "tax": 10.83,
-      "total_sales": 124.82
+      "tax": 28.05,
+      "total_sales": 313.02
     }
   },
-  "generated_at": "2026-11-29T08:07:20Z",
+  "generated_at": "2026-11-29T08:37:13Z",
   "meta": {
-    "api_cost_actual": 79155,
+    "api_cost_actual": 79156,
     "api_cost_requested_max": 442,
     "api_requests": 677,
     "auth_mode": "client_credentials",
     "counts": {
       "edit_additions_moved": 1575,
       "edit_lists_truncated": 0,
-      "fee_transactions": 15860,
+      "fee_transactions": 15861,
       "fees_missing_orders": 2834,
       "journeys_deferred": 1459,
       "journeys_missing": 0,
       "journeys_moments_truncated": 1,
       "journeys_no_session": 872,
-      "journeys_pending": 2,
-      "journeys_ready": 18073,
+      "journeys_pending": 1,
+      "journeys_ready": 18075,
       "journeys_resolved_by_moments": 1280,
       "journeys_unresolved": 0,
       "late_orders_scanned": 4439,
       "late_refund_orders": 140,
-      "line_items_counted": 39887,
+      "line_items_counted": 39891,
       "line_items_pages_failed": 0,
       "line_items_tips": 823,
       "line_items_truncated": 0,
       "line_items_without_sku": 805,
       "line_items_zero_qty": 0,
-      "orders_counted": 18075,
+      "orders_counted": 18076,
       "orders_edited": 1365,
       "orders_outside_window": 226,
-      "orders_seen": 22741,
+      "orders_seen": 22742,
       "orders_skipped_test": 0,
       "orders_skipped_voided": 1,
       "orders_with_shipping_discount": 70,
@@ -372778,9 +372819,9 @@
         "orders": 185
       },
       "shopify_payments": {
-        "amount": 2020190.68,
-        "fees": 48577.12,
-        "orders": 16372
+        "amount": 2020378.88,
+        "fees": 48581.65,
+        "orders": 16373
       }
     },
     "granted_scope": "read_all_orders,read_analytics,read_customers,read_orders,read_reports,read_shopify_payments_accounts,read_shopify_payments_payouts,read_shopify_payments_disputes",
@@ -372871,7 +372912,7 @@
       "orders_by_source": {
         "billing": 26,
         "none": 0,
-        "shipping": 18208
+        "shipping": 18209
       },
       "unknown_market": "XX",
       "window_totals": {
@@ -372883,9 +372924,9 @@
           "returns": 495.9
         },
         "US": {
-          "discounts": 1814124.81,
-          "gross_sales": 3855459.31,
-          "orders": 18024,
+          "discounts": 1814243.81,
+          "gross_sales": 3855749.29,
+          "orders": 18025,
           "refunded_total": 47470.03,
           "returns": 47981.0
         }
@@ -372905,7 +372946,7 @@
     "script_version": "2.2",
     "throttled_waits": 0,
     "warnings": [
-      "2 orders not attributed by Shopify yet (customerJourneySummary.ready=false, normal for the newest orders) - counted as pending, refetched next run",
+      "1 orders not attributed by Shopify yet (customerJourneySummary.ready=false, normal for the newest orders) - counted as pending, refetched next run",
       "51 orders carry the __snowball attribute but no 'Referral - SS - *' tag (Snowball rejected/untracked them) - not counted as referrals",
       "no rate known for Snowball program 'asher_fitfeline_partner' - using SNOWBALL_DEFAULT_RATE=0",
       "rate for Snowball program '10 % Commision + 20% Dis' inferred from its name (10%) - set SNOWBALL_PROGRAM_RATES to pin it",
@@ -373440,15 +373481,15 @@
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "discounts": 1515824.14,
+      "discounts": 1515943.14,
       "fees_missing_orders": 2299,
       "gateways": {},
-      "gross_sales": 3188142.9,
-      "net_sales": 1672318.76,
-      "orders": 14982,
+      "gross_sales": 3188432.88,
+      "net_sales": 1672489.74,
+      "orders": 14983,
       "payment_fee_types": {},
-      "payment_fees": 39864.53,
-      "payment_fees_orders": 12656,
+      "payment_fees": 39869.06,
+      "payment_fees_orders": 12657,
       "refunded_shipping": 542.41,
       "refunded_tax": 1910.22,
       "refunded_total": 37819.81,
@@ -373459,19 +373500,19 @@
       "snowball_orders": 511,
       "snowball_revenue": 64570.59,
       "snowball_reversals": 222.58,
-      "tax": 112860.12,
-      "total_sales": 1791014.0
+      "tax": 112877.34,
+      "total_sales": 1791202.2
     },
     "mtd": {
-      "discounts": 1456130.71,
+      "discounts": 1456249.71,
       "fees_missing_orders": 2203,
       "gateways": {},
-      "gross_sales": 3058459.38,
-      "net_sales": 1602328.67,
-      "orders": 14419,
+      "gross_sales": 3058749.36,
+      "net_sales": 1602499.65,
+      "orders": 14420,
       "payment_fee_types": {},
-      "payment_fees": 38256.43,
-      "payment_fees_orders": 12190,
+      "payment_fees": 38260.96,
+      "payment_fees_orders": 12191,
       "refunded_shipping": 536.43,
       "refunded_tax": 1746.74,
       "refunded_total": 34643.28,
@@ -373482,19 +373523,19 @@
       "snowball_orders": 485,
       "snowball_revenue": 61110.45,
       "snowball_reversals": 222.58,
-      "tax": 108250.6,
-      "total_sales": 1718395.29
+      "tax": 108267.82,
+      "total_sales": 1718583.49
     },
     "today": {
-      "discounts": 149.0,
+      "discounts": 268.0,
       "fees_missing_orders": 0,
       "gateways": {},
-      "gross_sales": 258.0,
-      "net_sales": 109.0,
-      "orders": 1,
+      "gross_sales": 547.98,
+      "net_sales": 279.98,
+      "orders": 2,
       "payment_fee_types": {},
-      "payment_fees": 3.11,
-      "payment_fees_orders": 1,
+      "payment_fees": 7.64,
+      "payment_fees_orders": 2,
       "refunded_shipping": 0,
       "refunded_tax": 0,
       "refunded_total": 0,
@@ -373505,8 +373546,8 @@
       "snowball_orders": 0,
       "snowball_revenue": 0,
       "snowball_reversals": 0,
-      "tax": 10.83,
-      "total_sales": 124.82
+      "tax": 28.05,
+      "total_sales": 313.02
     }
   },
   "window": {
