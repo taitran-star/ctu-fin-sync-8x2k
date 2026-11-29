@@ -214,6 +214,22 @@ FEE_MAP = {"mapped_orders": set(), "unmapped_orders": set(), "unmapped_amount": 
 ORDER_LINES = {}         # amazon-order-id -> [ {day, sku, qty, price, afn} ] from the All Orders report (Amazon.com, not cancelled)
 POSTED_UNITS = {}        # (order id, sku) -> units whose ShipmentEvent fees are posted
 SKU_STATS = {}           # sku -> {"units", "fba", "commission", "principal"} from posted ShipmentItemList (the real fee per SKU)
+# v2.9.1: who ships an order line. The All Orders flat file writes the `fulfillment-channel` column as
+# "Amazon" / "Merchant"; the Orders API writes "AFN" / "MFN". Both spellings are read here. (2.9 only knew
+# "MFN", so every merchant-fulfilled line counted as FBA and got an expected FBA fee it never pays.)
+FULFILMENT_FIELDS = ["ordered_units_mfn"]   # units on merchant-fulfilled (FBM) lines, Amazon.com channel, by order day
+DAILY_FIELDS += FULFILMENT_FIELDS
+FULFILMENT_COUNTS = {"raw_values": {}, "afn_units": 0, "mfn_units": 0, "unknown_units": 0}
+
+
+def fulfilment_of(raw):
+    """'afn' = Amazon ships the line (FBA), 'mfn' = the seller ships it (FBM), 'unknown' = value not recognised."""
+    v = (raw or "").strip().upper().replace("-", " ").replace("_", " ")
+    if v in ("AFN", "FBA") or v.startswith("AMAZON"):
+        return "afn"
+    if v in ("MFN", "FBM", "DEFAULT", "SELLER") or v.startswith("MERCHANT"):
+        return "mfn"
+    return "unknown"
 
 # ---------------------------------------------------------------- v2.8: per-SKU units + order funnel
 # These keys live INSIDE the daily rows next to the earlier fields but are deliberately kept out of
@@ -314,6 +330,7 @@ MARKET_NOT_SPLIT = {
     "ordered_fba_fulfillment_fees_pending": "expected fees priced with account-level SKU rates, not per market",
     "ordered_units_pending_fees": "belongs to the pending-fee model",
     "ordered_lines_pending_fees": "belongs to the pending-fee model",
+    "ordered_units_mfn": "fulfilment split of ordered_units (v2.9.1), kept at account level",
 }
 MARKET_COUNTS = {"report_names": {}, "finances_names": {}, "unmapped_names": {}, "currencies": {}}
 
@@ -1185,10 +1202,19 @@ def ingest_orders_report(tsv_text, daily, warnings, stats):
             SKU_COUNTS["report_lines_zero_qty"] += 1
         d["sku_sales"][skey] = d["sku_sales"].get(skey, 0.0) + _num(price_raw)
         mb["sku_sales"][skey] = mb["sku_sales"].get(skey, 0.0) + _num(price_raw)
+        # v2.9.1: who ships this line (fulfilment_of) - merchant-fulfilled units pay no FBA fee
+        ff_raw = (row.get("fulfillment-channel") or "").strip()
+        ff = fulfilment_of(ff_raw)
+        FULFILMENT_COUNTS["raw_values"][ff_raw or "(blank)"] = FULFILMENT_COUNTS["raw_values"].get(ff_raw or "(blank)", 0) + 1
+        FULFILMENT_COUNTS[ff + "_units"] += qty
+        if ff == "mfn":
+            add(d, "ordered_units_mfn", qty)
+        elif ff == "unknown":
+            warnings.add(f"orders report: fulfillment-channel value {ff_raw!r} not recognised - line treated as FBA")
         if order_id:
             ORDER_LINES.setdefault(order_id, []).append({
                 "day": day, "sku": (row.get("sku") or "").strip(), "qty": qty, "price": _num(price_raw),
-                "afn": (row.get("fulfillment-channel") or "").strip().upper() != "MFN",   # FBA unless merchant-fulfilled
+                "afn": ff != "mfn",   # FBA unless merchant-fulfilled
             })
         if order_id and seen_orders.get(order_id) != (day, "amz"):
             seen_orders[order_id] = (day, "amz")
@@ -1297,6 +1323,8 @@ def book_pending_fees(daily, today_key):
             rate = r["referral_rate"] if r else fallback_rate
             unit_price = ln["price"] / ln["qty"] if ln["qty"] else 0.0
             fba = pending_units * fba_unit if ln["afn"] else 0.0
+            if not ln["afn"]:
+                stats["units_mfn"] = stats.get("units_mfn", 0) + pending_units   # merchant-fulfilled: referral fee only
             ref = pending_units * unit_price * rate
             d = daily[ln["day"]]
             add(d, "ordered_fba_fulfillment_fees_pending", -round(fba, 2))   # same sign convention as the posted fees (negative = cost)
@@ -1460,12 +1488,20 @@ def main():
             "warnings": sorted(warnings),
             "schema": 5,   # 2 = other_fees + giftwrap_credits + diagnostics; 3 = ordered_* fields by order date; 4 = ordered_* fees + monthly storage; 5 = *_pending expected fees per SKU
                            # (kept at 5 in v2.8 / v2.9: the dashboard compares it numerically; the per-SKU / funnel / market keys are announced by schema_info)
-            "script_version": "2.9",   # 2.4 = All Orders report; 2.5 = history + backfill; 2.6 = fees by order date, FBA storage by month stored; 2.7 = pending fees priced per SKU; 2.8 = sku_units / sku_sales / sku_refund_units + order status counters per day; 2.9 = per-market split (daily[].markets)
+            "script_version": "2.9.1",   # 2.9.1 = fulfillment-channel read as Amazon/Merchant (FBM lines get no expected FBA fee) + ordered_units_mfn; 2.4 = All Orders report; 2.5 = history + backfill; 2.6 = fees by order date, FBA storage by month stored; 2.7 = pending fees priced per SKU; 2.8 = sku_units / sku_sales / sku_refund_units + order status counters per day; 2.9 = per-market split (daily[].markets)
             "schema_info": schema_info(daily),   # v2.8 (additive): first day carrying the per-SKU / funnel keys; v2.9: + markets_since
             "sku_counts": dict(SKU_COUNTS),      # v2.8: report lines / refund items read for them, and the ones without SKU or quantity
             "markets": market_meta(),            # v2.9: configured marketplaces, split / not-split fields, marketplace names + currencies seen
             "history": hist,
             "orders_report": orders_stats,
+            "fulfilment": {   # v2.9.1: what the fulfillment-channel column said this run
+                "raw_values": dict(sorted(FULFILMENT_COUNTS["raw_values"].items())),
+                "afn_units": FULFILMENT_COUNTS["afn_units"], "mfn_units": FULFILMENT_COUNTS["mfn_units"],
+                "unknown_units": FULFILMENT_COUNTS["unknown_units"],
+                "basis": "All Orders report, column fulfillment-channel per order line (Amazon.com channel, not cancelled, published range): "
+                         "Amazon / AFN = FBA; Merchant / MFN = merchant-fulfilled - no expected FBA fee, counted in daily ordered_units_mfn; "
+                         "a value that is not recognised is treated as FBA and listed in warnings",
+            },
             "sales_basis": {
                 "ordered": "ordered_* = All Orders report by purchase date (Seller Central / Sellerboard basis), Amazon.com channel, cancelled excluded",
                 "posted": "gross_sales / fees / refunds = Finances API by posted (ship) date",
