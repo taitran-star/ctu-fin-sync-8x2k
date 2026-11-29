@@ -20,11 +20,12 @@ secrets as fetch_shopify_pnl.py; LTV_SINCE (default 2023-01-01); OUTPUT_PATH (de
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 
 import fetch_shopify_pnl as base   # same auth + GraphQL client as the P&L sync
 
-SCRIPT_VERSION = "1.0"
+SCRIPT_VERSION = "1.1"   # 1.1 = long back-off when Shopify throttles ShopifyQL
 OUTPUT_PATH = os.environ.get("LTV_OUTPUT_PATH", "data/shopify_ltv.json")
 SINCE = os.environ.get("LTV_SINCE", "2023-01-01").strip() or "2023-01-01"
 
@@ -52,6 +53,24 @@ def run(client, ql):
     return out
 
 
+THROTTLE_WAITS = (20, 40, 60, 90, 120)   # seconds; ShopifyQL has its own rate limit - the shared client only waits ~2 s x 7
+
+
+def run_retry(client, ql):
+    """run() with a long back-off when Shopify throttles ShopifyQL (the GraphQL cost bucket is full at
+    that moment, so the shared client's short waits never clear it and it raised after ~14 seconds)."""
+    for i, wait in enumerate((0,) + THROTTLE_WAITS):
+        if wait:
+            log(f"ShopifyQL throttled - waiting {wait}s (retry {i}/{len(THROTTLE_WAITS)})")
+            time.sleep(wait)
+        try:
+            return run(client, ql)
+        except RuntimeError as e:
+            if "THROTTLED" not in str(e).upper() or i == len(THROTTLE_WAITS):
+                raise
+    raise RuntimeError("Exceeded THROTTLED retries")
+
+
 def num(v):
     try:
         return float(v or 0)
@@ -69,9 +88,9 @@ def main():
     client = base.Client(token)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     try:
-        all_c = run(client, f"FROM customers SHOW new_customer_records, total_amount_spent, total_number_of_orders GROUP BY month SINCE {SINCE} UNTIL today ORDER BY month ASC LIMIT 400")
-        rep_c = run(client, f"FROM customers SHOW new_customer_records, total_amount_spent WHERE number_of_orders >= 2 GROUP BY month SINCE {SINCE} UNTIL today ORDER BY month ASC LIMIT 400")
-        sales = run(client, f"FROM sales SHOW orders, gross_sales, discounts, net_sales, total_sales GROUP BY new_or_returning_customer TIMESERIES month SINCE {SINCE} UNTIL today ORDER BY month ASC LIMIT 1000")
+        all_c = run_retry(client, f"FROM customers SHOW new_customer_records, total_amount_spent, total_number_of_orders GROUP BY month SINCE {SINCE} UNTIL today ORDER BY month ASC LIMIT 400")
+        rep_c = run_retry(client, f"FROM customers SHOW new_customer_records, total_amount_spent WHERE number_of_orders >= 2 GROUP BY month SINCE {SINCE} UNTIL today ORDER BY month ASC LIMIT 400")
+        sales = run_retry(client, f"FROM sales SHOW orders, gross_sales, discounts, net_sales, total_sales GROUP BY new_or_returning_customer TIMESERIES month SINCE {SINCE} UNTIL today ORDER BY month ASC LIMIT 1000")
     except SystemExit:
         log("Shopify denied the ShopifyQL query (read_reports missing or not approved) - file left unchanged.")
         return 0
