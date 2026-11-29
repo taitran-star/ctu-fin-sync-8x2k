@@ -63,6 +63,13 @@ loop-1.4 - per-subscription cache (CACHE_PATH, default data/loop_subscriptions_c
   continues - a run can no longer lose its work to the workflow's time limit.
   Never published: a subscription list that came back cut short, or a run in which too many
   subscriptions could not be fetched. The run fails and the previous file stays.
+
+loop-1.4.1 - the day the window starts in is no longer overwritten
+  The window starts LOOKBACK_DAYS back from "now", in the middle of a day, so that day is only partly
+  inside it. Up to 1.4 its partial figures replaced the full ones on every run, and each day was worn
+  down to about zero while it left the window (found 2026-11-29: 56 of the 59 days older than the
+  window held 0-2 subscriptions against ~15 a day inside it). That day now keeps what the file
+  already has. Running once with a larger LOOKBACK_DAYS repairs the older days.
      SHOPIFY_SHOP / SHOPIFY_CLIENT_ID / SHOPIFY_CLIENT_SECRET (same secrets as the main Shopify P&L
      sync, read_orders/read_all_orders scope - reused here read-only for the recurring-revenue tag
      query; optional SHOPIFY_API_VERSION, default 2026-07). If absent, recurring_revenue_actual is
@@ -86,7 +93,7 @@ OUTPUT_PATH = os.environ.get("OUTPUT_PATH", "data/loop_subscriptions.json")
 TZ_NAME = os.environ.get("REPORT_TIMEZONE", "America/Los_Angeles")
 TZ = ZoneInfo(TZ_NAME)
 LOOKBACK_DAYS = int(os.environ.get("LOOKBACK_DAYS", "63"))
-SCRIPT_VERSION = "loop-1.4"
+SCRIPT_VERSION = "loop-1.4.1"
 CACHE_PATH = os.environ.get("CACHE_PATH", "data/loop_subscriptions_cache.json")
 CACHE_SCHEMA = 1
 TIME_BUDGET_SEC = float(os.environ.get("LOOP_TIME_BUDGET_MIN", "33")) * 60.0
@@ -712,6 +719,12 @@ def main():
             prev = json.load(open(OUTPUT_PATH, encoding="utf-8"))
         except Exception as e:  # noqa: BLE001
             log(f"previous file unreadable ({e}) - starting fresh")
+    # The day the window starts in is only partly inside it: keep the full figures the file already has.
+    edge_day = window_start.astimezone(TZ).date().isoformat()
+    edge_prev = (prev.get("daily") or {}).get(edge_day)
+    edge_kept = isinstance(edge_prev, dict) and edge_day in daily
+    if edge_kept:
+        daily[edge_day] = dict(edge_prev)
     mrr_status = "ok"
     if not active_complete:   # never publish a run-rate computed from a cut-short list
         if isinstance(prev.get("mrr_estimate"), dict):
@@ -758,6 +771,7 @@ def main():
             "customers_looked_up": len(customer_cache),
             "customer_lookup_failures": customer_lookup_failures,
             "mrr_status": mrr_status,
+            "edge_day_kept": edge_day if edge_kept else None,
             "cache": dict(stats, entries=len(cache), cold_start=cold_start, unresolved=unresolved,
                           run_seconds=int(time.monotonic() - t0)),
             "shopify_recurring_revenue": shopify_meta,
