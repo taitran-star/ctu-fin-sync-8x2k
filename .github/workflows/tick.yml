@@ -13,7 +13,7 @@ name: Cattasaurus sync ticker
 # ticker alive (a second one waits, and a newer pending run replaces an older pending one).
 #
 # Cadence (UTC)
-#   every tick (:07, :37)   amazon_pnl shopify_pnl meta_ads google_ads shipmonk paypal walmart tiktok_shop tiktok_ads (applovin: skipped, see TICK_SKIP)
+#   every tick (:07, :37)   amazon_pnl shopify_pnl meta_ads google_ads shipmonk paypal walmart tiktok_shop tiktok_ads data_audit (applovin: skipped, see TICK_SKIP)
 #   :07 every hour          amazon_storage klaviyo loop_subscriptions sellerboard_ads
 #   :07 even hours          reamaze        :07 hours divisible by 3   amazon_ads shopify_marketing        :07 hours divisible by 4   amazon_sns
 #   daily                   03:07 notion_lots  ·  06:37 cash  ·  13:37 slash
@@ -59,7 +59,7 @@ jobs:
         shell: bash
         run: |
           set -u
-          EVERY30="amazon_pnl.yml shopify_pnl.yml meta_ads.yml google_ads.yml shipmonk.yml paypal.yml walmart.yml tiktok_shop.yml tiktok_ads.yml applovin.yml"
+          EVERY30="amazon_pnl.yml shopify_pnl.yml meta_ads.yml google_ads.yml shipmonk.yml paypal.yml walmart.yml tiktok_shop.yml tiktok_ads.yml applovin.yml data_audit.yml"
           HOURLY="amazon_storage.yml klaviyo.yml loop_subscriptions.yml sellerboard_ads.yml"
           EVERY2H="reamaze.yml"
           EVERY3H="amazon_ads.yml shopify_marketing.yml"
