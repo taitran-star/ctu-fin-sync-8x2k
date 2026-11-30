@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T21:28:27Z",
+ "generated_at": "2026-11-30T13:37:58Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-11-29",
+  "to": "2026-11-30",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3395,
-  "charges": 826,
+  "transactions_read": 3410,
+  "charges": 832,
   "stats": {
-   "status:posted": 2572,
+   "status:posted": 2593,
    "rail:rtp": 11,
-   "rail:ach": 913,
+   "rail:ach": 917,
    "rail:fee": 105,
    "rail:wire": 34,
-   "status:failed": 813,
-   "rail:card": 1878,
-   "rail:other": 454,
-   "status:pending": 10
+   "status:failed": 816,
+   "rail:card": 1887,
+   "rail:other": 456,
+   "status:pending": 1
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -198,9 +198,9 @@
   "2026-11": {
    "ADS_CARD": 364547.73,
    "DSP": 8500.0,
-   "KLV": 6425.0,
-   "MC": 10006.49,
-   "MT": 2801.26,
+   "KLV": 6685.0,
+   "MC": 10746.49,
+   "MT": 2989.26,
    "SBW": 3500.0,
    "SHOP": 8382.55,
    "SUP": 24326.32,
@@ -303,9 +303,9 @@
   },
   "2026-11": {
    "DSP": 8500.0,
-   "KLV": 6425.0,
-   "MC": 9207.32,
-   "MT": 3114.02,
+   "KLV": 6685.0,
+   "MC": 9947.32,
+   "MT": 3302.02,
    "SBW": 3500.0,
    "SHOP": 8382.55,
    "SUP": 24326.32,
@@ -366,7 +366,7 @@
   }
  },
  "pending": {
-  "KLV": 130.0
+  "CRE": 239.0
  },
  "charges": [
   {
@@ -7656,9 +7656,57 @@
   },
   {
    "d": "2026-11-29",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 240.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-11-29",
    "v": "Klaviyo",
    "l": "KLV",
    "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-11-29",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-11-29",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-11-30",
+   "v": "AdSpy",
+   "l": "MT",
+   "a": 149.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-11-30",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 500.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-11-30",
+   "v": "Sellerboard",
+   "l": "MT",
+   "a": 39.0,
    "k": "card",
    "cy": "M"
   }
