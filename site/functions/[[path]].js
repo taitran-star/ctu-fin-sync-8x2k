@@ -66,6 +66,7 @@ const REPO_FILES = new Set([
   'shopify_payouts.json',        // V12.24: sao kê Shopify Payments theo ngày — phí thực tế (gồm Shop Pay Installments, chargeback)
   'amazon_settlements.json',     // V12.24.2: kỳ thanh toán Amazon + trạng thái chuyển tiền — tiền đang nằm ở Amazon (thẻ Phải trả)
   'nonrevenue_shipments.json',   // V12.24: hàng gửi không doanh thu (influencer, chiến dịch, gửi lại) theo ngày/SKU — giá vốn vào marketing
+  'data_audit.json',             // V12.25: kết quả máy kiểm dữ liệu (tools/data_audit.py, 30 phút/lần) — thẻ "Kiểm tra dữ liệu" ở tab Dữ liệu
 ]);
 const STATIC_FILES = new Set(['shipmonk_invoices.json', 'shipmonk_storage_daily.json', 'klaviyo_invoices.json']);   // in public/ (read by Claude's browser); amazon_ads.json now comes from the repo (sellerboard_ads.yml)
 const ALL_FILES = new Set([...REPO_FILES, ...STATIC_FILES]);
