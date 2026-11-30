@@ -34,7 +34,7 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "audit-1.0"
+VERSION = "audit-1.1"
 LA = ZoneInfo("America/Los_Angeles")
 AMAZON_STORE = "Cattasaurus - Amazon USA"
 
@@ -222,13 +222,17 @@ class Audit:
         sm = (self.load("shipmonk.json") or {}).get("daily") or {}
 
         # C1 Amazon sales (SP-API orders) against Sellerboard's own sales figure, day by day
+        # The last 4 days get a wider margin: Amazon drops cancelled orders from a day right away while Sellerboard's
+        # daily export catches up a day or more later (27-28/11/2026: 0.3-0.8% apart, then equal to the cent).
         rows, worst, tot_a, tot_b = [], None, 0.0, 0.0
-        for d in self.complete_days(14):
+        days14 = self.complete_days(14)
+        for d in days14:
             x, y = (a.get(d) or {}).get("ordered_sales"), (ads.get(d) or {}).get("amazon_sales_day")
             if not isinstance(x, (int, float)) or not isinstance(y, (int, float)) or not y:
                 continue
             diff = x - y
-            lvl = 0 if abs(diff) <= max(100, 0.0075 * y) else (1 if abs(diff) <= max(500, 0.03 * y) else 2)
+            ok_at, warn_at = ((max(500, 0.02 * y), max(1500, 0.05 * y)) if d in days14[-4:] else (max(100, 0.0075 * y), max(500, 0.03 * y)))
+            lvl = 0 if abs(diff) <= ok_at else (1 if abs(diff) <= warn_at else 2)
             rows.append((d, diff, lvl))
             tot_a, tot_b = tot_a + x, tot_b + y
             if worst is None or abs(diff) > abs(worst[1]):
@@ -514,5 +518,8 @@ def main():
 #   A.fresh.shopify_ltv                            2026-11-24  ShopifyQL throttled, file left unchanged for days
 #   E.meta_credit_limit                            2026-11-29  Meta raised the credit limit, the manual figure kept the alert on "urgent"
 #   E.dsp, E.amazon_ads_yesterday                  2026-11    sources that need a login on a computer
+# TUNING - false alarms that were corrected
+#   C.amazon_sales_vs_sellerboard  2026-11-30  audit-1.1: warned on a 0.82% gap two days after Black Friday (cancelled orders;
+#                                              Sellerboard's export lags) -> wider margin for the last 4 days only
 if __name__ == "__main__":
     sys.exit(main())
