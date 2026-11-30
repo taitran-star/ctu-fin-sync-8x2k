@@ -1,4 +1,4 @@
-// Cattasaurus P&L dashboard — built from the template by build_site.py (build 917586fa28).
+// Cattasaurus P&L dashboard — built from the template by build_site.py (build 5d8fc07a69).
 // Data arrives in window.__LIVE (see the loader in index.html); do not edit by hand, rebuild instead.
 
   // Brand icon set: 24px grid, 2px round strokes with a 16% tint fill (the mascot's line style); colour = currentColor.
@@ -2440,7 +2440,53 @@
   }
   function fmtLastIso(iso){ return iso ? iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4) : tv('no day yet', 'chưa có ngày nào'); }
 
+  // V12.25: data checks - tools/data_audit.py writes data/data_audit.json every 30 minutes (is each source fresh, do the
+  // sync scripts report problems, do independent sources agree, are the sync jobs healthy, which figures are still
+  // estimates or manual inputs). Everything is shown on the Data tab only. Outside it the single trace is a small dot on
+  // the "Data" tab when a check FAILS (a number is wrong / a source is dead) or the checker itself stopped running.
+  function renderAudit(){
+    const card = document.getElementById('auditCard');
+    const tab = document.querySelector('#mainTabs button[data-view="data"]');
+    if(tab) tab.removeAttribute('data-audit');
+    if(!card) return;
+    const A = window.__LIVE && window.__LIVE['data_audit'];
+    if(!A || !Array.isArray(A.checks) || !A.generated_at){ card.hidden = true; return; }
+    const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const L = o => esc(o ? (LANG==='vi' ? (o.vi || o.en) : (o.en || o.vi)) : '');
+    const at = new Date(A.generated_at), p2 = n => String(n).padStart(2, '0');
+    const when = p2(at.getHours()) + ':' + p2(at.getMinutes()) + ' ' + p2(at.getDate()) + '/' + p2(at.getMonth() + 1);
+    const stale = !(Date.now() - at.getTime() < 2 * 3600 * 1000);
+    const by = st => A.checks.filter(c => c && c.status === st);
+    const fail = by('fail'), warn = by('warn'), skip = by('skip'), info = by('info'), ok = by('ok');
+    if(tab && (fail.length || stale)) tab.setAttribute('data-audit', fail.length ? 'fail' : 'stale');
+    const row = (c, dot) => '<div class="audit-row"><span class="dot ' + dot + '"></span><div><b>' + L(c.title) + '</b>'
+      + (L(c.detail) ? '<div class="d">' + L(c.detail) + '</div>' : '')
+      + (c.affects ? '<div class="d">' + tv('Affects: ', 'Ảnh hưởng: ') + esc(c.affects) + '</div>' : '') + '</div></div>';
+    const list = (items, dot) => '<div class="audit-list">' + items.map(c => row(c, dot)).join('') + '</div>';
+    const block = (title, items, dot) => items.length ? '<div class="audit-h">' + title + ' (' + items.length + ')</div>' + list(items, dot) : '';
+    const fold = (title, items, dot) => items.length ? '<details class="audit-fold"><summary>' + title + ' (' + items.length + ')</summary>' + list(items, dot) + '</details>' : '';
+    const head = fail.length
+      ? '<span class="pill bad">' + fail.length + tv(' failed — a number is wrong or a source is dead', ' lỗi — có số sai hoặc nguồn đã chết') + '</span>'
+      : warn.length
+        ? '<span class="pill warn">' + warn.length + tv(' to look at', ' mục cần xem') + '</span>'
+        : '<span class="pill ok">' + tv('All checks passed', 'Mọi phép kiểm đều đạt') + '</span>';
+    document.getElementById('auditTitle').textContent = tv('Data checks', 'Kiểm tra dữ liệu');
+    document.getElementById('auditNote').textContent = tv(
+      'Runs by itself every 30 minutes: is each source fresh, do the sync scripts report a problem, do the sources agree with each other, are the sync jobs healthy, and which figures are still estimates or typed in by hand.',
+      'Tự chạy 30 phút một lần: nguồn có mới không, script đồng bộ có báo lỗi không, số giữa các nguồn có khớp nhau không, các job đồng bộ có khoẻ không, và số nào còn là ước tính hay nhập tay.');
+    document.getElementById('auditBody').innerHTML = '<div class="audit-sum">' + head
+      + '<span class="note" style="margin:0;">' + A.checks.length + tv(' checks · ', ' phép kiểm · ') + ok.length + tv(' passed · checked at ', ' đạt · kiểm lúc ') + when + '</span>'
+      + (stale ? '<span class="pill warn">' + tv('The checker has not run for over 2 hours — this may be out of date', 'Máy kiểm đã hơn 2 giờ chưa chạy lại — kết quả có thể đã cũ') + '</span>' : '') + '</div>'
+      + block(tv('Wrong, or a dead source', 'Sai, hoặc nguồn đã chết'), fail, 'c')
+      + block(tv('To look at', 'Cần xem'), warn, 'w')
+      + block(tv('Could not be checked this time', 'Lượt này không kiểm được'), skip, 'n')
+      + fold(tv('Estimates, manual inputs and known warnings', 'Ước tính, số nhập tay và cảnh báo đã biết'), info, 'n')
+      + fold(tv('Passed', 'Đạt'), ok, 'g');
+    card.hidden = false;
+  }
+
   function renderSources(){
+    renderAudit();
     const el = document.getElementById('healthGrid');
     if(!el) return;
     el.innerHTML = SOURCES.map(s=>{
