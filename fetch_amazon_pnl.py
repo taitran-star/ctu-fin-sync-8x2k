@@ -277,9 +277,66 @@ def schema_info(daily):
     sku_days = [day for day, row in daily.items() if isinstance(row, dict) and "sku_units" in row]
     status_days = [day for day, row in daily.items() if isinstance(row, dict) and "orders_placed" in row]
     market_days = [day for day, row in daily.items() if isinstance(row, dict) and MARKETS_KEY in row]   # v2.9
+    detail_days = [day for day, row in daily.items() if isinstance(row, dict) and "sku_detail" in row]   # v2.10
     return {"sku_units_since": min(sku_days) if sku_days else None,
             "statuses_since": min(status_days) if status_days else None,
-            "markets_since": min(market_days) if market_days else None}
+            "markets_since": min(market_days) if market_days else None,
+            "sku_detail_since": min(detail_days) if detail_days else None,
+            "sku_detail_days": len(detail_days)}
+
+
+# ---------------------------------------------------------------- v2.10: money per SKU, from each order line
+# daily[day]["sku_detail"][<sku>] = the parts of that day's totals that belong to the SKU, read from the order
+# line / shipment item / refund item itself - nothing is allocated. The dashboard's Product filter uses it.
+#   ref / fba / oth      posted ItemFeeList fees on the ORDER day (same sign and day as ordered_referral_fees /
+#                        ordered_fba_fulfillment_fees / ordered_other_fees; they sum to those fields)
+#   ref_p / fba_p / u_p  expected fees and units of the lines Amazon has not posted yet (sum to the *_pending fields)
+#   promo / ship         item + ship promotion discounts, shipping + gift wrap charged (sum to ordered_promotions /
+#                        ordered_shipping)
+#   mfn                  merchant-fulfilled units (sum to ordered_units_mfn)
+#   rfd / rff            refund charges and the fees Amazon returns with them, on the refund's posted day (sum to
+#                        refunds / refund_fee_adjustments)
+# Kept out of DAILY_FIELDS like the v2.8 keys. A day without the key (older script, or a run whose orders report
+# was incomplete) = unknown: the dashboard then falls back to the revenue share for that day.
+SKU_DETAIL_KEY = "sku_detail"
+SKU_DETAIL_FEE = {"referral_fees": "ref", "fba_fulfillment_fees": "fba", "other_fees": "oth"}
+SKU_DETAIL_SUMS = {"ref": "ordered_referral_fees", "fba": "ordered_fba_fulfillment_fees", "oth": "ordered_other_fees",
+                   "ref_p": "ordered_referral_fees_pending", "fba_p": "ordered_fba_fulfillment_fees_pending",
+                   "u_p": "ordered_units_pending_fees", "promo": "ordered_promotions", "ship": "ordered_shipping",
+                   "mfn": "ordered_units_mfn", "rfd": "refunds", "rff": "refund_fee_adjustments"}
+SKU_DETAIL_UNITS = ("u_p", "mfn")
+
+
+def sku_detail_add(d, sku, key, value):
+    """daily row `d` -> sku_detail[sku][key] += value (a zero is not stored)."""
+    if not value:
+        return
+    row = d.setdefault(SKU_DETAIL_KEY, {}).setdefault(sku_key(sku), {})
+    row[key] = row.get(key, 0) + value
+
+
+def finalise_sku_detail(daily, publish=True):
+    """Every published day carries the key: money rounded to cents, empty entries dropped. With publish=False
+    (the orders report did not complete, so the per-line data is short) the key is removed instead.
+    Returns, per key, the largest gap between a day's per-SKU sum and the day's own total (meta.sku_detail)."""
+    gaps = {}
+    for d in daily.values():
+        if not publish:
+            d.pop(SKU_DETAIL_KEY, None)
+            continue
+        det = d.setdefault(SKU_DETAIL_KEY, {})
+        for sku in list(det):
+            row = {k: (int(round(v)) if k in SKU_DETAIL_UNITS else round(v, 2)) for k, v in det[sku].items()}
+            row = {k: v for k, v in row.items() if v}
+            if row:
+                det[sku] = row
+            else:
+                del det[sku]
+        for key, field in SKU_DETAIL_SUMS.items():
+            gap = round(abs(sum(r.get(key, 0) for r in det.values()) - (d.get(field, 0) or 0)), 2)
+            if gap > gaps.get(key, 0):
+                gaps[key] = gap
+    return gaps
 
 
 # ---------------------------------------------------------------- v2.9: per-MARKET split of the daily row
@@ -744,6 +801,7 @@ def process_shipment_event(ev, daily, warnings):
                     target = d
                 add(target, "ordered_" + bucket, v)
                 madd(target, mkt, "ordered_" + bucket, v)
+                sku_detail_add(target, sku, SKU_DETAIL_FEE.get(bucket, "oth"), v)   # v2.10: the same fee on the item's SKU
             else:
                 add(d, "unclassified_other", v)
                 warnings.add(f"unclassified ItemFeeList type: {ftype}")
@@ -792,6 +850,7 @@ def process_refund_event(ev, daily, warnings):
             if bucket:
                 add(d, bucket, v)
                 madd(d, mkt, bucket, v)
+                sku_detail_add(d, item.get("SellerSKU"), "rfd", v)   # v2.10 (every refund charge type maps to `refunds`)
             elif ctype in TAX_CHARGE_TYPES:
                 pass
             else:
@@ -807,6 +866,7 @@ def process_refund_event(ev, daily, warnings):
                 madd(d, mkt, bucket, v)
                 add(d, "refund_fee_adjustments", v)   # order-date view: shown with the refund, on the refund day
                 madd(d, mkt, "refund_fee_adjustments", v)
+                sku_detail_add(d, item.get("SellerSKU"), "rff", v)   # v2.10
             else:
                 add(d, "unclassified_other", v)
                 warnings.add(f"unclassified refund fee type: {ftype}")
@@ -1202,6 +1262,9 @@ def ingest_orders_report(tsv_text, daily, warnings, stats):
             SKU_COUNTS["report_lines_zero_qty"] += 1
         d["sku_sales"][skey] = d["sku_sales"].get(skey, 0.0) + _num(price_raw)
         mb["sku_sales"][skey] = mb["sku_sales"].get(skey, 0.0) + _num(price_raw)
+        # v2.10: the line's own promotion discount and shipping charged (the amounts ordered_promotions / ordered_shipping add up)
+        sku_detail_add(d, skey, "promo", _num(row.get("item-promotion-discount")) + _num(row.get("ship-promotion-discount")))
+        sku_detail_add(d, skey, "ship", _num(row.get("shipping-price")) + _num(row.get("gift-wrap-price")))
         # v2.9.1: who ships this line (fulfilment_of) - merchant-fulfilled units pay no FBA fee
         ff_raw = (row.get("fulfillment-channel") or "").strip()
         ff = fulfilment_of(ff_raw)
@@ -1209,6 +1272,7 @@ def ingest_orders_report(tsv_text, daily, warnings, stats):
         FULFILMENT_COUNTS[ff + "_units"] += qty
         if ff == "mfn":
             add(d, "ordered_units_mfn", qty)
+            sku_detail_add(d, skey, "mfn", qty)   # v2.10
         elif ff == "unknown":
             warnings.add(f"orders report: fulfillment-channel value {ff_raw!r} not recognised - line treated as FBA")
         if order_id:
@@ -1331,6 +1395,9 @@ def book_pending_fees(daily, today_key):
             add(d, "ordered_referral_fees_pending", -round(ref, 2))
             add(d, "ordered_units_pending_fees", pending_units)
             add(d, "ordered_lines_pending_fees", 1)
+            sku_detail_add(d, ln["sku"], "fba_p", -round(fba, 2))   # v2.10: the same expected fees on the line's SKU
+            sku_detail_add(d, ln["sku"], "ref_p", -round(ref, 2))
+            sku_detail_add(d, ln["sku"], "u_p", pending_units)
             stats["lines"] += 1
             stats["units"] += pending_units
             stats["fba"] += fba
@@ -1447,6 +1514,11 @@ def main():
     finalise_sku_fields(daily)   # v2.8: every published day carries the per-SKU / funnel keys (empty when nothing happened)
     finalise_markets(daily)      # v2.9: every published day carries `markets` (a zero bucket per configured marketplace when idle)
     pending_stats, sku_rates = book_pending_fees(daily, today_key)
+    # v2.10: per-SKU money of every published day - only when the orders report (the per-line source) completed
+    sku_detail_ok = bool(orders_stats.get("enabled") and orders_stats.get("complete"))
+    sku_detail_gaps = finalise_sku_detail(daily, publish=sku_detail_ok)
+    log(f"Per-SKU detail: {'published' if sku_detail_ok else 'NOT published (orders report incomplete)'} for {len(daily)} days; "
+        f"largest gap to the day totals per key: {sku_detail_gaps or 'none'}")
     log(f"Pending fees (orders since {pending_stats['since']} not yet posted by Amazon): {pending_stats['orders']} orders / "
         f"{pending_stats['units']} units -> FBA {pending_stats['fba']:.2f} + referral {pending_stats['referral']:.2f} expected, "
         f"priced with {pending_stats['sku_rates']} SKU rates (fallback {pending_stats['fallback_fba_per_unit']}/unit, {pending_stats['fallback_referral_rate']*100:.1f}%)")
@@ -1488,7 +1560,7 @@ def main():
             "warnings": sorted(warnings),
             "schema": 5,   # 2 = other_fees + giftwrap_credits + diagnostics; 3 = ordered_* fields by order date; 4 = ordered_* fees + monthly storage; 5 = *_pending expected fees per SKU
                            # (kept at 5 in v2.8 / v2.9: the dashboard compares it numerically; the per-SKU / funnel / market keys are announced by schema_info)
-            "script_version": "2.9.1",   # 2.9.1 = fulfillment-channel read as Amazon/Merchant (FBM lines get no expected FBA fee) + ordered_units_mfn; 2.4 = All Orders report; 2.5 = history + backfill; 2.6 = fees by order date, FBA storage by month stored; 2.7 = pending fees priced per SKU; 2.8 = sku_units / sku_sales / sku_refund_units + order status counters per day; 2.9 = per-market split (daily[].markets)
+            "script_version": "2.10",   # 2.10 = sku_detail: fees, pending fees, promotions, shipping, refunds and merchant-fulfilled units per SKU from each order line; 2.9.1 = fulfillment-channel read as Amazon/Merchant (FBM lines get no expected FBA fee) + ordered_units_mfn; 2.4 = All Orders report; 2.5 = history + backfill; 2.6 = fees by order date, FBA storage by month stored; 2.7 = pending fees priced per SKU; 2.8 = sku_units / sku_sales / sku_refund_units + order status counters per day; 2.9 = per-market split (daily[].markets)
             "schema_info": schema_info(daily),   # v2.8 (additive): first day carrying the per-SKU / funnel keys; v2.9: + markets_since
             "sku_counts": dict(SKU_COUNTS),      # v2.8: report lines / refund items read for them, and the ones without SKU or quantity
             "markets": market_meta(),            # v2.9: configured marketplaces, split / not-split fields, marketplace names + currencies seen
@@ -1516,6 +1588,15 @@ def main():
                                                     "priced with the SKU's own posted fee per unit and referral rate (fallback: account averages); replaced by the real fee as Amazon posts it"),
             },
             "sku_fees": sku_rates,
+            "sku_detail": {   # v2.10
+                "published": sku_detail_ok, "days_this_run": len([1 for k in daily if fetched_start <= k <= fetched_end and "sku_detail" in daily[k]]),
+                "max_gap": sku_detail_gaps,
+                "keys": {"ref": "referral fee posted, order day", "fba": "FBA fulfilment fee posted, order day", "oth": "other item fees posted, order day",
+                         "ref_p": "expected referral fee, not posted yet", "fba_p": "expected FBA fee, not posted yet", "u_p": "units with expected fees",
+                         "promo": "promotion discounts of the lines", "ship": "shipping + gift wrap charged", "mfn": "merchant-fulfilled units",
+                         "rfd": "refund charges, refund day", "rff": "fees returned with refunds, refund day"},
+                "basis": "each value is read from the order line / shipment item / refund item of that SKU; per day they add up to the day fields named in the script (SKU_DETAIL_SUMS)",
+            },
             "diagnostics": diag.as_dict(),
         },
     }
