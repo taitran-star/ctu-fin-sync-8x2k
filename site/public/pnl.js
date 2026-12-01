@@ -1,4 +1,4 @@
-// Cattasaurus P&L dashboard — built from the template by build_site.py (build 5d8fc07a69).
+// Cattasaurus P&L dashboard — built from the template by build_site.py (build 913883f672).
 // Data arrives in window.__LIVE (see the loader in index.html); do not edit by hand, rebuild instead.
 
   // Brand icon set: 24px grid, 2px round strokes with a 16% tint fill (the mascot's line style); colour = currentColor.
@@ -44,7 +44,7 @@
     'rev.title':'Revenue, costs & profit', 'rev.daily':'Daily', 'rev.weekly':'Weekly', 'rev.monthly':'Monthly', 'rev.peak':'Peak', 'rev.bar':'Column chart', 'rev.line':'Line chart', 'stmt.compact':'Compact', 'stmt.full':'Detail', 'rev.note':'Best {day}: {best}', 'rev.caption':'Same figures as the P&L, by order date (Los Angeles). Net revenue = gross − discounts − refunds. Order costs = COGS (product cost, packaging, fulfillment, postage) + transaction fees. Marketing & ads = ads, affiliates, agency, creators. Operating costs = warehousing & logistics + G&A. Profit = EBITDA = net revenue − all of these. Click a legend item to hide or show it; the amounts next to it are the period totals.',
     'chan.title':'Sales channels', 'chan.note':'{total} across {n} channels', 'chan.avgDay':'Average day', 'chan.perOrder':'Revenue per order',
     'pl.title':'Product lines', 'pl.line':'Product line', 'pl.share':'Share', 'pl.vsPrior':'vs prior', 'pl.cover':'Days of cover', 'pl.dollar':'Where each $100 of net revenue goes',
-    'pl.note':'{n} lines on {ch}{cov}', 'pl.caption':'Revenue, fees and ads are allocated to a line by its share of gross sales in each channel; fulfillment by units. Days of cover = FBA fulfillable + ShipMonk available ÷ units sold per day (last 30 days). Lines come from data/products.json.',
+    'pl.note':'{n} lines on {ch}{cov}', 'pl.caption':'On Amazon each SKU carries its own fees, FBA fee, promotions and refunds from its order lines (days with per-SKU detail, about the last 45); ads - and everything on other channels or earlier days - are allocated by share of gross sales, fulfillment by units. Days of cover = FBA fulfillable + ShipMonk available ÷ units sold per day (last 30 days). Lines come from data/products.json.',
     'pl.realCost':'Product cost from FIFO receipt lots (data/cogs_lots.json) or data/cogs_skus.json for {n}/{of} SKUs; the rest is estimated.', 'pl.estCost':'Product cost is the estimate until data/cogs_skus.json is filled in.',
     'd.productCost':'Product cost', 'd.fulfillment':'Fulfillment', 'd.fees':'Marketplace & payment fees', 'd.marketing':'Marketing', 'd.opex':'Operating costs', 'd.keep':'EBITDA kept',
     'm.netRevenue':'Net revenue', 'm.orders':'Orders', 'm.adSpend':'Ad spend', 'm.units':'Units',
@@ -62,7 +62,7 @@
     'rev.title':'Doanh thu, chi phí & lợi nhuận', 'rev.daily':'Ngày', 'rev.weekly':'Tuần', 'rev.monthly':'Tháng', 'rev.peak':'Đỉnh', 'rev.bar':'Biểu đồ cột', 'rev.line':'Biểu đồ đường', 'stmt.compact':'Thu gọn', 'stmt.full':'Chi tiết', 'rev.note':'Cao nhất {day}: {best}', 'rev.caption':'Cùng số với báo cáo P&L, theo ngày đặt hàng (giờ Los Angeles). Doanh thu thuần = gộp − giảm giá − hoàn tiền. Chi phí đơn hàng = giá vốn COGS (sản phẩm, bao bì, fulfillment, cước) + phí giao dịch. Marketing & quảng cáo = quảng cáo, affiliate, agency, creator. Chi phí vận hành = kho bãi & logistics + G&A. Lợi nhuận = EBITDA = doanh thu thuần − tất cả các khoản trên. Bấm vào chú thích để ẩn/hiện từng cột; số cạnh chú thích là tổng cả kỳ.',
     'chan.title':'Kênh bán', 'chan.note':'{total} trên {n} kênh', 'chan.avgDay':'Trung bình mỗi ngày', 'chan.perOrder':'Doanh thu mỗi đơn',
     'pl.title':'Dòng sản phẩm', 'pl.line':'Dòng sản phẩm', 'pl.share':'Tỷ trọng', 'pl.vsPrior':'so kỳ trước', 'pl.cover':'Ngày còn hàng', 'pl.dollar':'Mỗi $100 doanh thu thuần đi đâu',
-    'pl.note':'{n} dòng trên {ch}{cov}', 'pl.caption':'Doanh thu, phí và quảng cáo phân bổ cho dòng theo tỷ trọng doanh thu gộp của từng kênh; fulfillment theo units. Ngày còn hàng = FBA bán được + ShipMonk sẵn bán ÷ units bán mỗi ngày (30 ngày gần nhất). Dòng sản phẩm lấy từ data/products.json.',
+    'pl.note':'{n} dòng trên {ch}{cov}', 'pl.caption':'Trên Amazon mỗi SKU mang phí, phí FBA, khuyến mãi và hoàn tiền của chính các dòng đơn của nó (các ngày có dữ liệu theo SKU, khoảng 45 ngày gần nhất); quảng cáo — và mọi khoản của kênh khác hay ngày cũ hơn — phân bổ theo tỷ trọng doanh thu gộp, fulfillment theo units. Ngày còn hàng = FBA bán được + ShipMonk sẵn bán ÷ units bán mỗi ngày (30 ngày gần nhất). Dòng sản phẩm lấy từ data/products.json.',
     'pl.realCost':'Giá vốn theo lô nhập FIFO (data/cogs_lots.json) hoặc data/cogs_skus.json cho {n}/{of} SKU; còn lại ước tính.', 'pl.estCost':'Giá vốn đang ước tính cho đến khi điền data/cogs_skus.json.',
     'd.productCost':'Giá vốn sản phẩm', 'd.fulfillment':'Fulfillment', 'd.fees':'Phí sàn & thanh toán', 'd.marketing':'Marketing', 'd.opex':'Chi phí hoạt động', 'd.keep':'EBITDA giữ lại',
     'm.netRevenue':'Doanh thu thuần', 'm.orders':'Đơn hàng', 'm.adSpend':'Chi quảng cáo', 'm.units':'Units',
@@ -95,7 +95,7 @@
     'f.bn.channel':'Channel: {ch}', 'f.bn.market':'Market: {m}', 'f.bn.product':'Product: {p}',
     'f.bn.alloc':'Every page shows only this selection. Shared costs (G&A, ShipMonk warehousing, D&A / interest / tax) are allocated by net-revenue share — {pct}% in this period — and marked “allocated”; company plans are not compared while filtering.',
     'f.bn.unknown':'{n} of {of} days in this period have no market / product split yet (synced before the split existed) and are excluded.',
-    'f.bn.productNote':'Walmart and TikTok Shop carry per-SKU data only from the day their syncs started recording it (October 2026); earlier days of those channels are excluded from product filters. Ads and fees are allocated to the product by its share of gross sales.',
+    'f.bn.productNote':'Walmart and TikTok Shop carry per-SKU data only from the day their syncs started recording it (October 2026); earlier days of those channels are excluded from product filters. On Amazon, a product\'s referral fee, FBA fee, promotions, shipping charged and refunds come from its own order lines (days synced by the Amazon sync 2.10+, about the last 45 days); ads, storage, account-level fees - and every fee on earlier days and on other channels - are allocated by its share of gross sales.',
     'f.bn.clear':'Clear filters',
   });
   Object.assign(L.vi, {
@@ -103,7 +103,7 @@
     'f.bn.channel':'Kênh: {ch}', 'f.bn.market':'Thị trường: {m}', 'f.bn.product':'Sản phẩm: {p}',
     'f.bn.alloc':'Mọi trang chỉ tính phần đang chọn. Chi phí chung (G&A, kho bãi ShipMonk, khấu hao / lãi vay / thuế) được phân bổ theo tỷ trọng doanh thu thuần — {pct}% trong kỳ này — và ghi “phân bổ”; kế hoạch tổng công ty không so sánh khi đang lọc.',
     'f.bn.unknown':'{n}/{of} ngày trong kỳ chưa có dữ liệu tách thị trường / sản phẩm (đồng bộ trước khi có) nên bị loại.',
-    'f.bn.productNote':'Walmart và TikTok Shop chỉ có dữ liệu theo SKU từ khi sync bắt đầu ghi (10/2026); những ngày trước đó của hai kênh này bị loại khi lọc sản phẩm. Quảng cáo và phí được phân bổ cho sản phẩm theo tỷ trọng doanh thu gộp.',
+    'f.bn.productNote':'Walmart và TikTok Shop chỉ có dữ liệu theo SKU từ khi sync bắt đầu ghi (10/2026); những ngày trước đó của hai kênh này bị loại khi lọc sản phẩm. Trên Amazon, phí referral, phí FBA, khuyến mãi, phí ship khách trả và hoàn tiền của sản phẩm lấy theo từng dòng đơn của chính nó (các ngày đã có dữ liệu từ sync Amazon 2.10, khoảng 45 ngày gần nhất); quảng cáo, lưu kho, phí cấp tài khoản — và mọi khoản phí của ngày cũ hơn hay của kênh khác — phân bổ theo tỷ trọng doanh thu gộp.',
     'f.bn.clear':'Bỏ lọc',
   });
   // ---------- V10 dictionary, part A: period picker, P&L statement tags and other strings reused across renderers ----------
@@ -854,6 +854,31 @@
     if(typeof o==='object'){ const out = {}; Object.keys(o).forEach(key=>{ out[key] = scaleDeep(o[key], f); }); return out; }
     return o;
   }
+  // V12.26 (owner 01/12/2026: "per order, not by share"). With a Product filter, what Amazon ties to an order line is
+  // read from the selection's own lines (sync 2.10 sku_detail): referral / FBA / other item fees, the expected fees of
+  // lines not posted yet, promotions, shipping charged, refunds and the fees returned with them. What has no order line
+  // (service fees, storage, adjustments, ads, DSP) keeps the day's revenue share. A day without sku_detail (older sync,
+  // or a market filter, which the detail does not split) keeps the share for everything, as before.
+  function amazonSelExact(r){
+    if(FILTER.product==='all' || FILTER.market!=='all' || !CH_MASK.amazon) return null;
+    const ar = r.amazonReal, sd = r.sku && r.sku.amazon, det = sd && sd.detail;
+    if(!ar || !ar.feeBasisOrdered || !ar.orderBasis || !det) return null;
+    const o = {ref:0, fba:0, oth:0, refP:0, fbaP:0, uP:0, promo:0, ship:0, mfn:0, rfd:0, rff:0, mfnAll:0, units:0, any:false};
+    Object.keys(det).forEach(s=>{ const v = det[s]||{}; o.mfnAll += +v.mfn||0; if(!plHas(productLineOf(s))) return; o.any = true;
+      o.ref += +v.ref||0; o.fba += +v.fba||0; o.oth += +v.oth||0; o.refP += +v.ref_p||0; o.fbaP += +v.fba_p||0; o.uP += +v.u_p||0;
+      o.promo += +v.promo||0; o.ship += +v.ship||0; o.mfn += +v.mfn||0; o.rfd += +v.rfd||0; o.rff += +v.rff||0; });
+    Object.entries(sd.units||{}).forEach(([s,v])=>{ if(plHas(productLineOf(s))) o.units += +v||0; });
+    return (o.any || o.units>0) ? o : null;
+  }
+  // per SKU over the given days (all of them carry sku_detail): marketplace fees (referral + other item fees, net of the
+  // fees returned on refunds), FBA fee, merchant-fulfilled units, promotions, refunds - positive numbers = cost
+  function amazonSkuExact(rowsRaw){
+    const out = {};
+    rowsRaw.forEach(r=>{ const det = r.sku && r.sku.amazon && r.sku.amazon.detail; if(!det) return;
+      Object.keys(det).forEach(s=>{ if(!plHas(productLineOf(s))) return; const v = det[s]||{}, o = out[s] = out[s] || {fees:0, fba:0, mfn:0, promo:0, refund:0};
+        o.fees -= (+v.ref||0) + (+v.ref_p||0) + (+v.oth||0) + (+v.rff||0); o.fba -= (+v.fba||0) + (+v.fba_p||0); o.mfn += +v.mfn||0; o.promo += +v.promo||0; o.refund -= (+v.rfd||0); }); });
+    return out;
+  }
   function maskRow(r){
     if(!maskPartial()) return r;
     const c = _maskCache.get(r); if(c && c.ver===_maskVer) return c.row;
@@ -866,6 +891,15 @@
     AD_KEYS.forEach(k=>{ const f = F[AD_CHANNEL[k]]; m.ads[k] = r.ads[k]*f; m.adsAttr[k] = r.adsAttr[k]*f; });
     const sc = (obj, f) => (obj===null || obj===undefined) ? obj : (f>=1 ? obj : (f<=0 ? null : scaleDeep(obj, f)));
     m.amazonReal = sc(r.amazonReal, F.amazon); m.amazonAdsReal = sc(r.amazonAdsReal, F.amazon); m.dspReal = sc(r.dspReal, F.amazon);
+    const ax = amazonSelExact(r);   // V12.26: the selection's own order lines replace the share for what Amazon ties to a line
+    if(ax){
+      const ar = Object.assign({}, m.amazonReal || scaleDeep(r.amazonReal, 0));   // no sales of the selection today (share 0) but a refund of it can still post today
+      ar.referralFees = -(ax.ref + ax.refP); ar.fbaFees = -(ax.fba + ax.fbaP);
+      ar.refEst = -ax.refP; ar.fbaEst = -ax.fbaP; ar.pendUnits = ax.uP; ar.feeEstimated = (ar.refEst + ar.fbaEst) > 0.005;
+      ar.refundFeeAdj = ax.rff; ar.otherFees = -ax.oth - ax.rff; ar.shipping = ax.ship; ar.orderedUnits = ax.units; ar.skuExact = true;
+      m.amazonReal = ar; m.discounts.amazon = ax.promo; m.refunds.amazon = -ax.rfd;
+      m._amzMfn = ax.mfnAll>0 ? ax.mfn/ax.mfnAll : null;   // share of the day's merchant-fulfilled units: the key for the Amazon FBM store at ShipMonk
+    }
     ['shopifyReal','paypalReal','snowballReal','shopifyAttr','klaviyoReal','klaviyoCost','loopReal','metaReal','googleReal','applovinReal'].forEach(key=>{ m[key] = sc(r[key], F.shopify); });
     m.tiktokReal = sc(r.tiktokReal, F.tiktok); m.tiktokAdsReal = sc(r.tiktokAdsReal, F.tiktok);
     m.walmartReal = sc(r.walmartReal, F.walmart);
@@ -875,7 +909,7 @@
       const bs = r.shipmonkReal.byStore || {}, stores = Object.keys(bs);
       if(stores.length){
         const keep = {}; let orders=0, units=0, shipping=0, packaging=0, pickPack=0, total=0;
-        stores.forEach(k=>{ const f = F[storeChannel(k)]; if(f<=0) return; const v = f>=1 ? bs[k] : scaleDeep(bs[k], f); keep[k] = v; orders += v.orders||0; units += v.units||0; shipping += v.shipping_cost||0; packaging += v.packaging_cost||0; pickPack += v.pick_pack_cost||0; total += v.total_cost||0; });
+        stores.forEach(k=>{ let f = F[storeChannel(k)]; if(storeChannel(k)==='amazon' && typeof m._amzMfn==='number') f = Math.min(1, Math.max(0, m._amzMfn));   /* V12.26 */ if(f<=0) return; const v = f>=1 ? bs[k] : scaleDeep(bs[k], f); keep[k] = v; orders += v.orders||0; units += v.units||0; shipping += v.shipping_cost||0; packaging += v.packaging_cost||0; pickPack += v.pick_pack_cost||0; total += v.total_cost||0; });
         const f = r.shipmonkReal.orders>0 ? orders/r.shipmonkReal.orders : 0, sx = x => (x||0)*f;
         m.shipmonkReal = Object.assign({}, r.shipmonkReal, {orders, units, shipping, packaging, pickPack, total, byStore: keep, shipped: sx(r.shipmonkReal.shipped), unshipped: sx(r.shipmonkReal.unshipped), onhold: sx(r.shipmonkReal.onhold), missing: sx(r.shipmonkReal.missing), packages: sx(r.shipmonkReal.packages), packagingUnits: sx(r.shipmonkReal.packagingUnits), packagingItems: r.shipmonkReal.packagingItems ? scaleDeep(r.shipmonkReal.packagingItems, f) : null, boxShare: f});
       } else m.shipmonkReal = F.shopify>=1 ? r.shipmonkReal : (F.shopify<=0 ? Object.assign({}, r.shipmonkReal, {orders:0, units:0, shipping:0, packaging:0, pickPack:0, total:0, shipped:0, unshipped:0, onhold:0, missing:0, packages:0, packagingUnits:0, packagingItems:null, boxShare:0}) : Object.assign(scaleDeep(r.shipmonkReal, F.shopify), {boxShare: F.shopify}));
@@ -888,7 +922,7 @@
       m.sku = {};
       CH_KEYS.forEach(k=>{ const d = r.sku[k]; if(!d || F[k]<=0) return; let src = d;
         if(FILTER.market!=='all'){ const mk2 = (r.markets && r.markets[k]) || {}, acc = {units:{}, sales:{}, refunds:{}}; const addTo = (o, from) => Object.entries(from||{}).forEach(([s,v])=>{ o[s] = (o[s]||0) + (+v||0); }); Object.keys(mk2).forEach(cc=>{ if(!mkHas(cc)) return; const b = mk2[cc]; addTo(acc.units, b.sku_units); addTo(acc.sales, b.sku_sales); addTo(acc.refunds, b.sku_refund_units); }); src = acc; }   // V12.7: several markets
-        if(FILTER.product!=='all'){ const pick = o => { const out = {}; Object.entries(o||{}).forEach(([s,v])=>{ if(plHas(productLineOf(s))) out[s] = v; }); return out; }; src = {units: pick(src.units), sales: pick(src.sales), refunds: pick(src.refunds)}; }
+        if(FILTER.product!=='all'){ const pick = o => { const out = {}; Object.entries(o||{}).forEach(([s,v])=>{ if(plHas(productLineOf(s))) out[s] = v; }); return out; }; src = {units: pick(src.units), sales: pick(src.sales), refunds: pick(src.refunds), detail: src.detail ? pick(src.detail) : null}; }
         m.sku[k] = src; });
     }
     if(r.funnel){ m.funnel = {}; CH_KEYS.forEach(k=>{ const f = r.funnel[k]; if(!f || F[k]<=0) return; m.funnel[k] = F[k]>=1 ? f : scaleDeep(f, F[k]); }); }
@@ -3223,24 +3257,43 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     const sa = skuAggregate(rows);
     const keys = SKU_CH.filter(k=> CH_MASK[k] && sa[k].days>0);
     const items = {}; let chCm = 0, covMin = 1e9, realCost = 0, allSkus = 0;
-    keys.forEach(k=>{
-      const o = sa[k]; covMin = Math.min(covMin, o.days);
-      const rk = rows.filter(r=> r.sku && r.sku[k]);
+    const seen = {};
+    // V12.26: one pass per set of days. `exact` (Amazon days that carry sku_detail, sync 2.10) gives every SKU its own
+    // marketplace fees, FBA fee, promotions and refunds from its order lines; only what has no SKU is shared - the rest of
+    // the channel's fees (adjustments) and ads by share of gross sales, the FBM store's ShipMonk cost by merchant-fulfilled units.
+    const part = (k, rk, exact) => {
+      if(!rk.length) return;
+      const o = skuAggregate(rk)[k];
       const ak = aggregate(rk), ck = channelEcon(ak)[k]; chCm += ck.cm;
-      const skus = [...new Set(Object.keys(o.units).concat(Object.keys(o.sales)))];
-      const fc = fifoSkuCosts(rows, k);   // V11: FIFO cost per SKU over the same (masked) days
+      const skus = [...new Set(Object.keys(o.units).concat(Object.keys(o.sales)).concat(exact ? Object.keys(exact) : []))];
+      const fc = fifoSkuCosts(rk, k);   // V11: FIFO cost per SKU over the same (masked) days
       const G = sum(skus.map(x=>o.sales[x]||0)), U = sum(skus.map(x=>o.units[x]||0));
       const rw = {}; let RW = 0; skus.forEach(x=>{ const u = o.units[x]||0, g = o.sales[x]||0; rw[x] = u>0 ? (o.refunds[x]||0)*(g/u) : 0; RW += rw[x]; });
+      let feeX = 0, fbaX = 0, mfnX = 0;
+      if(exact) skus.forEach(x=>{ const e = exact[x]; if(e){ feeX += e.fees; fbaX += e.fba; mfnX += e.mfn; } });
       skus.forEach(x=>{
         const g = G>0 ? (o.sales[x]||0)/G : 0, us = U>0 ? (o.units[x]||0)/U : 0, rs = RW>0 ? rw[x]/RW : g;
         const units = o.units[x]||0, cost = skuCost(x);
-        const gross = ak.gross[k]*g, disc = ak.discountBy[k]*g, ref = ak.refund[k]*rs, net = gross - disc - ref;
+        const e = exact ? (exact[x] || {fees:0, fba:0, mfn:0, promo:0, refund:0}) : null;
+        const gross = ak.gross[k]*g, disc = e ? e.promo : ak.discountBy[k]*g, ref = e ? e.refund : ak.refund[k]*rs, net = gross - disc - ref;
         const sc = skuCogsOf(fc, x, units, net, ck, g), cogs = sc.cogs;
-        const fulfil = ck.fulfil*us, fees = ck.fees*g, ads = ck.adsAll*g;
+        const fulfil = e ? e.fba + (ck.fulfil - fbaX)*(mfnX>0 ? e.mfn/mfnX : us) : ck.fulfil*us;
+        const fees = e ? e.fees + (ck.fees - feeX)*g : ck.fees*g, ads = ck.adsAll*g;
         const it = items[x] = items[x] || {sku:x, line: productLineOf(x), ch:{}, chNet:{}, units:0, refunds:0, gross:0, disc:0, ref:0, net:0, cogs:0, cogsReal:0, fulfil:0, fees:0, ads:0, cm:0};
         it.ch[k] = true; it.chNet[k] = (it.chNet[k]||0) + net; it.units += units; it.refunds += o.refunds[x]||0; it.gross += gross; it.disc += disc; it.ref += ref; it.net += net; it.cogs += cogs; it.cogsReal += sc.real; it.fulfil += fulfil; it.fees += fees; it.ads += ads; it.cm += net - cogs - fulfil - fees - ads;
-        allSkus++; if(sc.real>0) realCost++;
+        const sk = k+'|'+x, was = seen[sk];
+        if(!was){ seen[sk] = {real: sc.real>0}; allSkus++; if(sc.real>0) realCost++; }
+        else if(!was.real && sc.real>0){ was.real = true; realCost++; }
       });
+    };
+    keys.forEach(k=>{
+      covMin = Math.min(covMin, sa[k].days);
+      const rk = rows.filter(r=> r.sku && r.sku[k]);
+      if(k==='amazon' && FILTER.market==='all'){
+        const hasDet = r => !!(r.sku.amazon.detail && r.amazonReal && r.amazonReal.feeBasisOrdered && r.amazonReal.orderBasis);
+        const rd = rk.filter(hasDet), rn = rk.filter(r=> !hasDet(r));
+        part(k, rn, null); part(k, rd, amazonSkuExact(rd));
+      } else part(k, rk, null);
     });
     return {items, keys, chCm, covMin: keys.length ? covMin : 0, realCost, allSkus, n: rows.length};
   }
@@ -7635,7 +7688,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       // ads.amazonads estimate with this yet, since the real value would misleadingly read 0.
       // sync v2.8+: order funnel counters (All Orders report status) + per-SKU units / item-price sales / refund units
       if(r.orders_placed !== undefined) (days[idx].funnel = days[idx].funnel||{}).amazon = {placed: Math.round(+r.orders_placed||0), paid: r.orders_paid===undefined ? null : Math.round(+r.orders_paid||0), fulfilled: Math.round(+r.orders_fulfilled||0), partial: Math.round(+r.orders_partially_fulfilled||0), cancelled: Math.round(+r.orders_cancelled||0), refunded: r.orders_refunded===undefined ? null : Math.round(+r.orders_refunded||0)};
-      if(r.sku_units && typeof r.sku_units==='object') (days[idx].sku = days[idx].sku||{}).amazon = {units: r.sku_units, sales: r.sku_sales||{}, refunds: r.sku_refund_units||{}};
+      if(r.sku_units && typeof r.sku_units==='object') (days[idx].sku = days[idx].sku||{}).amazon = {units: r.sku_units, sales: r.sku_sales||{}, refunds: r.sku_refund_units||{}, detail: (r.sku_detail && typeof r.sku_detail==='object') ? r.sku_detail : null};   // V12.26: sync 2.10 sku_detail = fees / promotions / shipping / refunds of each SKU from its own order lines
       if(r.markets && typeof r.markets==='object') (days[idx].markets = days[idx].markets||{}).amazon = r.markets;   // sync v2.9+: per-marketplace split
       matched++;
     });
