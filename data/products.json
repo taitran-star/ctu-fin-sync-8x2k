@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-10-19",
- "note": "Product lines for the Product filter. A SKU belongs to the FIRST line that matches: exact entry in `skus`, else a regex in `match` (tested against the SKU, case-insensitive), else a substring in `names` against the Amazon listing title. Amazon virtual bundles (amzn.gr.<SKU>-...) follow their parent SKU. Unmatched SKUs show as 'Other'. Names checked against the Shopify catalog 16/10/2026: SSLB = Oversized 304 Stainless Steel Litter Box, CLMDNT = Calming Donut (the Shopify SKUs PKCTCV2Z-* are the Calming Donut listings, so they are excluded from the cave line), Coffin = The Gothic Coffin (a cave), NOF = Nails on Felt scratchers + Play Box, PKBKBD = Peekaboo Bunk Bed. G0-XFD9-2HZE and Z9-1GVT-BATX have no listing title - move them if they belong elsewhere. 19/10/2026: Walmart SKUs WM-LG-SINGLE-L / WM-DG-SINGLE-L (ShipMonk BOM = PKCTCV-L-LGR / PKCTCV-L-DGR) added to the cave line.",
+ "updated_at": "2026-12-01",
+ "note": "Product lines for the Product filter. A SKU belongs to the FIRST line that matches: exact entry in `skus`, else a regex in `match` (tested against the SKU, case-insensitive), else a substring in `names` against the Amazon listing title. Amazon virtual bundles (amzn.gr.<SKU>-...) follow their parent SKU. Unmatched SKUs show as 'Other'. Names checked against the Shopify catalog 16/10/2026: SSLB = Oversized 304 Stainless Steel Litter Box, CLMDNT = Calming Donut (the Shopify SKUs PKCTCV2Z-* are the Calming Donut listings, so they are excluded from the cave line), Coffin = The Gothic Coffin (a cave), NOF = Nails on Felt scratchers + Play Box, PKBKBD = Peekaboo Bunk Bed. G0-XFD9-2HZE and Z9-1GVT-BATX have no listing title - move them if they belong elsewhere. 19/10/2026: Walmart SKUs WM-LG-SINGLE-L / WM-DG-SINGLE-L (ShipMonk BOM = PKCTCV-L-LGR / PKCTCV-L-DGR) added to the cave line. 01/12/2026: FBA19NG6BYC1.missing1 (SKU Amazon created for the SSWF-4L-90D fountain kits of FBA shipment FBA19NG6BYC1, sold 20-25/11/2026; the accountant maps it to SSWF-4L-90D) added to the fountain line; PKB-L-LGR-FBM / PKB-L-DGR-FBM (merchant-fulfilled Large cave, ShipMonk BOM = PKCTCV-L-LGR / PKCTCV-L-DGR) added to the cave line.",
  "lines": [
   {
    "id": "cave",
@@ -19,6 +19,8 @@
     "Peekaboo Cat Cave"
    ],
    "skus": [
+    "PKB-L-LGR-FBM",
+    "PKB-L-DGR-FBM",
     "0S-IQO6-IK83",
     "1X-2PUV-K2KS",
     "50-8ROV-RORE",
@@ -59,6 +61,7 @@
     "Water Fountain"
    ],
    "skus": [
+    "FBA19NG6BYC1.missing1",
     "24-OEYE-RXV4",
     "42-86F6-WL9I",
     "97-0EXG-TLJY",
