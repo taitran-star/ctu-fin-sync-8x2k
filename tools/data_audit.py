@@ -34,7 +34,7 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "audit-1.1"
+VERSION = "audit-1.2"
 LA = ZoneInfo("America/Los_Angeles")
 AMAZON_STORE = "Cattasaurus - Amazon USA"
 
@@ -199,6 +199,31 @@ class Audit:
             self.add("B.amazon_fulfilment", "ok", "Amazon: mọi dòng đơn đều rõ FBA hay tự ship",
                      "Amazon: every order line is known to be FBA or merchant-fulfilled",
                      f"FBA {ful.get('afn_units')} sp · tự ship {ful.get('mfn_units')} sp", f"FBA {ful.get('afn_units')} units · merchant {ful.get('mfn_units')} units", lines)
+        # audit-1.2: money per SKU from each order line (sync 2.10). The Product filter of the P&L reads it; without
+        # it the filter spreads Amazon's fees by revenue share (the Water Fountain case of 2026-12-01).
+        det = (a.get("meta") or {}).get("sku_detail")
+        lines2 = "P&L khi lọc theo sản phẩm (Amazon): phí FBA, referral, khuyến mãi, hoàn tiền"
+        if not isinstance(det, dict):
+            self.add("B.amazon_sku_detail", "fail", "Amazon: file không có số theo từng dòng đơn của SKU",
+                     "Amazon: the file carries no per-SKU order-line figures",
+                     "fetch_amazon_pnl.py cũ hơn 2.10: khi lọc theo sản phẩm, phí Amazon bị chia theo tỷ trọng doanh thu (lỗi 01/12/2026)",
+                     "fetch_amazon_pnl.py older than 2.10: with a Product filter Amazon's fees are spread by revenue share (2026-12-01)", lines2)
+        elif not det.get("published"):
+            self.add("B.amazon_sku_detail", "warn", "Amazon: lượt này không ghi số theo SKU vì báo cáo đơn hàng chưa lấy đủ",
+                     "Amazon: this run published no per-SKU figures because the orders report was incomplete",
+                     "các ngày trong cửa sổ đang chia phí theo tỷ trọng doanh thu cho tới lượt chạy đủ",
+                     "the days of the window fall back to the revenue share until a complete run", lines2)
+        else:
+            gaps = {k: v for k, v in (det.get("max_gap") or {}).items() if isinstance(v, (int, float)) and v > 1.0}
+            if gaps:
+                self.add("B.amazon_sku_detail", "warn", "Amazon: số theo SKU cộng lại không khớp tổng ngày",
+                         "Amazon: the per-SKU figures do not add up to the day totals",
+                         "lệch lớn nhất trong một ngày theo từng khoản: " + ", ".join(f"{k} {money(v)}" for k, v in sorted(gaps.items())),
+                         "largest gap on one day per key: " + ", ".join(f"{k} {money(v)}" for k, v in sorted(gaps.items())), lines2)
+            else:
+                self.add("B.amazon_sku_detail", "ok", "Amazon: số theo từng dòng đơn của SKU khớp tổng ngày",
+                         "Amazon: the per-SKU order-line figures add up to the day totals",
+                         f"{det.get('days_this_run')} ngày trong lượt này", f"{det.get('days_this_run')} days this run", lines2)
         lp = self.load("loop_subscriptions.json") or {}
         lm = lp.get("meta") or {}
         cache = lm.get("cache")
@@ -514,6 +539,8 @@ def main():
 
 # HISTORY - the incident behind each check (add a line with every new check)
 #   B.amazon_fulfilment, C.amazon_fbm_vs_shipmonk  2026-11-29  merchant-fulfilled Amazon lines got an FBA fee estimate
+#   B.amazon_sku_detail                            2026-12-01  the Product filter spread Amazon's FBA fees by revenue share
+#                                                              (Water Fountain carried the cat caves' fees); sync 2.10 stores them per SKU
 #   D.workflows_near_limit, B.loop                 2026-11-25  Loop sync outgrew its 15-minute limit, cancelled for 4 days
 #   A.fresh.shopify_ltv                            2026-11-24  ShopifyQL throttled, file left unchanged for days
 #   E.meta_credit_limit                            2026-11-29  Meta raised the credit limit, the manual figure kept the alert on "urgent"
