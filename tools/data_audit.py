@@ -34,7 +34,7 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "audit-1.2"
+VERSION = "audit-1.3"
 LA = ZoneInfo("America/Los_Angeles")
 AMAZON_STORE = "Cattasaurus - Amazon USA"
 
@@ -77,6 +77,24 @@ ACCEPTED = [
     ("shopify_pnl.json", r"orders not attributed by Shopify yet", "bình thường với đơn mới nhất"),
     ("shopify_pnl.json", r"^no rate known for Snowball program", "chương trình chưa có mức hoa hồng - đang tính 0"),
     ("shopify_pnl.json", r"^rate for Snowball program .* inferred from its name", "mức hoa hồng suy ra từ tên chương trình"),
+]
+
+
+def _meta_purchases_read(o):
+    """fetch_meta_ads.py warns "no purchase action type" as soon as ONE day's actions hold no purchase. The first hour
+    of every new day does that (clicks, no order yet), so the warning came up every night at 00:00 Los Angeles.
+    Harmless when the last completed days that spent real money all carry purchases; a completed day with spend and
+    no purchase keeps it a warning (that is the case the script means: Meta renamed the purchase action)."""
+    daily = o.get("daily") if isinstance(o.get("daily"), dict) else {}
+    done = sorted(daily)[:-1][-7:]                        # completed days = all but the newest one
+    real = [d for d in done if isinstance(daily[d], dict) and (daily[d].get("spend") or 0) >= 500]
+    return len(real) >= 3 and all((daily[d].get("purchases") or 0) > 0 for d in real)
+
+
+# audit-1.3: warnings the data itself can clear - (file, regex, test(file content) -> True when harmless, why)
+ACCEPTED_IF = [
+    ("meta_ads.json", r"^no purchase action type found in actions", _meta_purchases_read,
+     "chỉ ngày mới nhất (đang chạy) chưa có đơn; các ngày đã xong đều có purchases"),
 ]
 AUTH_RE = re.compile(r"\b(401|403)\b|unauthor|expired|invalid[_ ]?(token|grant)|access[_ ]?denied|forbidden|revoked", re.I)
 SKIP_WORKFLOWS = {"tick.yml", "applovin.yml"}   # the ticker runs ~6 h by design; AppLovin is switched off (TICK_SKIP)
@@ -171,7 +189,8 @@ class Audit:
                 continue
             auth = [x for x in msgs if AUTH_RE.search(x)]
             new = [x for x in msgs if x not in auth
-                   and not any(f == name and re.search(rx, x) for f, rx, _ in ACCEPTED)]
+                   and not any(f == name and re.search(rx, x) for f, rx, _ in ACCEPTED)
+                   and not any(f == name and re.search(rx, x) and test(o) for f, rx, test, _ in ACCEPTED_IF)]
             cid = "B.warnings." + name[:-5]
             if auth:
                 self.add(cid, "fail", f"{name}: script báo lỗi quyền / token", f"{name}: the script reports an auth problem",
@@ -548,5 +567,7 @@ def main():
 # TUNING - false alarms that were corrected
 #   C.amazon_sales_vs_sellerboard  2026-11-30  audit-1.1: warned on a 0.82% gap two days after Black Friday (cancelled orders;
 #                                              Sellerboard's export lags) -> wider margin for the last 4 days only
+#   B.warnings.meta_ads            2026-12-01  audit-1.3: Meta's "no purchase action type" came up in the first hour of the
+#                                              new day (spend $171, no order yet) -> accepted while the completed days carry purchases
 if __name__ == "__main__":
     sys.exit(main())
