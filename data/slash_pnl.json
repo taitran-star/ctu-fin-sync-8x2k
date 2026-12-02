@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T13:38:12Z",
+ "generated_at": "2026-12-02T11:59:51Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-01",
+  "to": "2026-12-02",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3431,
-  "charges": 840,
+  "transactions_read": 3446,
+  "charges": 846,
   "stats": {
-   "status:posted": 2610,
+   "status:posted": 2619,
    "rail:rtp": 11,
-   "rail:ach": 922,
-   "rail:fee": 106,
+   "rail:ach": 927,
+   "rail:fee": 107,
    "rail:wire": 35,
-   "status:failed": 818,
-   "rail:card": 1899,
-   "rail:other": 458,
-   "status:pending": 3
+   "status:failed": 821,
+   "rail:card": 1906,
+   "rail:other": 460,
+   "status:pending": 6
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -210,7 +210,11 @@
    "UPW": 2609.35
   },
   "2026-12": {
-   "SHOP": 4658.74
+   "KLV": 260.0,
+   "MC": 275.14,
+   "MT": 46.76,
+   "SHOP": 4658.74,
+   "SW": 264.0
   }
  },
  "accrual": {
@@ -319,9 +323,11 @@
    "UPW": 2609.35
   },
   "2026-12": {
-   "MC": 190.83,
-   "MT": 312.76,
+   "KLV": 260.0,
+   "MC": 465.97,
+   "MT": 359.52,
    "SHOP": 4658.74,
+   "SW": 264.0,
    "TAX": 56.26
   },
   "2027-01": {
@@ -372,9 +378,8 @@
   }
  },
  "pending": {
-  "MC": 35.14,
-  "MT": 46.76,
-  "SW": 264.0
+  "SUP": 13855.09,
+  "SHOP": -59522.54
  },
  "charges": [
   {
@@ -7778,11 +7783,60 @@
   },
   {
    "d": "2026-12-01",
+   "v": "Cloudflare",
+   "l": "MT",
+   "a": 46.76,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-01",
+   "v": "Grok / xAI",
+   "l": "MC",
+   "a": 35.14,
+   "k": "card",
+   "cy": "U",
+   "fx": "VND"
+  },
+  {
+   "d": "2026-12-01",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-01",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-01",
+   "v": "Notion",
+   "l": "SW",
+   "a": 264.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-01",
    "v": "Shopify",
    "l": "SHOP",
    "a": 4658.74,
    "k": "card",
    "cy": "M"
+  },
+  {
+   "d": "2026-12-02",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 240.0,
+   "k": "card",
+   "cy": "U"
   }
  ],
  "unclassified_card": [
