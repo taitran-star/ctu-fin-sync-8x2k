@@ -1,24 +1,23 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T01:38:46Z",
+ "generated_at": "2026-12-04T13:37:59Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2026-12-04",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3479,
-  "charges": 857,
+  "transactions_read": 3488,
+  "charges": 861,
   "stats": {
-   "status:posted": 2643,
+   "status:posted": 2657,
    "rail:rtp": 12,
-   "rail:ach": 936,
+   "rail:ach": 939,
    "rail:fee": 108,
    "rail:wire": 35,
-   "status:failed": 830,
-   "rail:card": 1926,
-   "rail:other": 462,
-   "status:pending": 6
+   "status:failed": 831,
+   "rail:card": 1930,
+   "rail:other": 464
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -211,11 +210,13 @@
   },
   "2026-12": {
    "KLV": 780.0,
-   "MC": 828.39,
-   "MT": 46.76,
+   "MC": 836.8,
+   "MT": 62.07,
    "SHOP": 4658.74,
    "SUP": 13855.09,
-   "SW": 355.99
+   "SW": 355.99,
+   "TAX": 2325.0,
+   "UPW": 55.17
   }
  },
  "accrual": {
@@ -325,12 +326,13 @@
   },
   "2026-12": {
    "KLV": 780.0,
-   "MC": 1019.22,
-   "MT": 359.52,
+   "MC": 1027.63,
+   "MT": 374.83,
    "SHOP": 4658.74,
    "SUP": 13855.09,
    "SW": 355.99,
-   "TAX": 56.26
+   "TAX": 2381.26,
+   "UPW": 55.17
   },
   "2027-01": {
    "MC": 190.83,
@@ -379,10 +381,7 @@
    "MC": 82.5
   }
  },
- "pending": {
-  "TAX": 2325.0,
-  "SHOP": -77186.51
- },
+ "pending": {},
  "charges": [
   {
    "d": "2026-04-02",
@@ -7922,11 +7921,44 @@
   },
   {
    "d": "2026-12-03",
+   "v": "Numeral (sales-tax filing fee)",
+   "l": "TAX",
+   "a": 2325.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-03",
    "v": "PandaDoc",
    "l": "SW",
    "a": 65.0,
    "k": "card",
    "cy": "M"
+  },
+  {
+   "d": "2026-12-04",
+   "v": "CapCut",
+   "l": "MC",
+   "a": 8.41,
+   "k": "card",
+   "cy": "M",
+   "fx": "VND"
+  },
+  {
+   "d": "2026-12-04",
+   "v": "Foreplay",
+   "l": "MT",
+   "a": 15.31,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-04",
+   "v": "Upwork",
+   "l": "UPW",
+   "a": 55.17,
+   "k": "card",
+   "cy": "W"
   }
  ],
  "unclassified_card": [
