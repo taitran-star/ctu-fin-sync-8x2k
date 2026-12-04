@@ -1,23 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T13:37:59Z",
+ "generated_at": "2026-12-04T21:40:49Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2026-12-04",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3488,
-  "charges": 861,
+  "transactions_read": 3497,
+  "charges": 862,
   "stats": {
-   "status:posted": 2657,
+   "status:posted": 2659,
    "rail:rtp": 12,
-   "rail:ach": 939,
-   "rail:fee": 108,
+   "rail:ach": 942,
+   "rail:fee": 109,
    "rail:wire": 35,
-   "status:failed": 831,
-   "rail:card": 1930,
-   "rail:other": 464
+   "status:failed": 835,
+   "rail:card": 1935,
+   "rail:other": 464,
+   "status:pending": 3
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -209,7 +210,7 @@
    "UPW": 2609.35
   },
   "2026-12": {
-   "KLV": 780.0,
+   "KLV": 910.0,
    "MC": 836.8,
    "MT": 62.07,
    "SHOP": 4658.74,
@@ -325,7 +326,7 @@
    "UPW": 2609.35
   },
   "2026-12": {
-   "KLV": 780.0,
+   "KLV": 910.0,
    "MC": 1027.63,
    "MT": 374.83,
    "SHOP": 4658.74,
@@ -7949,6 +7950,14 @@
    "v": "Foreplay",
    "l": "MT",
    "a": 15.31,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-04",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
    "k": "card",
    "cy": "M"
   },
