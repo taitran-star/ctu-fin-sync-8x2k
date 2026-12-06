@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "generated_at": "2026-12-05T21:32:46Z",
+ "generated_at": "2026-12-06T13:37:44Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-05",
+  "to": "2026-12-06",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3508,
-  "charges": 864,
+  "transactions_read": 3513,
+  "charges": 867,
   "stats": {
-   "status:posted": 2664,
+   "status:posted": 2669,
    "rail:rtp": 12,
    "rail:ach": 944,
    "rail:fee": 110,
    "rail:wire": 35,
    "status:failed": 838,
-   "rail:card": 1941,
-   "rail:other": 466,
+   "rail:card": 1944,
+   "rail:other": 468,
    "status:pending": 6
   },
   "lines": {
@@ -210,12 +210,12 @@
    "UPW": 2609.35
   },
   "2026-12": {
-   "KLV": 1040.0,
-   "MC": 836.8,
+   "KLV": 1170.0,
+   "MC": 856.8,
    "MT": 62.07,
    "SHOP": 11020.85,
    "SUP": 13855.09,
-   "SW": 355.99,
+   "SW": 893.3,
    "TAX": 2325.0,
    "UPW": 55.17
   }
@@ -326,12 +326,12 @@
    "UPW": 2609.35
   },
   "2026-12": {
-   "KLV": 1040.0,
-   "MC": 1027.63,
+   "KLV": 1170.0,
+   "MC": 1047.63,
    "MT": 374.83,
    "SHOP": 11020.85,
    "SUP": 13855.09,
-   "SW": 355.99,
+   "SW": 893.3,
    "TAX": 2381.26,
    "UPW": 55.17
   },
@@ -383,7 +383,7 @@
   }
  },
  "pending": {
-  "KLV": 130.0
+  "MC": 240.0
  },
  "charges": [
   {
@@ -7986,6 +7986,31 @@
    "a": 130.0,
    "k": "card",
    "cy": "M"
+  },
+  {
+   "d": "2026-12-05",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-06",
+   "v": "Grok / xAI",
+   "l": "MC",
+   "a": 20.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-06",
+   "v": "Squarespace / Google Workspace",
+   "l": "SW",
+   "a": 537.31,
+   "k": "card",
+   "cy": "M",
+   "fx": "VND"
   }
  ],
  "unclassified_card": [
