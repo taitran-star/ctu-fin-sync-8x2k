@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T13:37:44Z",
+ "generated_at": "2026-12-06T21:31:30Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2026-12-06",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3513,
-  "charges": 867,
+  "transactions_read": 3515,
+  "charges": 869,
   "stats": {
-   "status:posted": 2669,
+   "status:posted": 2671,
    "rail:rtp": 12,
    "rail:ach": 944,
    "rail:fee": 110,
    "rail:wire": 35,
    "status:failed": 838,
-   "rail:card": 1944,
+   "rail:card": 1946,
    "rail:other": 468,
    "status:pending": 6
   },
@@ -210,8 +210,8 @@
    "UPW": 2609.35
   },
   "2026-12": {
-   "KLV": 1170.0,
-   "MC": 856.8,
+   "KLV": 1300.0,
+   "MC": 1096.8,
    "MT": 62.07,
    "SHOP": 11020.85,
    "SUP": 13855.09,
@@ -326,8 +326,8 @@
    "UPW": 2609.35
   },
   "2026-12": {
-   "KLV": 1170.0,
-   "MC": 1047.63,
+   "KLV": 1300.0,
+   "MC": 1287.63,
    "MT": 374.83,
    "SHOP": 11020.85,
    "SUP": 13855.09,
@@ -383,7 +383,7 @@
   }
  },
  "pending": {
-  "MC": 240.0
+  "SUP": 10686.87
  },
  "charges": [
   {
@@ -8002,6 +8002,22 @@
    "a": 20.0,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-06",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 240.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-06",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
   },
   {
    "d": "2026-12-06",
