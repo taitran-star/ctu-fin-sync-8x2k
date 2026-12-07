@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T21:31:30Z",
+ "generated_at": "2026-12-07T13:38:10Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-06",
+  "to": "2026-12-07",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3515,
-  "charges": 869,
+  "transactions_read": 3525,
+  "charges": 871,
   "stats": {
-   "status:posted": 2671,
+   "status:posted": 2682,
    "rail:rtp": 12,
-   "rail:ach": 944,
+   "rail:ach": 946,
    "rail:fee": 110,
    "rail:wire": 35,
-   "status:failed": 838,
-   "rail:card": 1946,
-   "rail:other": 468,
-   "status:pending": 6
+   "status:failed": 841,
+   "rail:card": 1952,
+   "rail:other": 470,
+   "status:pending": 2
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -211,9 +211,9 @@
   },
   "2026-12": {
    "KLV": 1300.0,
-   "MC": 1096.8,
+   "MC": 1105.13,
    "MT": 62.07,
-   "SHOP": 11020.85,
+   "SHOP": 15145.49,
    "SUP": 13855.09,
    "SW": 893.3,
    "TAX": 2325.0,
@@ -327,9 +327,9 @@
   },
   "2026-12": {
    "KLV": 1300.0,
-   "MC": 1287.63,
+   "MC": 1295.96,
    "MT": 374.83,
-   "SHOP": 11020.85,
+   "SHOP": 15145.49,
    "SUP": 13855.09,
    "SW": 893.3,
    "TAX": 2381.26,
@@ -383,7 +383,8 @@
   }
  },
  "pending": {
-  "SUP": 10686.87
+  "SUP": 10686.87,
+  "MC": 240.0
  },
  "charges": [
   {
@@ -7997,6 +7998,14 @@
   },
   {
    "d": "2026-12-06",
+   "v": "Claude Team",
+   "l": "MC",
+   "a": 8.33,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-06",
    "v": "Grok / xAI",
    "l": "MC",
    "a": 20.0,
@@ -8016,6 +8025,14 @@
    "v": "Klaviyo",
    "l": "KLV",
    "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-06",
+   "v": "Shopify",
+   "l": "SHOP",
+   "a": 4124.64,
    "k": "card",
    "cy": "M"
   },
