@@ -18666,9 +18666,9 @@
           "fee": -2.65
         },
         "T0006": {
-          "amount": 6169.69,
-          "count": 52,
-          "fee": -259.26
+          "amount": 6398.8,
+          "count": 54,
+          "fee": -268.24
         },
         "T0400": {
           "amount": -15613.74,
@@ -18681,44 +18681,56 @@
           "fee": 0.0
         }
       },
-      "fees": 261.91,
+      "fees": 270.89,
       "fees_credited": 0,
       "other": 0,
-      "payments": 6231.45,
-      "payments_count": 53,
+      "payments": 6460.56,
+      "payments_count": 55,
       "refunds": 99.0,
       "refunds_count": 1,
-      "transactions": 55,
+      "transactions": 57,
       "withdrawals": 15613.74
+    },
+    "2026-12-07": {
+      "by_event_code": {},
+      "fees": 0,
+      "fees_credited": 0,
+      "other": 0,
+      "payments": 0,
+      "payments_count": 0,
+      "refunds": 0,
+      "refunds_count": 0,
+      "transactions": 0,
+      "withdrawals": 0
     }
   },
-  "generated_at": "2026-12-07T07:37:28Z",
+  "generated_at": "2026-12-07T08:07:19Z",
   "meta": {
     "api_requests": 6,
     "api_retries": 0,
     "counts": {
-      "transactions_counted": 2080,
+      "transactions_counted": 2069,
       "transactions_duplicate": 0,
       "transactions_not_success": 11,
-      "transactions_outside_window": 18,
-      "transactions_seen": 2109,
+      "transactions_outside_window": 13,
+      "transactions_seen": 2093,
       "transactions_without_date": 0
     },
     "currencies_seen": {
       "CAD": 27,
-      "USD": 4027
+      "USD": 4007
     },
     "event_codes_seen": {
       "T0000": 1,
       "T0001": 1,
       "T0003": 70,
-      "T0006": 1913,
+      "T0006": 1899,
       "T0114": 3,
       "T0200": 18,
       "T0300": 4,
       "T0400": 40,
       "T1106": 2,
-      "T1107": 49,
+      "T1107": 47,
       "T1110": 4,
       "T1111": 3,
       "T1201": 1
@@ -18732,13 +18744,13 @@
           "start": "2025-01-01"
         }
       ],
-      "days": 705,
+      "days": 706,
       "fetched": {
-        "end": "2026-12-06",
-        "start": "2026-10-22"
+        "end": "2026-12-07",
+        "start": "2026-10-23"
       },
       "first_day": "2025-01-01",
-      "last_day": "2026-12-06",
+      "last_day": "2026-12-07",
       "missing_count": 0,
       "missing_days": [],
       "mode": "rolling",
@@ -18750,49 +18762,49 @@
     "script_version": "1.0",
     "slices": 2,
     "warnings": [
-      "transactions in currencies other than USD were summed as-is: {'USD': 4027, 'CAD': 27}"
+      "transactions in currencies other than USD were summed as-is: {'USD': 4007, 'CAD': 27}"
     ]
   },
   "source": "paypal_transaction_search",
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "fees": 8023.81,
+      "fees": 7761.15,
       "fees_credited": 0,
       "other": -622.06,
-      "payments": 196088.8,
-      "payments_count": 1631,
-      "refunds": 4122.44,
-      "refunds_count": 38,
-      "transactions": 1710,
-      "withdrawals": 181487.36
+      "payments": 189750.32,
+      "payments_count": 1577,
+      "refunds": 4021.12,
+      "refunds_count": 37,
+      "transactions": 1654,
+      "withdrawals": 177494.89
     },
     "mtd": {
-      "fees": 1689.29,
+      "fees": 1698.27,
       "fees_credited": 0,
       "other": -136.0,
-      "payments": 40907.97,
-      "payments_count": 351,
+      "payments": 41137.08,
+      "payments_count": 353,
       "refunds": 685.74,
       "refunds_count": 7,
-      "transactions": 365,
+      "transactions": 367,
       "withdrawals": 38121.37
     },
     "today": {
-      "fees": 261.91,
+      "fees": 0,
       "fees_credited": 0,
       "other": 0,
-      "payments": 6231.45,
-      "payments_count": 53,
-      "refunds": 99.0,
-      "refunds_count": 1,
-      "transactions": 55,
-      "withdrawals": 15613.74
+      "payments": 0,
+      "payments_count": 0,
+      "refunds": 0,
+      "refunds_count": 0,
+      "transactions": 0,
+      "withdrawals": 0
     }
   },
   "window": {
-    "end": "2026-12-06",
-    "start": "2026-10-22"
+    "end": "2026-12-07",
+    "start": "2026-10-23"
   },
   "window_days": 45
 }
