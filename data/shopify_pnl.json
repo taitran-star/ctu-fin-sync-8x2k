@@ -60,32 +60,32 @@
         "sales": 86010.61
       },
       "email": {
-        "orders": 3114,
-        "sales": 363397.43
+        "orders": 3116,
+        "sales": 363771.53
       },
       "email_other": {
         "orders": 21,
         "sales": 2610.24
       },
       "google_ads": {
-        "orders": 2885,
-        "sales": 334250.94
+        "orders": 2888,
+        "sales": 334557.94
       },
       "meta_organic": {
         "orders": 501,
         "sales": 56844.98
       },
       "meta_paid": {
-        "orders": 12546,
-        "sales": 1408992.13
+        "orders": 12555,
+        "sales": 1410022.63
       },
       "meta_shop": {
         "orders": 2,
         "sales": 227.0
       },
       "organic_search": {
-        "orders": 1071,
-        "sales": 124539.87
+        "orders": 1072,
+        "sales": 124658.87
       },
       "other_channel": {
         "orders": 634,
@@ -100,12 +100,12 @@
         "sales": 5687.65
       },
       "referral": {
-        "orders": 231,
-        "sales": 25677.81
+        "orders": 232,
+        "sales": 25806.81
       },
       "shop_app": {
-        "orders": 296,
-        "sales": 30806.02
+        "orders": 297,
+        "sales": 30925.02
       },
       "snowball": {
         "orders": 117,
@@ -377797,7 +377797,7 @@
       "net_sales": 78001.52,
       "orders": 705,
       "orders_cancelled": 2,
-      "orders_fulfilled": 459,
+      "orders_fulfilled": 483,
       "orders_paid": 705,
       "orders_partially_fulfilled": 14,
       "orders_placed": 705,
@@ -378550,7 +378550,7 @@
       "net_sales": 75487.16,
       "orders": 688,
       "orders_cancelled": 2,
-      "orders_fulfilled": 0,
+      "orders_fulfilled": 1,
       "orders_paid": 688,
       "orders_partially_fulfilled": 10,
       "orders_placed": 688,
@@ -378714,8 +378714,8 @@
           },
           "Email #1A: Scratching Furniture": {
             "medium": "email",
-            "orders": 2,
-            "sales": 178.0
+            "orders": 3,
+            "sales": 333.0
           },
           "Email #1D: General": {
             "medium": "email",
@@ -378724,26 +378724,34 @@
           },
           "Email #1\u2014 Offer Reveal": {
             "medium": "email",
-            "orders": 1,
-            "sales": 253.0
+            "orders": 2,
+            "sales": 472.1
           }
         },
         "first_touch": {
+          "direct": {
+            "orders": 1,
+            "sales": 89.0
+          },
+          "email": {
+            "orders": 2,
+            "sales": 374.1
+          },
           "google_ads": {
-            "orders": 3,
-            "sales": 674.0
+            "orders": 7,
+            "sales": 1110.0
           },
           "meta_paid": {
-            "orders": 31,
-            "sales": 3340.45
+            "orders": 39,
+            "sales": 4281.95
           },
           "organic_search": {
-            "orders": 1,
-            "sales": 188.0
+            "orders": 2,
+            "sales": 307.0
           },
           "shop_app": {
-            "orders": 1,
-            "sales": 68.0
+            "orders": 2,
+            "sales": 187.0
           },
           "unknown": {
             "orders": 4,
@@ -378751,29 +378759,41 @@
           }
         },
         "journeys": {
+          "direct>meta_paid": {
+            "orders": 1,
+            "sales": 89.0
+          },
+          "email>email": {
+            "orders": 2,
+            "sales": 374.1
+          },
           "google_ads>google_ads": {
-            "orders": 3,
-            "sales": 674.0
+            "orders": 6,
+            "sales": 981.0
+          },
+          "google_ads>referral": {
+            "orders": 1,
+            "sales": 129.0
           },
           "meta_paid>email": {
             "orders": 5,
             "sales": 649.0
           },
           "meta_paid>meta_paid": {
-            "orders": 25,
-            "sales": 2582.45
+            "orders": 33,
+            "sales": 3523.95
           },
           "meta_paid>organic_search": {
             "orders": 1,
             "sales": 109.0
           },
           "organic_search>organic_search": {
-            "orders": 1,
-            "sales": 188.0
+            "orders": 2,
+            "sales": 307.0
           },
           "shop_app>shop_app": {
-            "orders": 1,
-            "sales": 68.0
+            "orders": 2,
+            "sales": 187.0
           },
           "unknown>unknown": {
             "orders": 4,
@@ -378782,39 +378802,46 @@
         },
         "last_touch": {
           "email": {
-            "new": 5,
-            "orders": 5,
+            "new": 6,
+            "orders": 7,
             "paid_first": 5,
-            "returning": 0,
-            "sales": 649.0
+            "returning": 1,
+            "sales": 1023.1
           },
           "google_ads": {
-            "new": 3,
-            "orders": 3,
-            "paid_first": 3,
+            "new": 6,
+            "orders": 6,
+            "paid_first": 6,
             "returning": 0,
-            "sales": 674.0
+            "sales": 981.0
           },
           "meta_paid": {
-            "new": 25,
-            "orders": 25,
-            "paid_first": 25,
+            "new": 34,
+            "orders": 34,
+            "paid_first": 33,
             "returning": 0,
-            "sales": 2582.45
+            "sales": 3612.95
           },
           "organic_search": {
-            "new": 2,
-            "orders": 2,
+            "new": 3,
+            "orders": 3,
             "paid_first": 1,
             "returning": 0,
-            "sales": 297.0
+            "sales": 416.0
           },
-          "shop_app": {
+          "referral": {
             "new": 0,
             "orders": 1,
+            "paid_first": 1,
+            "returning": 1,
+            "sales": 129.0
+          },
+          "shop_app": {
+            "new": 1,
+            "orders": 2,
             "paid_first": 0,
             "returning": 1,
-            "sales": 68.0
+            "sales": 187.0
           },
           "unknown": {
             "new": 4,
@@ -378825,31 +378852,31 @@
           }
         },
         "no_journey": 0,
-        "orders": 47,
+        "orders": 64,
         "pending": 7
       },
-      "discounts": 4410.55,
-      "fees_missing_orders": 6,
+      "discounts": 6305.45,
+      "fees_missing_orders": 7,
       "gateways": {
         "paypal": {
-          "amount": 227.58,
-          "orders": 2
+          "amount": 354.02,
+          "orders": 3
         },
         "shop_cash": {
           "amount": 60.0,
           "orders": 2
         },
         "shopify_payments": {
-          "amount": 5149.73,
-          "orders": 41
+          "amount": 7276.17,
+          "orders": 57
         }
       },
-      "gross_sales": 9387.5,
+      "gross_sales": 13327.5,
       "markets": {
         "US": {
-          "discounts": 4410.55,
-          "gross_sales": 9387.5,
-          "orders": 47,
+          "discounts": 6305.45,
+          "gross_sales": 13327.5,
+          "orders": 64,
           "refunded_total": 564.47,
           "returns": 528.52,
           "sku_refund_units": {
@@ -378861,73 +378888,82 @@
           },
           "sku_sales": {
             "(no sku) Premium Upgrade: 12-Month Filter Membership Program": 234.0,
-            "(no sku) Wireless 304 Stainless Steel Water Fountain (Welcome Gift) - Silvery": 198.0,
-            "AP03": 18.0,
+            "(no sku) Wireless 304 Stainless Steel Water Fountain (Welcome Gift) - Silvery": 396.0,
+            "AP03": 27.0,
             "AP03-DUO": 13.5,
             "AP03-TRIO": 18.0,
             "FCNT01": 19.0,
             "PKBKBD-M-LGR": 49.0,
-            "PKCTCV-JMB-BL": 476.0,
+            "PKCTCV-JMB-BL": 962.0,
             "PKCTCV-JMB-BLCK": 0.0,
             "PKCTCV-JMB-BRWN": 387.0,
-            "PKCTCV-JMB-DGR": 714.0,
-            "PKCTCV-JMB-LGR": 952.0,
-            "PKCTCV-JMB-RNG": 129.0,
-            "PKCTCV-L-BL": 356.0,
-            "PKCTCV-L-DGR": 1869.0,
-            "PKCTCV-L-LGR": 2403.0,
-            "PKCTCV-L-TN": 218.0,
+            "PKCTCV-JMB-DGR": 952.0,
+            "PKCTCV-JMB-LGR": 1428.0,
+            "PKCTCV-JMB-RNG": 258.0,
+            "PKCTCV-JMB-SG": 129.0,
+            "PKCTCV-L-BL": 623.0,
+            "PKCTCV-L-BRWN": 109.0,
+            "PKCTCV-L-DGR": 2492.0,
+            "PKCTCV-L-LGR": 3115.0,
+            "PKCTCV-L-TN": 327.0,
             "PKCTCV2Z-L-DGR-2CVRS": 357.0,
             "PKCTCV2Z-L-LGR-2CVRS": 218.0,
-            "SSWF-4L": 297.0,
-            "SSWFFTR-12PCK": 114.0,
+            "SSWF-4L": 495.0,
+            "SSWF-4L-90D": 57.0,
+            "SSWF-CNK": 29.0,
+            "SSWFFTR-12PCK": 285.0,
             "SSWFFTR-48PCK": 348.0
           },
           "sku_units": {
             "(no sku) Premium Upgrade: 12-Month Filter Membership Program": 2,
-            "(no sku) Wireless 304 Stainless Steel Water Fountain (Welcome Gift) - Silvery": 2,
-            "AP03": 2,
+            "(no sku) Wireless 304 Stainless Steel Water Fountain (Welcome Gift) - Silvery": 4,
+            "AP03": 3,
             "AP03-DUO": 1,
             "AP03-TRIO": 1,
             "FCNT01": 1,
             "PKBKBD-M-LGR": 1,
-            "PKCTCV-JMB-BL": 4,
+            "PKCTCV-JMB-BL": 8,
             "PKCTCV-JMB-BLCK": 1,
             "PKCTCV-JMB-BRWN": 3,
-            "PKCTCV-JMB-DGR": 6,
-            "PKCTCV-JMB-LGR": 8,
-            "PKCTCV-JMB-RNG": 1,
-            "PKCTCV-L-BL": 4,
-            "PKCTCV-L-DGR": 22,
-            "PKCTCV-L-LGR": 28,
-            "PKCTCV-L-TN": 2,
+            "PKCTCV-JMB-DGR": 8,
+            "PKCTCV-JMB-LGR": 12,
+            "PKCTCV-JMB-RNG": 2,
+            "PKCTCV-JMB-SG": 1,
+            "PKCTCV-L-BL": 7,
+            "PKCTCV-L-BRWN": 1,
+            "PKCTCV-L-DGR": 29,
+            "PKCTCV-L-LGR": 36,
+            "PKCTCV-L-TN": 3,
             "PKCTCV2Z-L-DGR-2CVRS": 4,
             "PKCTCV2Z-L-LGR-2CVRS": 2,
-            "SSWF-4L": 3,
-            "SSWFFTR-12PCK": 2,
+            "SSWF-4L": 5,
+            "SSWF-4L-90D": 1,
+            "SSWF-CNK": 1,
+            "SSWFFTR-12PCK": 5,
             "SSWFFTR-48PCK": 1
           }
         }
       },
-      "net_sales": 4976.95,
-      "orders": 47,
+      "net_sales": 7022.05,
+      "orders": 64,
       "orders_cancelled": 0,
       "orders_fulfilled": 0,
-      "orders_paid": 47,
-      "orders_partially_fulfilled": 1,
-      "orders_placed": 47,
+      "orders_paid": 64,
+      "orders_partially_fulfilled": 3,
+      "orders_placed": 64,
       "orders_refunded": 0,
       "payment_fee_types": {
-        "domestic_card_not_present": 112.61,
+        "amex_card_not_present": 10.44,
+        "domestic_card_not_present": 157.36,
         "premium_domestic_card_not_present": 7.11
       },
-      "payment_fees": 119.72,
-      "payment_fees_orders": 37,
+      "payment_fees": 174.91,
+      "payment_fees_orders": 53,
       "refunded_shipping": 9.98,
       "refunded_tax": 20.02,
       "refunded_total": 564.47,
       "returns": 528.52,
-      "shipping": 139.72,
+      "shipping": 194.61,
       "sku_refund_units": {
         "PKCTCV-2J-LGR-5FRB": 1,
         "PKCTCV-JMB-DGR": 1,
@@ -378937,92 +378973,100 @@
       },
       "sku_sales": {
         "(no sku) Premium Upgrade: 12-Month Filter Membership Program": 234.0,
-        "(no sku) Wireless 304 Stainless Steel Water Fountain (Welcome Gift) - Silvery": 198.0,
-        "AP03": 18.0,
+        "(no sku) Wireless 304 Stainless Steel Water Fountain (Welcome Gift) - Silvery": 396.0,
+        "AP03": 27.0,
         "AP03-DUO": 13.5,
         "AP03-TRIO": 18.0,
         "FCNT01": 19.0,
         "PKBKBD-M-LGR": 49.0,
-        "PKCTCV-JMB-BL": 476.0,
+        "PKCTCV-JMB-BL": 962.0,
         "PKCTCV-JMB-BLCK": 0.0,
         "PKCTCV-JMB-BRWN": 387.0,
-        "PKCTCV-JMB-DGR": 714.0,
-        "PKCTCV-JMB-LGR": 952.0,
-        "PKCTCV-JMB-RNG": 129.0,
-        "PKCTCV-L-BL": 356.0,
-        "PKCTCV-L-DGR": 1869.0,
-        "PKCTCV-L-LGR": 2403.0,
-        "PKCTCV-L-TN": 218.0,
+        "PKCTCV-JMB-DGR": 952.0,
+        "PKCTCV-JMB-LGR": 1428.0,
+        "PKCTCV-JMB-RNG": 258.0,
+        "PKCTCV-JMB-SG": 129.0,
+        "PKCTCV-L-BL": 623.0,
+        "PKCTCV-L-BRWN": 109.0,
+        "PKCTCV-L-DGR": 2492.0,
+        "PKCTCV-L-LGR": 3115.0,
+        "PKCTCV-L-TN": 327.0,
         "PKCTCV2Z-L-DGR-2CVRS": 357.0,
         "PKCTCV2Z-L-LGR-2CVRS": 218.0,
-        "SSWF-4L": 297.0,
-        "SSWFFTR-12PCK": 114.0,
+        "SSWF-4L": 495.0,
+        "SSWF-4L-90D": 57.0,
+        "SSWF-CNK": 29.0,
+        "SSWFFTR-12PCK": 285.0,
         "SSWFFTR-48PCK": 348.0
       },
       "sku_units": {
         "(no sku) Premium Upgrade: 12-Month Filter Membership Program": 2,
-        "(no sku) Wireless 304 Stainless Steel Water Fountain (Welcome Gift) - Silvery": 2,
-        "AP03": 2,
+        "(no sku) Wireless 304 Stainless Steel Water Fountain (Welcome Gift) - Silvery": 4,
+        "AP03": 3,
         "AP03-DUO": 1,
         "AP03-TRIO": 1,
         "FCNT01": 1,
         "PKBKBD-M-LGR": 1,
-        "PKCTCV-JMB-BL": 4,
+        "PKCTCV-JMB-BL": 8,
         "PKCTCV-JMB-BLCK": 1,
         "PKCTCV-JMB-BRWN": 3,
-        "PKCTCV-JMB-DGR": 6,
-        "PKCTCV-JMB-LGR": 8,
-        "PKCTCV-JMB-RNG": 1,
-        "PKCTCV-L-BL": 4,
-        "PKCTCV-L-DGR": 22,
-        "PKCTCV-L-LGR": 28,
-        "PKCTCV-L-TN": 2,
+        "PKCTCV-JMB-DGR": 8,
+        "PKCTCV-JMB-LGR": 12,
+        "PKCTCV-JMB-RNG": 2,
+        "PKCTCV-JMB-SG": 1,
+        "PKCTCV-L-BL": 7,
+        "PKCTCV-L-BRWN": 1,
+        "PKCTCV-L-DGR": 29,
+        "PKCTCV-L-LGR": 36,
+        "PKCTCV-L-TN": 3,
         "PKCTCV2Z-L-DGR-2CVRS": 4,
         "PKCTCV2Z-L-LGR-2CVRS": 2,
-        "SSWF-4L": 3,
-        "SSWFFTR-12PCK": 2,
+        "SSWF-4L": 5,
+        "SSWF-4L-90D": 1,
+        "SSWF-CNK": 1,
+        "SSWFFTR-12PCK": 5,
         "SSWFFTR-48PCK": 1
       },
-      "snowball_commission": 27.41,
-      "snowball_commission_net": 27.41,
-      "snowball_orders": 1,
-      "snowball_revenue": 137.06,
+      "snowball_commission": 89.46,
+      "snowball_commission_net": 89.46,
+      "snowball_orders": 3,
+      "snowball_revenue": 386.04,
       "snowball_reversals": 0,
-      "tax": 316.19,
-      "total_sales": 4874.34
+      "tax": 447.17,
+      "total_sales": 7105.31
     }
   },
-  "generated_at": "2026-12-07T12:07:20Z",
+  "generated_at": "2026-12-07T12:37:22Z",
   "meta": {
-    "api_cost_actual": 96309,
+    "api_cost_actual": 96358,
     "api_cost_requested_max": 442,
     "api_requests": 814,
     "auth_mode": "client_credentials",
     "counts": {
-      "edit_additions_moved": 1784,
+      "edit_additions_moved": 1785,
       "edit_lists_truncated": 0,
-      "fee_transactions": 19608,
-      "fees_missing_orders": 3475,
-      "journeys_deferred": 1867,
+      "fee_transactions": 19625,
+      "fees_missing_orders": 3476,
+      "journeys_deferred": 1868,
       "journeys_missing": 0,
       "journeys_moments_truncated": 2,
-      "journeys_no_session": 1030,
+      "journeys_no_session": 1031,
       "journeys_pending": 7,
-      "journeys_ready": 22328,
-      "journeys_resolved_by_moments": 1642,
+      "journeys_ready": 22345,
+      "journeys_resolved_by_moments": 1643,
       "journeys_unresolved": 0,
       "late_orders_scanned": 4975,
       "late_refund_orders": 160,
-      "line_items_counted": 49320,
+      "line_items_counted": 49362,
       "line_items_pages_failed": 0,
-      "line_items_tips": 972,
+      "line_items_tips": 973,
       "line_items_truncated": 0,
-      "line_items_without_sku": 836,
+      "line_items_without_sku": 838,
       "line_items_zero_qty": 0,
-      "orders_counted": 22335,
-      "orders_edited": 1543,
+      "orders_counted": 22352,
+      "orders_edited": 1544,
       "orders_outside_window": 354,
-      "orders_seen": 27665,
+      "orders_seen": 27682,
       "orders_skipped_test": 0,
       "orders_skipped_voided": 1,
       "orders_with_shipping_discount": 68,
@@ -379034,9 +379078,9 @@
       "refunds_outside_window": 126,
       "refunds_with_adjustments": 302,
       "snowball_attr_without_tag": 50,
-      "snowball_exact": 303,
+      "snowball_exact": 305,
       "snowball_export_without_tag": 0,
-      "snowball_tagged": 686,
+      "snowball_tagged": 688,
       "transactions_truncated": 8
     },
     "funnel_basis": "orders_* = orders created that day (test orders skipped), status as of this run; sku_units / sku_sales = Order.lineItems on the order day; sku_refund_units = refundLineItems on the refund day",
@@ -379052,9 +379096,9 @@
         "orders": 7
       },
       "paypal": {
-        "amount": 239214.23,
+        "amount": 239340.67,
         "fees": 0.0,
-        "orders": 1889
+        "orders": 1890
       },
       "shop_cash": {
         "amount": 9106.33,
@@ -379062,9 +379106,9 @@
         "orders": 290
       },
       "shopify_payments": {
-        "amount": 2476341.76,
-        "fees": 59447.98,
-        "orders": 20274
+        "amount": 2478468.2,
+        "fees": 59503.17,
+        "orders": 20290
       }
     },
     "granted_scope": "read_all_orders,read_analytics,read_customers,read_orders,read_reports,read_shopify_payments_accounts,read_shopify_payments_payouts,read_shopify_payments_disputes",
@@ -379155,7 +379199,7 @@
       "orders_by_source": {
         "billing": 21,
         "none": 0,
-        "shipping": 22494
+        "shipping": 22511
       },
       "unknown_market": "XX",
       "window_totals": {
@@ -379181,9 +379225,9 @@
           "returns": 0.0
         },
         "US": {
-          "discounts": 2263726.29,
-          "gross_sales": 4755141.52,
-          "orders": 22268,
+          "discounts": 2265621.19,
+          "gross_sales": 4759081.52,
+          "orders": 22285,
           "refunded_total": 56854.13,
           "returns": 57107.88
         }
@@ -379248,11 +379292,11 @@
         "reversals": 0.0
       },
       "(link / no code) \u00b7 Peekaboo Affiliate 15": {
-        "commission": 1616.08,
-        "commission_net": 1504.31,
-        "orders": 63,
+        "commission": 1641.37,
+        "commission_net": 1529.6,
+        "orders": 64,
         "program": "Peekaboo Affiliate 15",
-        "revenue": 8080.45,
+        "revenue": 8206.89,
         "reversals": 111.77
       },
       "(link / no code) \u00b7 THANKYOU20_CAMP": {
@@ -379304,11 +379348,11 @@
         "reversals": 0.0
       },
       "CHARLOTTE": {
-        "commission": 1879.91,
-        "commission_net": 1879.91,
-        "orders": 49,
+        "commission": 1916.67,
+        "commission_net": 1916.67,
+        "orders": 50,
         "program": "B1G2F_WEEKEND",
-        "revenue": 6327.07,
+        "revenue": 6449.61,
         "reversals": 0.0
       },
       "DAILYCXT703408": {
@@ -379585,10 +379629,10 @@
       },
       {
         "file": "live feed #1",
-        "rows": 349
+        "rows": 351
       }
     ],
-    "conversions_loaded": 501,
+    "conversions_loaded": 503,
     "programs": {
       "15% CODE + 10% commission": {
         "commission": 150.61,
@@ -379615,11 +379659,11 @@
         "reversals": 31.71
       },
       "B1G2F_WEEKEND": {
-        "commission": 4725.39,
-        "commission_net": 4581.97,
-        "orders": 122,
+        "commission": 4762.15,
+        "commission_net": 4618.73,
+        "orders": 123,
         "rate": 0.30000000000000004,
-        "revenue": 15873.16,
+        "revenue": 15995.7,
         "reversals": 143.42
       },
       "Blog": {
@@ -379647,11 +379691,11 @@
         "reversals": 0.0
       },
       "Peekaboo Affiliate 15": {
-        "commission": 6221.28,
-        "commission_net": 6036.54,
-        "orders": 245,
+        "commission": 6246.56,
+        "commission_net": 6061.82,
+        "orders": 246,
         "rate": 0.20002705810728538,
-        "revenue": 31128.12,
+        "revenue": 31254.56,
         "reversals": 184.74
       },
       "THANKYOU20_CAMP": {
@@ -379712,7 +379756,7 @@
       "Peekaboo Affiliate 15": {
         "payout": "cash",
         "rate": 0.2,
-        "samples": 121
+        "samples": 123
       },
       "THANKYOU20_CAMP": {
         "payout": "cash",
@@ -379727,10 +379771,10 @@
     },
     "tag_prefix": "Referral - SS - ",
     "window_totals": {
-      "commission": 13611.44,
-      "commission_net": 13236.67,
-      "orders": 686,
-      "revenue": 86997.0,
+      "commission": 13673.48,
+      "commission_net": 13298.71,
+      "orders": 688,
+      "revenue": 87245.98,
       "reversals": 374.77
     }
   },
@@ -379738,73 +379782,73 @@
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "discounts": 1842156.43,
-      "fees_missing_orders": 2814,
+      "discounts": 1844051.33,
+      "fees_missing_orders": 2815,
       "gateways": {},
-      "gross_sales": 3837846.69,
-      "net_sales": 1995690.26,
-      "orders": 18146,
+      "gross_sales": 3841786.69,
+      "net_sales": 1997735.36,
+      "orders": 18163,
       "payment_fee_types": {},
-      "payment_fees": 47561.61,
-      "payment_fees_orders": 15270,
+      "payment_fees": 47616.8,
+      "payment_fees_orders": 15286,
       "refunded_shipping": 608.82,
       "refunded_tax": 1953.56,
       "refunded_total": 42956.93,
       "returns": 42728.21,
-      "shipping": 56744.08,
-      "snowball_commission": 11577.97,
-      "snowball_commission_net": 11225.21,
-      "snowball_orders": 540,
-      "snowball_revenue": 67718.93,
+      "shipping": 56798.97,
+      "snowball_commission": 11640.02,
+      "snowball_commission_net": 11287.26,
+      "snowball_orders": 542,
+      "snowball_revenue": 67967.91,
       "snowball_reversals": 352.77,
-      "tax": 134166.18,
-      "total_sales": 2141309.93
+      "tax": 134297.16,
+      "total_sales": 2143540.9
     },
     "mtd": {
-      "discounts": 470394.52,
-      "fees_missing_orders": 725,
+      "discounts": 472289.42,
+      "fees_missing_orders": 726,
       "gateways": {},
-      "gross_sales": 966700.12,
-      "net_sales": 496305.6,
-      "orders": 4543,
+      "gross_sales": 970640.12,
+      "net_sales": 498350.7,
+      "orders": 4560,
       "payment_fee_types": {},
-      "payment_fees": 11749.44,
-      "payment_fees_orders": 3781,
+      "payment_fees": 11804.63,
+      "payment_fees_orders": 3797,
       "refunded_shipping": 125.31,
       "refunded_tax": 435.75,
       "refunded_total": 11987.37,
       "returns": 11964.97,
-      "shipping": 14298.6,
-      "snowball_commission": 2213.18,
-      "snowball_commission_net": 2097.71,
-      "snowball_orders": 89,
-      "snowball_revenue": 11171.0,
+      "shipping": 14353.49,
+      "snowball_commission": 2275.23,
+      "snowball_commission_net": 2159.76,
+      "snowball_orders": 91,
+      "snowball_revenue": 11419.98,
       "snowball_reversals": 115.47,
-      "tax": 33009.39,
-      "total_sales": 531087.56
+      "tax": 33140.37,
+      "total_sales": 533318.53
     },
     "today": {
-      "discounts": 4410.55,
-      "fees_missing_orders": 6,
+      "discounts": 6305.45,
+      "fees_missing_orders": 7,
       "gateways": {},
-      "gross_sales": 9387.5,
-      "net_sales": 4976.95,
-      "orders": 47,
+      "gross_sales": 13327.5,
+      "net_sales": 7022.05,
+      "orders": 64,
       "payment_fee_types": {},
-      "payment_fees": 119.72,
-      "payment_fees_orders": 37,
+      "payment_fees": 174.91,
+      "payment_fees_orders": 53,
       "refunded_shipping": 9.98,
       "refunded_tax": 20.02,
       "refunded_total": 564.47,
       "returns": 528.52,
-      "shipping": 139.72,
-      "snowball_commission": 27.41,
-      "snowball_commission_net": 27.41,
-      "snowball_orders": 1,
-      "snowball_revenue": 137.06,
+      "shipping": 194.61,
+      "snowball_commission": 89.46,
+      "snowball_commission_net": 89.46,
+      "snowball_orders": 3,
+      "snowball_revenue": 386.04,
       "snowball_reversals": 0,
-      "tax": 316.19,
-      "total_sales": 4874.34
+      "tax": 447.17,
+      "total_sales": 7105.31
     }
   },
   "window": {
