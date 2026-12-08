@@ -34,7 +34,7 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "audit-1.3"
+VERSION = "audit-1.4"
 LA = ZoneInfo("America/Los_Angeles")
 AMAZON_STORE = "Cattasaurus - Amazon USA"
 
@@ -243,6 +243,41 @@ class Audit:
                 self.add("B.amazon_sku_detail", "ok", "Amazon: số theo từng dòng đơn của SKU khớp tổng ngày",
                          "Amazon: the per-SKU order-line figures add up to the day totals",
                          f"{det.get('days_this_run')} ngày trong lượt này", f"{det.get('days_this_run')} days this run", lines2)
+        # audit-1.4: three figures the P&L did not book until the accountant's review of 2026-12-07 - tips, the units of
+        # cancelled lines (Shopify sync 2.3) and the sale amounts chargebacks took back (payouts sync 1.2).
+        s = self.load("shopify_pnl.json") or {}
+        sd = s.get("daily") if isinstance(s.get("daily"), dict) else {}
+        si = ((s.get("meta") or {}).get("schema_info") or {})
+        recent = sorted(sd)[-8:-1]
+        gaps = [d for d in recent if not isinstance(sd.get(d), dict) or "tips" not in sd[d] or "sku_units_void" not in sd[d]]
+        lines3 = "Doanh thu Shopify (tip), giá vốn sản phẩm (dòng đơn đã huỷ)"
+        if not si.get("tips_since") or not si.get("units_void_since"):
+            self.add("B.shopify_tips_void", "fail", "Shopify: file không ghi tip và số món không giao (đơn huỷ, dòng bị gỡ)",
+                     "Shopify: the file records neither tips nor the units that never ship",
+                     "fetch_shopify_pnl.py cũ hơn 2.3: tip không vào doanh thu, dòng đơn đã huỷ vẫn bị tính giá vốn (kế toán chỉ ra 07/12/2026)",
+                     "fetch_shopify_pnl.py older than 2.3: tips are not revenue, cancelled lines still take product cost (accountant, 2026-12-07)", lines3)
+        elif gaps:
+            self.add("B.shopify_tips_void", "warn", f"Shopify: {len(gaps)} ngày gần đây thiếu tip / số món không giao",
+                     f"Shopify: {len(gaps)} recent day(s) lack tips / units that never ship", ", ".join(gaps), ", ".join(gaps), lines3)
+        else:
+            self.add("B.shopify_tips_void", "ok", "Shopify: có tip và số món không giao theo ngày",
+                     "Shopify: tips and units that never ship are recorded per day", f"từ {si.get('tips_since')}", f"since {si.get('tips_since')}", lines3)
+        p = self.load("shopify_payouts.json") or {}
+        pdl = p.get("daily") if isinstance(p.get("daily"), dict) else {}
+        precent = sorted(pdl)[-8:-1]
+        pgaps = [d for d in precent if not isinstance(pdl.get(d), dict) or "disputes" not in pdl[d]]
+        lines4 = "Doanh thu Shopify (chargeback)"
+        if not precent or len(pgaps) == len(precent):
+            self.add("B.payout_disputes", "fail", "Shopify Payments: file không ghi số tiền chargeback theo ngày",
+                     "Shopify Payments: the file has no chargeback amounts per day",
+                     "fetch_shopify_payouts.py cũ hơn 1.2: tiền bán bị thu hồi khi khách tranh chấp không được trừ khỏi doanh thu (kế toán chỉ ra 07/12/2026)",
+                     "fetch_shopify_payouts.py older than 1.2: sale amounts taken back on disputes are not deducted from revenue (accountant, 2026-12-07)", lines4)
+        elif pgaps:
+            self.add("B.payout_disputes", "warn", f"Shopify Payments: {len(pgaps)} ngày gần đây thiếu số chargeback",
+                     f"Shopify Payments: {len(pgaps)} recent day(s) lack chargeback amounts", ", ".join(pgaps), ", ".join(pgaps), lines4)
+        else:
+            self.add("B.payout_disputes", "ok", "Shopify Payments: có số tiền chargeback theo ngày",
+                     "Shopify Payments: chargeback amounts are recorded per day", "", "", lines4)
         lp = self.load("loop_subscriptions.json") or {}
         lm = lp.get("meta") or {}
         cache = lm.get("cache")
@@ -560,6 +595,8 @@ def main():
 #   B.amazon_fulfilment, C.amazon_fbm_vs_shipmonk  2026-11-29  merchant-fulfilled Amazon lines got an FBA fee estimate
 #   B.amazon_sku_detail                            2026-12-01  the Product filter spread Amazon's FBA fees by revenue share
 #                                                              (Water Fountain carried the cat caves' fees); sync 2.10 stores them per SKU
+#   B.shopify_tips_void, B.payout_disputes         2026-12-07  the accountant's review: tips ($3.4k in 3 weeks) and chargebacks were
+#                                                              not booked, cancelled order lines still took product cost
 #   D.workflows_near_limit, B.loop                 2026-11-25  Loop sync outgrew its 15-minute limit, cancelled for 4 days
 #   A.fresh.shopify_ltv                            2026-11-24  ShopifyQL throttled, file left unchanged for days
 #   E.meta_credit_limit                            2026-11-29  Meta raised the credit limit, the manual figure kept the alert on "urgent"
