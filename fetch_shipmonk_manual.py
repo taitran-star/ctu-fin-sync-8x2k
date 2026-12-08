@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fetch_shipmonk_manual.py v1.1 - ShipMonk "Manual Store" orders with their product SKUs -> data/shipmonk_manual_orders.csv
+"""fetch_shipmonk_manual.py v1.2 - ShipMonk "Manual Store" orders with their product SKUs -> data/shipmonk_manual_orders.csv
                                  + data/nonrevenue_shipments.json (v1.1: the same orders grouped per day for the dashboard)
 
 The Manual Store holds the orders typed or uploaded into ShipMonk by hand: influencer / creator
@@ -25,6 +25,11 @@ v1.1: data/nonrevenue_shipments.json = the orders that carry NO revenue, per shi
   the vendor. The dashboard prices the units with the receipt-lot cost of the shipping day and books them as
   marketing (US GAAP: products given away to promote = advertising expense). No order number is written.
   `python fetch_shipmonk_manual.py --build-only` rebuilds the JSON from the CSV without calling ShipMonk.
+
+v1.2 (owner 08/12/2026: a box move between two ShipMonk warehouses is not a cost, only its transfer fee is): an order
+  whose number says "transfer", or that ships nothing but empty boxes (…BX-… SKUs), is a stock transfer, whatever its
+  prefix - left out of the give-aways like WFS / SP- / INV-. ("PA1 Transfer to PA2 - …", 1,975 boxes on 30/11/2026, was
+  booked as $10.3k of marketing.) Its ShipMonk fee stays where it always was: in the ShipMonk cost lines.
 """
 import csv
 import json
@@ -36,7 +41,7 @@ from zoneinfo import ZoneInfo
 
 import fetch_shipmonk as fs
 
-VERSION = "1.1"
+VERSION = "1.2"
 OUT = os.environ.get("MANUAL_OUT", "data/shipmonk_manual_orders.csv")
 START = (os.environ.get("MANUAL_START", "") or "").strip()
 ROLLING_DAYS = int(os.environ.get("MANUAL_ROLLING_DAYS", "60") or 60)
@@ -44,6 +49,7 @@ STORE_WORD = (os.environ.get("MANUAL_STORE_WORD", "manual") or "manual").lower()
 OUT_JSON = os.environ.get("NONREV_OUT", "data/nonrevenue_shipments.json")
 TIKTOK_JSON = os.environ.get("NONREV_TIKTOK", "data/tiktok_shop.json")
 CAMPAIGN_RE = re.compile(r"^#?(HLW|AGENCY|ADCRATE|CRTR|GOODO|RAFFLE|FLAPPY)", re.I)
+BOX_SKU_RE = re.compile(r"BX-", re.I)   # v1.2: packaging boxes (PKCTCVBX-SNGL-L, NEW-PKCTCVBX-…, CLMDNTBX-DUO-L)
 MARKET_ID_RE = re.compile(r"^(\d{3}-\d{7}-\d{7}|2000\d{10,12}|\d{17,19})")   # Amazon / Walmart / TikTok order id
 COLS = ["order_number", "order_key", "status", "ordered_day", "shipped_day", "warehouse", "items", "packaging",
         "units", "shipping_cost", "pick_pack_cost", "packaging_cost"]
@@ -99,15 +105,17 @@ def row_of(o, tz):
     }
 
 
-def classify(number, tiktok_paid):
-    """(category, counted) of a Manual Store order by its order number; counted False = not a give-away."""
+def classify(number, tiktok_paid, items=None):
+    """(category, counted) of a Manual Store order by its order number (v1.2: and its items); counted False = not a give-away."""
     n = (number or "").strip()
     u = n.upper()
     if re.fullmatch(r"\d{17,19}", n):
         return ("tiktok_paid", False) if n in tiktok_paid else ("tiktok_sample", True)
     if u.startswith("WAL"):
         return ("walmart", False)
-    if u.startswith(("WFS", "SP-", "INV-")):
+    if u.startswith(("WFS", "SP-", "INV-")) or "TRANSFER" in u:
+        return ("transfer", False)
+    if items and all(BOX_SKU_RE.search(sku) for sku in items):   # v1.2: nothing but empty boxes = a stock move
         return ("transfer", False)
     if u.startswith("INF"):
         return ("influencer", True)
@@ -138,7 +146,7 @@ def build_nonrevenue(rows):
         log(f"WARNING: {TIKTOK_JSON} not readable ({e}) - TikTok paid orders cannot be told from samples")
     daily, totals, excluded = {}, {}, {}
     for r in rows:
-        cat, counted = classify(r.get("order_number"), tiktok_paid)
+        cat, counted = classify(r.get("order_number"), tiktok_paid, parse_items(r.get("items")))
         if not counted:
             excluded[cat] = excluded.get(cat, 0) + 1
             continue
