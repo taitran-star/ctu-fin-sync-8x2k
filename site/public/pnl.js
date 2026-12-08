@@ -1,4 +1,4 @@
-// Cattasaurus P&L dashboard — built from the template by build_site.py (build 913883f672).
+// Cattasaurus P&L dashboard — built from the template by build_site.py (build 07654b0785).
 // Data arrives in window.__LIVE (see the loader in index.html); do not edit by hand, rebuild instead.
 
   // Brand icon set: 24px grid, 2px round strokes with a 16% tint fill (the mascot's line style); colour = currentColor.
@@ -921,8 +921,8 @@
     if(r.sku){
       m.sku = {};
       CH_KEYS.forEach(k=>{ const d = r.sku[k]; if(!d || F[k]<=0) return; let src = d;
-        if(FILTER.market!=='all'){ const mk2 = (r.markets && r.markets[k]) || {}, acc = {units:{}, sales:{}, refunds:{}}; const addTo = (o, from) => Object.entries(from||{}).forEach(([s,v])=>{ o[s] = (o[s]||0) + (+v||0); }); Object.keys(mk2).forEach(cc=>{ if(!mkHas(cc)) return; const b = mk2[cc]; addTo(acc.units, b.sku_units); addTo(acc.sales, b.sku_sales); addTo(acc.refunds, b.sku_refund_units); }); src = acc; }   // V12.7: several markets
-        if(FILTER.product!=='all'){ const pick = o => { const out = {}; Object.entries(o||{}).forEach(([s,v])=>{ if(plHas(productLineOf(s))) out[s] = v; }); return out; }; src = {units: pick(src.units), sales: pick(src.sales), refunds: pick(src.refunds), detail: src.detail ? pick(src.detail) : null}; }
+        if(FILTER.market!=='all'){ const mk2 = (r.markets && r.markets[k]) || {}, acc = {units:{}, sales:{}, refunds:{}, void:{}}; const addTo = (o, from) => Object.entries(from||{}).forEach(([s,v])=>{ o[s] = (o[s]||0) + (+v||0); }); Object.keys(mk2).forEach(cc=>{ if(!mkHas(cc)) return; const b = mk2[cc]; addTo(acc.units, b.sku_units); addTo(acc.sales, b.sku_sales); addTo(acc.refunds, b.sku_refund_units); addTo(acc.void, b.sku_units_void); }); src = acc; }   // V12.7: several markets
+        if(FILTER.product!=='all'){ const pick = o => { const out = {}; Object.entries(o||{}).forEach(([s,v])=>{ if(plHas(productLineOf(s))) out[s] = v; }); return out; }; src = {units: pick(src.units), sales: pick(src.sales), refunds: pick(src.refunds), detail: src.detail ? pick(src.detail) : null, void: src.void ? pick(src.void) : null}; }
         m.sku[k] = src; });
     }
     if(r.funnel){ m.funnel = {}; CH_KEYS.forEach(k=>{ const f = r.funnel[k]; if(!f || F[k]<=0) return; m.funnel[k] = F[k]>=1 ? f : scaleDeep(f, F[k]); }); }
@@ -955,6 +955,16 @@
     // "shipping credits" of Amazon's payment report. Merchant-fulfilled orders keep it; on FBA orders Amazon takes it
     // back as ShippingChargeback, which is already a cost inside the Amazon fees, and shipping refunded is inside refunds.
     const shipBy = {shopify: sum(rows.map(r=> r.shopifyReal ? ((r.shopifyReal.shipping||0) - (r.shopifyReal.refundedShipping||0)) : 0)), amazon: sum(rows.map(r=> r.amazonReal ? (r.amazonReal.shipping||0) : 0))};
+    // V12.27 (the accountant's review of 02-22/11/2026, owner 08/12: "what checks out, fix"): two revenue items the P&L did not book.
+    // Tips customers add at checkout (Shopify reports them as "Tips", outside net sales) and chargebacks = sale amounts the
+    // card networks / PayPal took back on a dispute, net of the ones won back (no Shopify refund records them; the $15
+    // dispute fees were already in the payment fees). Both ride inside shipBy.shopify so every channel net (gross - discounts
+    // - refunds + shipBy) includes them; shipOnlyBy keeps the shipping figure for its own row.
+    const shipOnlyBy = {shopify: shipBy.shopify, amazon: shipBy.amazon};
+    const tipsBy = {shopify: sum(rows.map(r=> r.shopifyReal ? (r.shopifyReal.tips||0) : 0))};
+    const cbBy = {shopify: sum(rows.map(r=> (r.shopifyReal ? -(r.shopifyReal.disputes||0) : 0) + (r.paypalReal ? (r.paypalReal.chargebacks||0) : 0)))};
+    const tipsDays = rows.filter(r=> r.shopifyReal && r.shopifyReal.tipsKnown>0).length, cbDays = rows.filter(r=> r.shopifyReal && r.shopifyReal.disputesKnown>0).length;
+    shipBy.shopify += tipsBy.shopify - cbBy.shopify;
     const shippingIncome = shipBy.shopify + shipBy.amazon;
     const netRevenue = grossSales - discount - refundsTotal + shippingIncome;
     const totalOrders = sum(CH_KEYS.map(k=>orders[k]));
@@ -1293,7 +1303,7 @@
     const shopifyRealDays = rows.filter(r=>r.shopifyReal).length;
     const amazonRealDays = rows.filter(r=>r.amazonReal).length;
 
-    return {n, gross, refund, discountBy, orders, ads, adsAttr, grossSales, discount, refundsTotal, shippingIncome, shipBy, netRevenue, totalOrders, allocShare, maskPartial: partial, unknownDays,
+    return {n, gross, refund, discountBy, orders, ads, adsAttr, grossSales, discount, refundsTotal, shippingIncome, shipBy, shipOnlyBy, tipsBy, cbBy, tipsDays, cbDays, netRevenue, totalOrders, allocShare, maskPartial: partial, unknownDays,
       productCost, productCostEst, cogsEstRate, productCostBy, productCostActual, productCostEstAmount, productCostHasActual, productCostLots, productCostFallback, productCostHasLots, productCostLotUnits, productCostFbUnits, productCostEstUnits, productCostUnits, packaging, fulfillment, postage, cogs, grossProfit, nonAmazonOrders, shopifyTax, shopifyRealDays, amazonRealDays,
       boxCost, boxLots, boxFb, boxUnits, boxLotUnits, boxFbUnits, boxEstUnits, boxDays, boxMode, smPackagingMemo, boxBySku, boxEstDays, boxEstBoxes, boxEstCost, boxInferred,
       shipmonkRealDays, shipmonkOrders, shipmonkUnshipped, shipmonkUnits, shipmonkPickPack, shipmonkByStore, shipmonkByChannel,
@@ -1574,7 +1584,9 @@
       const note = k==='shopify' ? tv(' — returned goods + extra refunds, on the day Shopify processed the refund (= Returns in Shopify Analytics)', ' — hàng trả + tiền hoàn thêm, theo ngày Shopify xử lý hoàn (= Returns trên Shopify Analytics)') : k==='amazon' ? tv(' — booked on the day Amazon refunded', ' — ghi ngày Amazon hoàn tiền') : '';
       rows.push({...stLine(CH_LABEL[k]+note, -a.refund[k], nr, null, 'ref'), detail:true, neg: a.refund[k]>0, hget: x=>-x.refund[k]});
     });
-    if(a.shopifyRealDays>0 || Math.abs(a.shipBy.shopify)>0.005) rows.push({...stLine(tv('Shipping charged to customers — Shopify (what customers paid for shipping, net of shipping refunded; Shopify Analytics keeps it outside gross / net sales)', 'Phí ship khách trả — Shopify (khách trả phí vận chuyển, đã trừ phần hoàn lại; Shopify Analytics để ngoài gross / net sales)'), a.shipBy.shopify, nr, 'var', 'shipinc'), live: a.shopifyRealDays>0, hget: x=>(x.shipBy ? x.shipBy.shopify : 0)});
+    if(a.shopifyRealDays>0 || Math.abs(a.shipBy.shopify)>0.005) rows.push({...stLine(tv('Shipping charged to customers — Shopify (what customers paid for shipping, net of shipping refunded; Shopify Analytics keeps it outside gross / net sales)', 'Phí ship khách trả — Shopify (khách trả phí vận chuyển, đã trừ phần hoàn lại; Shopify Analytics để ngoài gross / net sales)'), (a.shipOnlyBy ? a.shipOnlyBy.shopify : a.shipBy.shopify), nr, 'var', 'shipinc'), live: a.shopifyRealDays>0, hget: x=>(x.shipOnlyBy ? x.shipOnlyBy.shopify : (x.shipBy ? x.shipBy.shopify : 0))});
+    if(a.tipsBy && (a.tipsDays>0 || Math.abs(a.tipsBy.shopify)>0.005)) rows.push({...stLine(tv('Tips from customers — Shopify (added at checkout, net of tips refunded; Shopify Analytics reports them as "Tips", outside gross / net sales)', 'Tip khách gửi — Shopify (khách thêm lúc thanh toán, đã trừ tip hoàn lại; Shopify Analytics ghi ở mục "Tips", ngoài gross / net sales)') + (a.tipsDays<a.shopifyRealDays ? tv(' — '+(a.shopifyRealDays-a.tipsDays)+' day(s) of this period are before the sync recorded tips', ' — '+(a.shopifyRealDays-a.tipsDays)+' ngày của kỳ này có trước khi sync ghi tip') : ''), a.tipsBy.shopify, nr, 'var', 'tips'), live: a.tipsDays>0, hget: x=>(x.tipsBy ? x.tipsBy.shopify : 0)});
+    if(a.cbBy && (a.cbDays>0 || Math.abs(a.cbBy.shopify)>0.005)) rows.push({...stLine(tv('Chargebacks — Shopify Payments + PayPal (sale amounts taken back on a dispute, net of the disputes won back and Shopify Protect credits, on the day the money moved; the dispute fees are in the payment fees below)', 'Chargeback — Shopify Payments + PayPal (tiền bán bị thu hồi khi khách tranh chấp, đã trừ khoản thắng lại và tiền Shopify Protect bù, theo ngày tiền bị trừ; phí tranh chấp nằm ở phí cổng thanh toán bên dưới)') + (a.cbDays<a.shopifyRealDays ? tv(' — '+(a.shopifyRealDays-a.cbDays)+' day(s) of this period are before the payouts sync recorded them', ' — '+(a.shopifyRealDays-a.cbDays)+' ngày của kỳ này có trước khi sync payouts ghi khoản này') : ''), -a.cbBy.shopify, nr, 'var', 'chargeback'), neg: a.cbBy.shopify>0, live: a.cbDays>0, hget: x=>(x.cbBy ? -x.cbBy.shopify : 0)});
     if(Math.abs(a.shipBy.amazon)>0.005) rows.push({...stLine(tv('Shipping charged to customers — Amazon (shipping + gift wrap buyers paid, by order date = "shipping credits" in Amazon\'s payment report; kept on merchant-fulfilled orders, taken back by Amazon on FBA orders inside the Amazon fees below)', 'Phí ship khách trả — Amazon (phí ship + gói quà khách trả, theo ngày đặt = "shipping credits" trên báo cáo thanh toán Amazon; đơn tự giao (FBM) được giữ, đơn FBA Amazon thu lại trong phí Amazon bên dưới)'), a.shipBy.amazon, nr, 'var', 'shipinc'), live: a.amazonRealDays>0, hget: x=>(x.shipBy ? x.shipBy.amazon : 0)});
     rows.push({...stSub(tv('= Net revenue', '= Doanh thu thuần (Net Revenue)'), nr, nr, 'nr'), hget: x=>x.netRevenue});
     // Same split as Gross Sales: each channel's net = its gross - its discounts - its refunds; the four add up to the subtotal.
@@ -3823,7 +3835,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
   // the next lot's cost, the last lot's cost, the other pool's lot cost, data/cogs_skus.json, else the % estimate.
   // P&L precedence: accounting figure for the month+channel (data/cogs_monthly.json) > FIFO lots > % estimate.
   const FIFO_CH_POOL = {amazon:'fba', shopify:'d2c', walmart:'d2c', tiktok:'d2c'};
-  const fifoPoolOf = dest => { const x = String(dest||'').toLowerCase(); if(!x) return null; if(/\bfba\b|\bawd\b|amazon/.test(x)) return 'fba'; if(/shipmonk|\bsat\b|bsf|walmart|uline/.test(x)) return 'd2c'; return null; };
+  const fifoPoolOf = dest => { const x = String(dest||'').toLowerCase(); if(!x) return null; if(/\bfba\b|\bawd\b|amazon/.test(x)) return 'fba'; if(/^shipmonk to1$/.test(x.trim())) return 'ca';   /* V12.27: Toronto */ if(/shipmonk|\bsat\b|bsf|walmart|uline/.test(x)) return 'd2c'; return null; };
   const fifoBaseSku = x => /^amzn\.gr\./i.test(x) ? x.slice(8, 20) : x;
   const fifoSkip = x => x.indexOf('(no sku)')===0 || x==='RETURN-OFFSET' || x==='(non-product)';
   function parseLots(data){
@@ -3879,6 +3891,11 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     _fifo.sig = sig;
     return _fifo;
   }
+  // V12.27 (the accountant's review, 08/12/2026): product cost is taken for the units that ship = units sold - units that
+  // will never ship (removed by an order edit, or the order was cancelled before fulfilment: Shopify sync 2.3
+  // sku_units_void, on the order day). Before, a cancelled line still took a lot. Days of an older sync carry no such
+  // map and count every unit, as before.
+  function fifoUnitsOf(s){ const u = (s && s.units) || {}, v = s && s.void; if(!v) return u; const o = {}; Object.keys(u).forEach(x=>{ const n = (parseFloat(u[x])||0) - (parseFloat(v[x])||0); if(n>0) o[x] = n; }); return o; }
   function buildFifo(){
     if(!LOTS) LOTS = parseLots(COGS_LOTS_LIVE_DATA);
     const st = {ok:false, day:{}, Q:{}, first:null, meta: Object.assign({lots: LOTS.meta.loaded, skus: LOTS.meta.skus}, LOTS.meta)};
@@ -3888,11 +3905,13 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     st.first = sales[0].iso;
     // queues per SKU per pool (one shared queue when the SKU is stocked in one pool only)
     const pools = {};
-    LOTS.lots.forEach(l=>{ if(l.pool) (pools[l.sku] = pools[l.sku] || new Set()).add(l.pool); });
+    // V12.27 (the accountant's review, 08/12/2026): the lots received in Toronto (ShipMonk TO1) are a queue of their own. Before,
+    // they sat in the ShipMonk + SAT queue and US orders took them, although Toronto ships ~20 units a week (to Canada).
+    LOTS.lots.forEach(l=>{ if(l.pool && l.pool!=='ca') (pools[l.sku] = pools[l.sku] || new Set()).add(l.pool); });
     const Q = st.Q;
     LOTS.lots.forEach(l=>{
       if(!l.pool) return;
-      const shared = pools[l.sku].size<2, key = l.sku+'|'+(shared ? '*' : l.pool);
+      const shared = l.pool!=='ca' && pools[l.sku].size<2, key = l.sku+'|'+(shared ? '*' : l.pool);
       const q = Q[key] = Q[key] || {key, sku: l.sku, pool: shared ? '*' : l.pool, home: l.pool, layers:[], last:null, sold:0, rec:0, open:0, onHand:null};
       q.layers.push({inbound: l.inbound, day: l.day, avail: l.received, cost: l.landed, qty: l.qty, left: l.qty, status: l.status, dest: l.dest, eta: l.eta});
     });
@@ -3902,9 +3921,14 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       q.layers.forEach((y,i)=>{ if(y.cost!==null) return; let c = null; for(let j=i-1; j>=0 && c===null; j--) c = q.layers[j].cost; for(let j=i+1; j<q.layers.length && c===null; j++) c = q.layers[j].cost; y.cost = c; y.borrowed = c!==null; });
     });
     const partsFor = (x, k) => { const b = fifoBaseSku(x); if(FIFO_CH_POOL[k]==='fba' && pools[b] && pools[b].has('fba')) return [[b, 1]]; return fifoParts(x); };   // V12.12: an Amazon seller SKU that has FBA lots of its own consumes those (the ShipMonk BOM lists Amazon SKUs too, which sent FBA sales to ShipMonk lots)
-    const keyOf = (sku, ch) => { const ps = pools[sku]; if(!ps) return null; if(ps.size<2) return sku+'|*'; const p = FIFO_CH_POOL[ch]; return ps.has(p) ? sku+'|'+p : null; };
+    const keyOf = (sku, ch) => { const ps = pools[sku]; if(!ps) return Q[sku+'|ca'] ? sku+'|ca' : null; if(ps.size<2) return sku+'|*'; const p = FIFO_CH_POOL[ch]; return ps.has(p) ? sku+'|'+p : null; };
+    // V12.27: Toronto stock serves the orders shipped to Canada = Shopify units of the CA market (within a few units of what
+    // ShipMonk ships from TO1 each month), from the day the SKU's first Toronto lot arrived.
+    const caFirst = {}; Object.values(Q).forEach(q=>{ if(q.pool==='ca' && q.layers.length) caFirst[q.sku] = q.layers[0].day; });
+    const caUnits = (r, x) => { const m = r.markets && r.markets.shopify && r.markets.shopify.CA; if(!m || !m.sku_units) return 0; return Math.max(0, (parseFloat(m.sku_units[x])||0) - (m.sku_units_void ? (parseFloat(m.sku_units_void[x])||0) : 0)); };
+    const fifoCaTake = (r, k, x, n, c, key) => (k==='shopify' && caFirst[c] && r.iso>=caFirst[c] && key!==c+'|ca') ? Math.min(n, caUnits(r, x)) : 0;
     // pass 1: units each queue sells over the replay
-    sales.forEach(r=> Object.keys(r.sku).forEach(k=>{ if(!FIFO_CH_POOL[k]) return; const u = r.sku[k].units||{}; Object.keys(u).forEach(x=>{ const n = parseFloat(u[x])||0; if(n<=0 || fifoSkip(x)) return; partsFor(x, k).forEach(([c,qq])=>{ const key = keyOf(c, k); if(key && Q[key]) Q[key].sold += n*qq; }); }); }));
+    sales.forEach(r=> Object.keys(r.sku).forEach(k=>{ if(!FIFO_CH_POOL[k]) return; const u = fifoUnitsOf(r.sku[k]); Object.keys(u).forEach(x=>{ const n = parseFloat(u[x])||0; if(n<=0 || fifoSkip(x)) return; partsFor(x, k).forEach(([c,qq])=>{ const key = keyOf(c, k), nCa = fifoCaTake(r, k, x, n, c, key); if(nCa>0) Q[c+'|ca'].sold += nCa*qq; if(key && Q[key]) Q[key].sold += (n-nCa)*qq; }); }); }));
     // V11.1: boxes ShipMonk picked per package (sync v1.5+ packaging_items) draw on the box lots in the D2C pool
     // V11.2 (user OK 19/10/2026): months where ShipMonk did not yet list the box on the order (before 10/2025) are
     // ESTIMATED as one box per package shipped, split Large / Jumbo by the caves sold that day (bundles expanded through
@@ -3931,8 +3955,12 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     const smk = (SHIPMONK_INVENTORY && SHIPMONK_INVENTORY.skus) || {}, smkPack = (SHIPMONK_INVENTORY && SHIPMONK_INVENTORY.packaging) || {};   // packaging = box stock (sync v1.5+)
     const onFba = x => { const v = snap[x]; return v ? Math.max(0, (v.total||0) - (v.inbound_working||0) - (v.inbound_shipped||0)) : null; };
     const onSmk = x => { const v = smk[x] || smkPack[x]; return (v && v.on_hand!==null && v.on_hand!==undefined) ? Math.max(0, parseFloat(v.on_hand)||0) : null; };
+    const onTo1 = x => { const v = smk[x], w = v && v.by_warehouse && v.by_warehouse.TO1; return (w && w.on_hand!==null && w.on_hand!==undefined) ? Math.max(0, parseFloat(w.on_hand)||0) : null; };   // V12.27
     Object.values(Q).forEach(q=>{
-      const a = q.pool==='d2c' ? null : onFba(q.sku), b = q.pool==='fba' ? null : onSmk(q.sku);
+      // V12.27: Toronto stock belongs to the Toronto queue only. Boxes have no stock per warehouse in the ShipMonk feed:
+      // the boxes received in Toronto, less what its queue used, are taken to be still there.
+      const caQ = Q[q.sku+'|ca'], t1 = (()=>{ const v = onTo1(q.sku); if(v!==null || !caQ || !smkPack[q.sku]) return v; return Math.max(0, caQ.layers.filter(z=>z.avail).reduce((s,z)=>s+z.qty, 0) - caQ.sold); })(), b0 = q.pool==='fba' ? null : onSmk(q.sku);
+      const a = (q.pool==='d2c' || q.pool==='ca') ? null : onFba(q.sku), b = q.pool==='ca' ? t1 : ((b0!==null && t1!==null && Q[q.sku+'|ca']) ? Math.max(0, b0 - t1) : b0);
       const known = a!==null || b!==null;
       q.onHand = known ? (a||0) + (b||0) : null;
       q.rec = q.layers.filter(y=> y.avail && y.day>=st.first).reduce((t,y)=>t+y.qty, 0);
@@ -3988,7 +4016,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       while(nrI<nrIso.length && nrIso[nrI]<d) priceNonrev(nrIso[nrI++]);   // give-away days with no sales row: priced on the queue as it stands
       Object.keys(r.sku).forEach(k=>{
         if(!FIFO_CH_POOL[k]) return;
-        const u = r.sku[k].units||{}, o = rec[k] = {c:{}, lot:0, fb:0, units:0, lotUnits:0, fbUnits:0, estUnits:0};
+        const u = fifoUnitsOf(r.sku[k]), o = rec[k] = {c:{}, lot:0, fb:0, units:0, lotUnits:0, fbUnits:0, estUnits:0};
         Object.keys(u).forEach(x=>{
           const n = parseFloat(u[x])||0; if(n<=0 || fifoSkip(x)) return;
           let lot = 0, fb = 0, need = 0, lotU = 0, fbU = 0;
@@ -3996,6 +4024,8 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
             const want = n*qq; need += want;
             const key = keyOf(c, k), q = key ? Q[key] : null;
             let rest = want;
+            const nCa = fifoCaTake(r, k, x, n, c, key);   // V12.27: the part shipped to Canada takes the Toronto lots
+            if(nCa>0){ const t = take(Q[c+'|ca'], d, nCa*qq); lot += t.cost; lotU += t.priced; rest -= t.priced; }
             if(q){ const t = take(q, d, rest); lot += t.cost; lotU += t.priced; rest -= t.priced; }
             if(rest>1e-9){ const uc = fallbackCost(c, k, q, d); if(uc!==null){ fb += rest*uc; fbU += rest; rest = 0; } }
           });
@@ -4033,7 +4063,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
   }
   // cost of one day+channel's units per SKU (the row may be masked to a market / product line)
   function fifoCostOfSku(fd, sk){
-    const u = sk.units||{}, sales = sk.sales||{};
+    const u = fifoUnitsOf(sk), sales = sk.sales||{};   // V12.27: the units that ship
     let lot = 0, fb = 0, units = 0, lotU = 0, fbU = 0, estU = 0, S = 0, SE = 0;
     Object.keys(u).forEach(x=>{
       const n = parseFloat(u[x])||0, g = Math.max(0, parseFloat(sales[x])||0); S += g;
@@ -4051,7 +4081,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     const out = {};
     rows.forEach(r=>{
       const sk = r.sku && r.sku[k], fd = F.day[r.iso] && F.day[r.iso][k]; if(!sk || !fd) return;
-      Object.keys(sk.units||{}).forEach(x=>{ const n = parseFloat(sk.units[x])||0, c = fd.c[x]; const o = out[x] = out[x] || {cost:0, units:0, costed:0}; o.units += n; if(c && c.n>0){ const f = n/c.n; o.cost += (c.lot+c.fb)*f; o.costed += (c.lotU+c.fbU)*f; } });
+      const un = fifoUnitsOf(sk); Object.keys(un).forEach(x=>{ const n = parseFloat(un[x])||0, c = fd.c[x]; const o = out[x] = out[x] || {cost:0, units:0, costed:0}; o.units += n; if(c && c.n>0){ const f = n/c.n; o.cost += (c.lot+c.fb)*f; o.costed += (c.lotU+c.fbU)*f; } });
     });
     return out;
   }
@@ -4059,7 +4089,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
   function skuCogsOf(fc, x, units, net, ck, g){
     const f = fc && fc[x];
     if(f && f.costed>0){
-      const rest = Math.max(0, units - f.costed), c1 = skuCost(x);
+      const rest = Math.max(0, Math.min(units, f.units) - f.costed), c1 = skuCost(x);   // V12.27: f.units = the units that ship
       const extra = rest>1e-9 ? (c1!==null ? rest*c1 : (COGS_EST ? COGS_EST.rate : 0)*Math.max(0, net)*(units>0 ? rest/units : 1)) : 0;
       return {cogs: f.cost + extra, real: f.cost + (c1!==null && rest>1e-9 ? rest*c1 : 0)};
     }
@@ -4080,7 +4110,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     const F = fifoState(), L = LOTS || parseLots(COGS_LOTS_LIVE_DATA);
     const k = document.getElementById('lotsKpis');
     if(!L.lots.length){ k.innerHTML = ''; t.innerHTML = ''; setNote('lotsNote', tv('Waiting for data/cogs_lots.json (Notion receipt lots)','Chờ data/cogs_lots.json (lô nhập từ Notion)')); setNote('lotsCaption', ''); return; }
-    const poolName = p => p==='fba' ? 'FBA / AWD' : p==='d2c' ? tv('ShipMonk + SAT','ShipMonk + SAT') : tv('shared','dùng chung');
+    const poolName = p => p==='fba' ? 'FBA / AWD' : p==='d2c' ? tv('ShipMonk + SAT','ShipMonk + SAT') : p==='ca' ? tv('ShipMonk Toronto','ShipMonk Toronto') : tv('shared','dùng chung');
     const rows = F && F.ok ? Object.values(F.Q).map(q=>{
       let left = 0, val = 0; q.layers.forEach(y=>{ if(y.avail && y.left>0){ left += y.left; if(y.cost!==null) val += y.left*y.cost; } });
       const cur = q.layers.find(y=> y.avail && y.left>0) || null;
@@ -4473,7 +4503,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
   function rpPnlParts(a){
     const disc = sum(CH_KEYS.map(k=>a.discountBy[k])), ref = sum(CH_KEYS.map(k=>a.refund[k]));
     return [
-      [tv('Revenue', 'Doanh thu'), [[tv('Gross sales', 'Doanh thu gộp'), a.grossSales], [tv('Discounts', 'Giảm giá'), -disc], [tv('Refunds', 'Hoàn tiền'), -ref], [tv('Shipping charged to customers', 'Phí ship khách trả'), a.shippingIncome||0], [tv('Net revenue', 'Doanh thu thuần'), a.netRevenue, 1], [tv('Orders', 'Đơn hàng'), a.totalOrders, 0, 'int'], ['AOV', a.blendedAOV]]],
+      [tv('Revenue', 'Doanh thu'), [[tv('Gross sales', 'Doanh thu gộp'), a.grossSales], [tv('Discounts', 'Giảm giá'), -disc], [tv('Refunds', 'Hoàn tiền'), -ref], [tv('Shipping charged, tips, less chargebacks', 'Phí ship khách trả + tip − chargeback'), a.shippingIncome||0], [tv('Net revenue', 'Doanh thu thuần'), a.netRevenue, 1], [tv('Orders', 'Đơn hàng'), a.totalOrders, 0, 'int'], ['AOV', a.blendedAOV]]],
       [tv('Costs', 'Chi phí'), [[tv('Product cost', 'Giá vốn sản phẩm'), -a.productCost], [tv('Fulfillment, packaging & postage', 'Fulfillment, bao bì & cước'), -(a.cogs - a.productCost)], [tv('Marketplace fees', 'Phí sàn'), -a.marketplaceFees], [tv('Payment processing', 'Phí thanh toán'), -a.paymentFeesAll], [tv('Order costs', 'Chi phí đơn hàng'), -(a.cogs + a.feesTotal), 1], [tv('Marketing & ads', 'Marketing & quảng cáo'), -a.marketingTotal], [tv('Warehousing & logistics', 'Kho bãi & logistics'), -(a.inventoryHolding + a.logisticsTotal)], ['G&A', -a.gaTotal]]],
       [tv('Profit', 'Lợi nhuận'), [[tv('Gross profit', 'Lợi nhuận gộp'), a.grossProfit], [tv('CM2 — after fees', 'CM2 — sau phí'), a.cmBeforeMarketing], [tv('CM3 — after marketing', 'CM3 — sau marketing'), a.contributionProfit], [tv('EBITDA', 'EBITDA'), a.netProfit, 1], [tv('EBITDA margin', 'Biên EBITDA'), rpRatio(a.netProfit, a.netRevenue), 0, 'pct'], [tv('Depreciation, interest & tax', 'Khấu hao, lãi vay & thuế'), -(a.depreciation + a.interest + a.incomeTax)], [tv('Net profit', 'Lợi nhuận ròng'), a.netIncome, 1]]],
     ];
@@ -4509,7 +4539,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       return {title: tv('Profit by channel', 'Lãi theo kênh'), desc: tv('Each sales channel down to CM3 (after its own fees, fulfillment and marketing). Warehousing and G&A cannot be tied to one channel, so they are not deducted here — the CM3 total equals CM3 on the P&L.', 'Từng kênh bán tới CM3 (sau phí, fulfillment và marketing của chính kênh đó). Kho bãi và G&A không gán được cho một kênh nên không trừ ở đây — tổng CM3 bằng CM3 trên P&L.'),
         cols: [{k:'label', l:tv('Channel', 'Kênh'), t:'text'}, {k:'net', l:tv('Net revenue', 'Doanh thu thuần'), t:'money'}, {k:'orders', l:tv('Orders', 'Đơn'), t:'int'}, {k:'cogs', l:tv('Product cost', 'Giá vốn SP'), t:'money'}, {k:'fulfil', l:'Fulfillment', t:'money'}, {k:'fees', l:tv('Marketplace & payment fees', 'Phí sàn & thanh toán'), t:'money'}, {k:'mkt', l:'Marketing', t:'money'}, {k:'cm', l:'CM3', t:'money', sign:true}, {k:'margin', l:tv('CM3 margin', 'Biên CM3'), t:'pct', sign:true}],
         rows, total: {v: null}, defSort: {k: 'net', dir: -1},
-        detail: r => { const k = r.ch, c = ce[k]; return rpPanel([[tv('Revenue', 'Doanh thu'), [[tv('Gross sales', 'Doanh thu gộp'), a.gross[k]], [tv('Discounts', 'Giảm giá'), -a.discountBy[k]], [tv('Refunds', 'Hoàn tiền'), -a.refund[k]], ...(Math.abs((a.shipBy && a.shipBy[k])||0)>0.005 ? [[tv('Shipping charged to customers', 'Phí ship khách trả'), a.shipBy[k]]] : []), [tv('Net revenue', 'Doanh thu thuần'), c.net, 1], [tv('Orders', 'Đơn hàng'), a.orders[k], 0, 'int'], ['AOV', a.orders[k]>0 ? c.net/a.orders[k] : null]]], [tv('Costs', 'Chi phí'), [[tv('Product cost', 'Giá vốn sản phẩm'), -c.cogs], ['Fulfillment', -c.fulfil], [tv('Marketplace & payment fees', 'Phí sàn & thanh toán'), -c.fees], [tv('Ads', 'Quảng cáo'), -c.ads], [tv('Affiliates & creators', 'Affiliate & creator'), -c.aff]]], [tv('Profit', 'Lợi nhuận'), [['CM3', c.cm, 1], [tv('CM3 margin', 'Biên CM3'), rpRatio(c.cm, c.net), 0, 'pct']]]]); }};
+        detail: r => { const k = r.ch, c = ce[k]; return rpPanel([[tv('Revenue', 'Doanh thu'), [[tv('Gross sales', 'Doanh thu gộp'), a.gross[k]], [tv('Discounts', 'Giảm giá'), -a.discountBy[k]], [tv('Refunds', 'Hoàn tiền'), -a.refund[k]], ...(Math.abs((a.shipBy && a.shipBy[k])||0)>0.005 ? [[tv('Shipping charged, tips, less chargebacks', 'Phí ship khách trả + tip − chargeback'), a.shipBy[k]]] : []), [tv('Net revenue', 'Doanh thu thuần'), c.net, 1], [tv('Orders', 'Đơn hàng'), a.orders[k], 0, 'int'], ['AOV', a.orders[k]>0 ? c.net/a.orders[k] : null]]], [tv('Costs', 'Chi phí'), [[tv('Product cost', 'Giá vốn sản phẩm'), -c.cogs], ['Fulfillment', -c.fulfil], [tv('Marketplace & payment fees', 'Phí sàn & thanh toán'), -c.fees], [tv('Ads', 'Quảng cáo'), -c.ads], [tv('Affiliates & creators', 'Affiliate & creator'), -c.aff]]], [tv('Profit', 'Lợi nhuận'), [['CM3', c.cm, 1], [tv('CM3 margin', 'Biên CM3'), rpRatio(c.cm, c.net), 0, 'pct']]]]); }};
     },
     line: () => {
       const le = lineEconomics(currentRows());
@@ -6400,6 +6430,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
   const payoutFeesMatched = (shopifyMatched && SHOPIFY_PAYOUTS_LIVE_DATA) ? applyShopifyPayoutFees(SHOPIFY_PAYOUTS_LIVE_DATA) : false;   // V12.24: after the Shopify rows - it replaces their fee
   // V10: the "age" line of every baked-in source (Data page) is text in the active language, so it is written here
   // once at boot and again at the start of every renderAll() (the language toggle re-renders everything).
+  try{ if(opexMatched && shopifyMatched) applySatFulfilment(); }catch(e){ console.warn('SAT fulfilment by day', e); }   // V12.27
   function applySourceAges(){
     const fmtD = k => k ? k.slice(8,10)+'/'+k.slice(5,7)+'/'+k.slice(0,4) : '';
     if(amazonStorageMatched){
@@ -6627,6 +6658,9 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
   }
 
   // ---------- live data: ShipMonk per-order fulfillment charges (GitHub Actions sync) ----------
+  // V12.27: money PayPal took back on a dispute - T1106 payment reversal, T1201 chargeback (less T1202 chargeback reversal) -
+  // and its dispute fee T0114. Refunds (T1107) are Shopify refunds already; holds (T1110 / T1111) come back. Positive = cost.
+  function paypalChargebacks(r){ const ev = (r && r.by_event_code) || {}; let s = 0; ['T1106','T1201','T1202','T0114'].forEach(c=>{ if(ev[c]) s += parseFloat(ev[c].amount)||0; }); return -s; }
   function applyPaypalRows(data){
     if(!data || !data.daily) return false;
     paypalMeta = data;
@@ -6641,6 +6675,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
         paymentsCount: Math.round(parseFloat(r.payments_count)||0),
         refunds: parseFloat(r.refunds)||0,
         transactions: Math.round(parseFloat(r.transactions)||0),
+        chargebacks: paypalChargebacks(r),   // V12.27
       };
       matched++;
     });
@@ -6893,6 +6928,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       days[idx].orders.shopify = Math.max(Math.round(parseFloat(r.orders)||0), 0);
       days[idx].shopifyReal = {
         shipping: parseFloat(r.shipping)||0,
+        tips: (parseFloat(r.tips)||0) - (parseFloat(r.tips_refunded)||0), tipsKnown: r.tips!==undefined ? 1 : 0,   // V12.27 (sync 2.3): tips at checkout, net of tips refunded
         tax: parseFloat(r.tax)||0,
         refundedShipping: parseFloat(r.refunded_shipping)||0,   // Shopify nets these out of "Shipping charges"
         refundedTax: parseFloat(r.refunded_tax)||0,             // ... and out of "Taxes" (sync v1.5+, else 0)
@@ -6916,8 +6952,8 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       days[idx].shopifyAttr = (r.attribution && typeof r.attribution === 'object') ? r.attribution : null;
       // sync v2.0+: order funnel counters (status as of the sync) + per-SKU units / pre-discount sales / refund units
       if(r.orders_placed !== undefined) (days[idx].funnel = days[idx].funnel||{}).shopify = {placed: Math.round(+r.orders_placed||0), paid: r.orders_paid===undefined ? null : Math.round(+r.orders_paid||0), fulfilled: Math.round(+r.orders_fulfilled||0), partial: Math.round(+r.orders_partially_fulfilled||0), cancelled: Math.round(+r.orders_cancelled||0), refunded: r.orders_refunded===undefined ? null : Math.round(+r.orders_refunded||0)};
-      if(r.sku_units && typeof r.sku_units==='object') (days[idx].sku = days[idx].sku||{}).shopify = {units: skuAlias(r.sku_units), sales: skuAlias(r.sku_sales||{}, true), refunds: skuAlias(r.sku_refund_units||{})};   // V12: SKU-less lines mapped
-      if(r.markets && typeof r.markets==='object'){ const mk = {}; Object.keys(r.markets).forEach(cc=>{ const b = r.markets[cc]; mk[cc] = (b && typeof b==='object') ? Object.assign({}, b, {sku_units: skuAlias(b.sku_units||{}), sku_sales: skuAlias(b.sku_sales||{}, true), sku_refund_units: skuAlias(b.sku_refund_units||{})}) : b; }); (days[idx].markets = days[idx].markets||{}).shopify = mk; }   // sync v2.1+: per-country split
+      if(r.sku_units && typeof r.sku_units==='object') (days[idx].sku = days[idx].sku||{}).shopify = {units: skuAlias(r.sku_units), sales: skuAlias(r.sku_sales||{}, true), refunds: skuAlias(r.sku_refund_units||{}), void: (r.sku_units_void && typeof r.sku_units_void==='object') ? skuAlias(r.sku_units_void) : null};   // V12: SKU-less lines mapped
+      if(r.markets && typeof r.markets==='object'){ const mk = {}; Object.keys(r.markets).forEach(cc=>{ const b = r.markets[cc]; mk[cc] = (b && typeof b==='object') ? Object.assign({}, b, {sku_units: skuAlias(b.sku_units||{}), sku_sales: skuAlias(b.sku_sales||{}, true), sku_refund_units: skuAlias(b.sku_refund_units||{}), sku_units_void: skuAlias(b.sku_units_void||{})}) : b; }); (days[idx].markets = days[idx].markets||{}).shopify = mk; }   // sync v2.1+: per-country split
       matched++; sumGross += gross;
     });
     return matched>0;
@@ -6942,6 +6978,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       sr.feesActual = true; sr.feesActualPartial = partial && byOrder>fee;
       sr.payoutFeeBy = (partial && byOrder>fee) ? {CHARGE: byOrder} : Object.assign({}, r.by||{});
       sr.feeTypes = {};   // the per-order fee types no longer add up to the line
+      sr.disputes = parseFloat(r.disputes)||0; sr.disputesKnown = r.disputes!==undefined ? 1 : 0;   // V12.27 (payouts 1.2): sale amounts a chargeback took back (-) or returned (+)
       payoutFeeMeta.days++;
     });
     return payoutFeeMeta.days>0;
@@ -7091,6 +7128,37 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     });
     const expensed = (Array.isArray(A.expensed) ? A.expensed : []).filter(e=>e && typeof e==='object' && isM(e.month)).map(e=>Object.assign({}, e, {amount: num(e.amount)}));
     return {policy: pol, fixed, prepaid, expensed, sched};
+  }
+  // V12.27: Andejian (SAT) ships the fountain line and bills per order. The month's figure in data/opex_monthly.json was
+  // spread evenly over the days; the accountant books it with the items shipped. Now a month with an invoice figure keeps
+  // its total, placed on its days by the fountain-line units sold on Shopify (once the month is over), and a month without
+  // one is accrued day by day = units x orders per unit x rate per order (0.90 x $6.70: the ratio checked against the
+  // three invoiced periods, 0.88 / 0.90 / 0.95). Override with "sat_fulfilment" in data/opex_monthly.json.
+  function applySatFulfilment(){
+    const SAT_FUL = Object.assign({from:'2026-11-01', per_order:6.70, orders_per_unit:0.90, lines:['fountain','filters']}, (OPEX_MONTHLY_LIVE_DATA && OPEX_MONTHLY_LIVE_DATA.sat_fulfilment) || {});
+    const satFulMeta = {months:{}}; if(opexMeta) opexMeta.sat = satFulMeta;
+    const lineSet = new Set(SAT_FUL.lines||[]), rate = (+SAT_FUL.per_order||0) * (+SAT_FUL.orders_per_unit||0);
+    if(!(rate>0) || !lineSet.size) return false;
+    const unitsOf = d => { const s = d.sku && d.sku.shopify; if(!s) return null; const u = fifoUnitsOf(s); let n = 0; Object.keys(u).forEach(x=>{ if(lineSet.has(productLineOf(x))) n += parseFloat(u[x])||0; }); return n; };
+    const byMonth = {};
+    days.forEach(d=>{ if(d.iso<SAT_FUL.from || !d.opex || !d.opex.vals) return; (byMonth[d.iso.slice(0,7)] = byMonth[d.iso.slice(0,7)] || []).push(d); });
+    satFulMeta.rate = rate;
+    Object.keys(byMonth).forEach(m=>{
+      const ds = byMonth[m], us = ds.map(unitsOf); if(!us.some(u=>u!==null)) return;
+      const U = sum(us.map(u=>u||0)), e = opexMeta && opexMeta.est && opexMeta.est[m];
+      const entered = e ? (e.basis && e.basis.ful_other==='entered') : ds.some(d=> d.opex.given && d.opex.given.ful_other && !d.opex.est);
+      const dim = new Date(Date.UTC(+m.slice(0,4), +m.slice(5,7), 0)).getUTCDate();
+      if(entered){
+        if(ds.length<dim || !(U>0)) return;   // month still running: the invoice figure stays spread evenly
+        const T = sum(ds.map(d=> d.opex.vals.ful_other||0));
+        ds.forEach((d,i)=>{ d.opex.vals.ful_other = T*(us[i]||0)/U; });
+        satFulMeta.months[m] = {basis:'invoice', total:T, units:U};
+      } else {
+        ds.forEach((d,i)=>{ if(us[i]===null) return; d.opex.vals.ful_other = us[i]*rate; if(d.opex.given) d.opex.given.ful_other = true; if(d.opex.has) d.opex.has.ful_other = us[i]>0; });
+        satFulMeta.months[m] = {basis:'units', total:U*rate, units:U};
+      }
+    });
+    return true;
   }
   function applyOpexRows(data){
     if(!data || !data.months) return false;
