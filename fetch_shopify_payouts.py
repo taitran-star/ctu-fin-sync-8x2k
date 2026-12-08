@@ -32,7 +32,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-SCRIPT_VERSION = "1.1"
+SCRIPT_VERSION = "1.2"
 SHOP = os.environ.get("SHOPIFY_SHOP", "").strip().lower().replace("https://", "").rstrip("/")
 API_VERSION = os.environ.get("SHOPIFY_API_VERSION", "2026-07").strip()
 TZ_NAME = os.environ.get("REPORT_TIMEZONE", "America/Los_Angeles").strip() or "America/Los_Angeles"
@@ -211,8 +211,18 @@ def fee_group(t):
     return "OTHER"
 
 
+# v1.2 (2026-12-08): money a chargeback moved, per day - what Shopify took back when a dispute was opened
+# (DISPUTE_WITHDRAWAL, negative), gave back when it was won (DISPUTE_REVERSAL) and Shopify Protect credits.
+# The $15 fees stay in daily.fee / by.DISPUTE as before; these are the sale amounts, which no refund records.
+DISPUTE_AMOUNT_PREFIXES = ("DISPUTE", "CHARGEBACK", "SELLER_PROTECTION")
+
+
 def add_daily(daily, day, t, a, f):
-    d = daily.setdefault(day, {"fee": 0.0, "by": {}, "charges": 0.0, "n": 0, "refunds": 0.0})
+    d = daily.setdefault(day, {"fee": 0.0, "by": {}, "charges": 0.0, "n": 0, "refunds": 0.0, "disputes": 0.0, "disputes_n": 0})
+    if t.startswith(DISPUTE_AMOUNT_PREFIXES):
+        d["disputes"] = d.get("disputes", 0.0) + a
+        if t == "DISPUTE_WITHDRAWAL":
+            d["disputes_n"] = d.get("disputes_n", 0) + 1
     d["fee"] += f
     if f:
         g = fee_group(t)
@@ -226,7 +236,8 @@ def add_daily(daily, day, t, a, f):
 
 def rounded_daily(daily):
     return {day: {"fee": round(d["fee"], 2), "by": {k: round(v, 2) for k, v in sorted(d["by"].items()) if abs(v) >= 0.005},
-                  "charges": round(d["charges"], 2), "n": d["n"], "refunds": round(d["refunds"], 2)}
+                  "charges": round(d["charges"], 2), "n": d["n"], "refunds": round(d["refunds"], 2),
+                  "disputes": round(d.get("disputes", 0.0), 2), "disputes_n": d.get("disputes_n", 0)}
             for day, d in sorted(daily.items())}
 
 

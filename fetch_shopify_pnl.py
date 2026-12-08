@@ -189,7 +189,7 @@ try:
 except ImportError:  # pragma: no cover
     ZoneInfo = None
 
-SCRIPT_VERSION = "2.2"   # 2.0 = order funnel counters + per-SKU units / sales / refund units per day (additive)
+SCRIPT_VERSION = "2.3"   # 2.0 = order funnel counters + per-SKU units / sales / refund units per day (additive)
                          # 2.1 = per-market (country) split of every daily row (additive)
                          # 2.2 = line items without a SKU keyed "(no sku) <line item name>" instead of one "(no sku)" bucket
 SCHEMA = 3   # 3 = daily "attribution" block (customer-journey last-touch channels). Kept at 3 on purpose: the
@@ -236,7 +236,17 @@ FEE_KINDS = {"SALE", "CAPTURE"}   # transaction kinds that carry Shopify Payment
 # byte-for-byte what they were. Older history days lack them (history_merge keeps old rows as-is).
 FUNNEL_FIELDS = ["orders_placed", "orders_paid", "orders_fulfilled", "orders_partially_fulfilled",
                  "orders_cancelled", "orders_refunded"]
-SKU_FIELDS = ["sku_units", "sku_refund_units", "sku_sales"]
+SKU_FIELDS = ["sku_units", "sku_refund_units", "sku_sales", "sku_units_void"]
+# v2.3 (2026-12-08, the accountant's review of the weekly P&L):
+#   tips / tips_refunded  = what customers added as a tip at checkout (Order.totalTipReceivedSet) on the order day, and the
+#                           tip lines refunded on the refund day. Tips are outside gross / net sales (Shopify Analytics
+#                           reports them as "Tips"); the P&L books them as revenue.
+#   sku_units_void        = units of a booked order that will never ship: removed by an order edit or cancelled before
+#                           fulfilment (LineItem.nonFulfillableQuantity), on the ORDER day next to sku_units. The units
+#                           stay in sku_units (Shopify's gross sales keep them, a return offsets them); the dashboard
+#                           takes product cost for sku_units - sku_units_void. Lines that need no shipping are left alone.
+# Like the v2.0 keys they are kept out of DAILY_FIELDS so every earlier figure stays byte-for-byte what it was.
+TIP_FIELDS = ["tips", "tips_refunded"]
 PAID_STATUSES = {"PAID", "PARTIALLY_REFUNDED", "REFUNDED"}   # displayFinancialStatus values of an order that was (ever) paid
 NO_SKU = "(no sku)"
 LINE_ITEMS_FIRST = max(1, int(os.environ.get("LINE_ITEMS_FIRST", "50")))
@@ -260,6 +270,8 @@ def add_funnel_fields(d):
         d.setdefault(f, 0)
     for f in SKU_FIELDS:
         d.setdefault(f, {})
+    for f in TIP_FIELDS:
+        d.setdefault(f, 0)
     return d
 
 
@@ -270,7 +282,11 @@ def schema_info(daily):
     sku_days = [day for day, row in daily.items() if isinstance(row, dict) and "sku_units" in row]
     status_days = [day for day, row in daily.items() if isinstance(row, dict) and "orders_placed" in row]
     market_days = [day for day, row in daily.items() if isinstance(row, dict) and MARKET_KEY in row]
+    tip_days = [day for day, row in daily.items() if isinstance(row, dict) and "tips" in row]
+    void_days = [day for day, row in daily.items() if isinstance(row, dict) and "sku_units_void" in row]
     return {"sku_units_since": min(sku_days) if sku_days else None,
+            "tips_since": min(tip_days) if tip_days else None,          # v2.3
+            "units_void_since": min(void_days) if void_days else None,  # v2.3
             "statuses_since": min(status_days) if status_days else None,
             "markets_since": min(market_days) if market_days else None}   # v2.1
 
@@ -285,7 +301,7 @@ def schema_info(daily):
 MARKET_KEY = "markets"
 MARKET_COUNT_FIELDS = ["orders"]
 MARKET_MONEY_FIELDS = ["gross_sales", "discounts", "returns", "refunded_total"]
-MARKET_SKU_FIELDS = ["sku_units", "sku_sales", "sku_refund_units"]
+MARKET_SKU_FIELDS = ["sku_units", "sku_sales", "sku_refund_units", "sku_units_void"]
 UNKNOWN_MARKET = "XX"   # no shipping and no billing country on the order (or the app may not read addresses)
 
 
@@ -396,12 +412,13 @@ query Orders($first: Int!, $after: String, $q: String, $refundsFirst: Int!, $lin
       totalShippingPriceSet { shopMoney { amount } }
       totalTaxSet { shopMoney { amount } }
       totalPriceSet { shopMoney { amount } }
+      totalTipReceivedSet { shopMoney { amount } }
       shippingLines(first: 5) {
         nodes { originalPriceSet { shopMoney { amount } } discountedPriceSet { shopMoney { amount } } }
       }
       lineItems(first: $lineItemsFirst) {
         pageInfo { hasNextPage endCursor }
-        nodes { sku name quantity title requiresShipping originalUnitPriceSet { shopMoney { amount } } }
+        nodes { sku name quantity nonFulfillableQuantity title requiresShipping originalUnitPriceSet { shopMoney { amount } } }
       }
       transactions(first: 8) {
         kind status gateway processedAt
@@ -497,7 +514,7 @@ query LineItemsPage($id: ID!, $first: Int!, $after: String) {
       id
       lineItems(first: $first, after: $after) {
         pageInfo { hasNextPage endCursor }
-        nodes { sku name quantity title requiresShipping originalUnitPriceSet { shopMoney { amount } } }
+        nodes { sku name quantity nonFulfillableQuantity title requiresShipping originalUnitPriceSet { shopMoney { amount } } }
       }
     }
   }
@@ -961,6 +978,18 @@ def is_tip_item(line_item):
     return (li.get("title") or "").strip().lower() == "tip" and not li.get("requiresShipping", True)
 
 
+def line_void(node, qty):
+    """v2.3: units of a line that will never ship (removed by an order edit, or cancelled before fulfilment) =
+    LineItem.nonFulfillableQuantity, never more than the line's quantity. A line that needs no shipping -> 0."""
+    if (node or {}).get("requiresShipping") is False:
+        return 0
+    try:
+        v = int((node or {}).get("nonFulfillableQuantity") or 0)
+    except (TypeError, ValueError):
+        return 0
+    return max(0, min(int(qty or 0), v))
+
+
 def line_quantity(node):
     """Int quantity of a line item / refund line item node; anything odd -> 0."""
     try:
@@ -1373,7 +1402,7 @@ class Aggregator:
             "journeys_deferred": 0, "journeys_resolved_by_moments": 0, "journeys_moments_truncated": 0,
             "journeys_unresolved": 0,
             # v2.0 per-SKU units: line items read / skipped, orders whose line items needed an extra page
-            "line_items_counted": 0, "line_items_without_sku": 0, "line_items_tips": 0, "line_items_zero_qty": 0,
+            "line_items_counted": 0, "line_items_without_sku": 0, "line_items_tips": 0, "line_items_zero_qty": 0, "line_units_void": 0,
             "line_items_truncated": 0, "line_items_pages_failed": 0, "refund_line_units": 0,
         }
         self.gateways = {}
@@ -1467,6 +1496,7 @@ class Aggregator:
             d["net_sales"] += subtotal
             d["shipping"] += shipping
             d["tax"] += tax
+            d["tips"] += money(o.get("totalTipReceivedSet"))   # v2.3
             self.counts["orders_counted"] += 1
             self.add_payment_fees(o, d)
             # v2.1: the same sale inside the order's market bucket of the same day (so the split adds up)
@@ -1521,6 +1551,7 @@ class Aggregator:
         touched_window = False
         for r in refunds:
             li_nodes = [li for li in ((r.get("refundLineItems") or {}).get("nodes") or []) if not is_tip_line(li)]
+            tip_ref = sum(money(li.get("subtotalSet")) for li in ((r.get("refundLineItems") or {}).get("nodes") or []) if is_tip_line(li))   # v2.3
             self.counts["refund_tip_lines"] += len(((r.get("refundLineItems") or {}).get("nodes") or [])) - len(li_nodes)
             sl_nodes = ((r.get("refundShippingLines") or {}).get("nodes") or [])
             adj_nodes = ((r.get("orderAdjustments") or {}).get("nodes") or [])
@@ -1543,6 +1574,7 @@ class Aggregator:
             returned_value = items_sub - adj_amount
             refunded_tax = items_tax + ship_tax - adj_tax
             d = self.bucket(rday)
+            d["tips_refunded"] += tip_ref   # v2.3
             d["returns"] += returned_value
             d["refunded_shipping"] += ship_ref
             d["refunded_tax"] += refunded_tax
@@ -1636,6 +1668,12 @@ class Aggregator:
             if key.startswith(NO_SKU):
                 self.counts["line_items_without_sku"] += 1
             d["sku_units"][key] = d["sku_units"].get(key, 0) + qty
+            void = line_void(li, qty)   # v2.3: units of this line that will never ship
+            if void > 0:
+                d["sku_units_void"][key] = d["sku_units_void"].get(key, 0) + void
+                if md is not None:
+                    md["sku_units_void"][key] = md["sku_units_void"].get(key, 0) + void
+                self.counts["line_units_void"] += void
             # pre-discount, like gross_sales (= subtotal + discounts = sum of original line prices)
             d["sku_sales"][key] = d["sku_sales"].get(key, 0.0) + money(li.get("originalUnitPriceSet")) * qty
             if md is not None:   # v2.1: same units / sales inside the order's market bucket
@@ -1826,6 +1864,8 @@ class Aggregator:
             d["snowball_commission_net"] = d["snowball_commission"] - d["snowball_reversals"]
             for f in MONEY_FIELDS:
                 d[f] = round(d[f], 2)
+            for f in TIP_FIELDS:   # v2.3
+                d[f] = round(d.get(f, 0), 2)
             for g in d["gateways"].values():
                 g["amount"] = round(g["amount"], 2)
             for k in list(d["payment_fee_types"]):
