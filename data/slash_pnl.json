@@ -1,24 +1,23 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T00:21:32Z",
+ "generated_at": "2026-12-09T13:38:21Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2026-12-09",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3554,
-  "charges": 882,
+  "transactions_read": 3564,
+  "charges": 886,
   "stats": {
-   "status:posted": 2705,
-   "rail:rtp": 12,
-   "rail:ach": 960,
+   "status:posted": 2715,
+   "rail:rtp": 13,
+   "rail:ach": 961,
    "rail:fee": 110,
    "rail:wire": 35,
-   "status:failed": 845,
-   "rail:card": 1965,
-   "rail:other": 472,
-   "status:pending": 4
+   "status:failed": 849,
+   "rail:card": 1971,
+   "rail:other": 474
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -210,8 +209,9 @@
    "UPW": 2609.35
   },
   "2026-12": {
+   "AGENCY": 20000.0,
    "KLV": 1690.0,
-   "MC": 1646.23,
+   "MC": 1916.23,
    "MT": 1013.95,
    "SHOP": 15145.49,
    "SUP": 24541.96,
@@ -326,8 +326,9 @@
    "UPW": 2609.35
   },
   "2026-12": {
+   "AGENCY": 20000.0,
    "KLV": 1690.0,
-   "MC": 1837.06,
+   "MC": 2107.06,
    "MT": 1326.71,
    "SHOP": 15145.49,
    "SUP": 24541.96,
@@ -382,10 +383,7 @@
    "MC": 82.5
   }
  },
- "pending": {
-  "AGENCY": 20000.0,
-  "SHOP": -64979.12
- },
+ "pending": {},
  "charges": [
   {
    "d": "2026-04-02",
@@ -8096,6 +8094,36 @@
   },
   {
    "d": "2026-12-08",
+   "v": "Adcrate",
+   "l": "AGENCY",
+   "a": 10000.0,
+   "k": "ach",
+   "cy": "M",
+   "memo": "payment Meta Ad Spend with Performance Fee (Sept 2026) - Minimum Monthly Commitm",
+   "desc": "ACH Withdrawal to Adcrate Ltd",
+   "payee": "Adcrate Ltd"
+  },
+  {
+   "d": "2026-12-08",
+   "v": "Adcrate",
+   "l": "AGENCY",
+   "a": 10000.0,
+   "k": "ach",
+   "cy": "M",
+   "memo": "Payment For the period 01 October 2026-31 October 2026 Following minimum monthly",
+   "desc": "Payment For the period 01 October 2026-31 October 2026 Following minim",
+   "payee": "Adcrate Ltd"
+  },
+  {
+   "d": "2026-12-08",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 240.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-08",
    "v": "Higgsfield",
    "l": "MC",
    "a": 240.0,
@@ -8131,6 +8159,14 @@
    "v": "Uline",
    "l": "SUP",
    "a": 10686.87,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-09",
+   "v": "Grok / xAI",
+   "l": "MC",
+   "a": 30.0,
    "k": "card",
    "cy": "U"
   }
