@@ -1,23 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T13:38:21Z",
+ "generated_at": "2026-12-10T04:39:28Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-09",
+  "to": "2026-12-10",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3564,
-  "charges": 886,
+  "transactions_read": 3575,
+  "charges": 889,
   "stats": {
-   "status:posted": 2715,
+   "status:posted": 2720,
    "rail:rtp": 13,
-   "rail:ach": 961,
+   "rail:ach": 965,
    "rail:fee": 110,
    "rail:wire": 35,
-   "status:failed": 849,
-   "rail:card": 1971,
-   "rail:other": 474
+   "status:failed": 850,
+   "rail:card": 1976,
+   "rail:other": 476,
+   "status:pending": 5
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -210,12 +211,12 @@
   },
   "2026-12": {
    "AGENCY": 20000.0,
-   "KLV": 1690.0,
-   "MC": 1916.23,
+   "KLV": 1820.0,
+   "MC": 2156.23,
    "MT": 1013.95,
    "SHOP": 15145.49,
    "SUP": 24541.96,
-   "SW": 908.85,
+   "SW": 916.0,
    "TAX": 2325.0,
    "UPW": 502.33
   }
@@ -327,12 +328,12 @@
   },
   "2026-12": {
    "AGENCY": 20000.0,
-   "KLV": 1690.0,
-   "MC": 2107.06,
+   "KLV": 1820.0,
+   "MC": 2347.06,
    "MT": 1326.71,
    "SHOP": 15145.49,
    "SUP": 24541.96,
-   "SW": 908.85,
+   "SW": 916.0,
    "TAX": 2381.26,
    "UPW": 502.33
   },
@@ -383,7 +384,10 @@
    "MC": 82.5
   }
  },
- "pending": {},
+ "pending": {
+  "SHOP": -54485.39,
+  "MC": 158.25
+ },
  "charges": [
   {
    "d": "2026-04-02",
@@ -8164,11 +8168,35 @@
   },
   {
    "d": "2026-12-09",
+   "v": "Atlassian",
+   "l": "SW",
+   "a": 7.15,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-09",
    "v": "Grok / xAI",
    "l": "MC",
    "a": 30.0,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-09",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 240.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-09",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
   }
  ],
  "unclassified_card": [
