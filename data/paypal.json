@@ -18812,32 +18812,44 @@
       "refunds_count": 0,
       "transactions": 49,
       "withdrawals": 6375.67
+    },
+    "2026-12-11": {
+      "by_event_code": {},
+      "fees": 0,
+      "fees_credited": 0,
+      "other": 0,
+      "payments": 0,
+      "payments_count": 0,
+      "refunds": 0,
+      "refunds_count": 0,
+      "transactions": 0,
+      "withdrawals": 0
     }
   },
-  "generated_at": "2026-12-11T07:37:17Z",
+  "generated_at": "2026-12-11T08:07:20Z",
   "meta": {
     "api_requests": 6,
     "api_retries": 0,
     "counts": {
-      "transactions_counted": 2202,
+      "transactions_counted": 2177,
       "transactions_duplicate": 0,
       "transactions_not_success": 14,
-      "transactions_outside_window": 27,
-      "transactions_seen": 2243,
+      "transactions_outside_window": 25,
+      "transactions_seen": 2216,
       "transactions_without_date": 0
     },
     "currencies_seen": {
       "CAD": 24,
-      "USD": 4269
+      "USD": 4220
     },
     "event_codes_seen": {
       "T0000": 1,
-      "T0003": 73,
-      "T0006": 2035,
+      "T0003": 72,
+      "T0006": 2012,
       "T0114": 3,
-      "T0200": 18,
+      "T0200": 16,
       "T0300": 6,
-      "T0400": 40,
+      "T0400": 39,
       "T1106": 2,
       "T1107": 56,
       "T1110": 5,
@@ -18853,13 +18865,13 @@
           "start": "2025-01-01"
         }
       ],
-      "days": 709,
+      "days": 710,
       "fetched": {
-        "end": "2026-12-10",
-        "start": "2026-10-26"
+        "end": "2026-12-11",
+        "start": "2026-10-27"
       },
       "first_day": "2025-01-01",
-      "last_day": "2026-12-10",
+      "last_day": "2026-12-11",
       "missing_count": 0,
       "missing_days": [],
       "mode": "rolling",
@@ -18871,22 +18883,22 @@
     "script_version": "1.0",
     "slices": 2,
     "warnings": [
-      "transactions in currencies other than USD were summed as-is: {'USD': 4269, 'CAD': 24}"
+      "transactions in currencies other than USD were summed as-is: {'USD': 4220, 'CAD': 24}"
     ]
   },
   "source": "paypal_transaction_search",
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "fees": 7604.75,
+      "fees": 7343.48,
       "fees_credited": 0,
-      "other": -567.03,
-      "payments": 185798.84,
-      "payments_count": 1544,
+      "other": -509.0,
+      "payments": 179349.8,
+      "payments_count": 1489,
       "refunds": 4091.86,
       "refunds_count": 39,
-      "transactions": 1624,
-      "withdrawals": 185298.28
+      "transactions": 1566,
+      "withdrawals": 168197.95
     },
     "mtd": {
       "fees": 2655.64,
@@ -18900,20 +18912,20 @@
       "withdrawals": 60534.81
     },
     "today": {
-      "fees": 228.34,
+      "fees": 0,
       "fees_credited": 0,
       "other": 0,
-      "payments": 5619.84,
-      "payments_count": 48,
+      "payments": 0,
+      "payments_count": 0,
       "refunds": 0,
       "refunds_count": 0,
-      "transactions": 49,
-      "withdrawals": 6375.67
+      "transactions": 0,
+      "withdrawals": 0
     }
   },
   "window": {
-    "end": "2026-12-10",
-    "start": "2026-10-26"
+    "end": "2026-12-11",
+    "start": "2026-10-27"
   },
   "window_days": 45
 }
