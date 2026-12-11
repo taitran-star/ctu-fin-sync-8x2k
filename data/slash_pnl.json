@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-11T06:49:42Z",
+ "generated_at": "2026-12-11T13:38:18Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2026-12-11",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3595,
-  "charges": 895,
+  "transactions_read": 3599,
+  "charges": 897,
   "stats": {
-   "status:posted": 2733,
+   "status:posted": 2739,
    "rail:rtp": 13,
    "rail:ach": 974,
    "rail:fee": 110,
    "rail:wire": 37,
-   "status:failed": 852,
-   "rail:card": 1983,
+   "status:failed": 853,
+   "rail:card": 1987,
    "rail:other": 478,
-   "status:pending": 10
+   "status:pending": 7
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -210,10 +210,11 @@
    "UPW": 2609.35
   },
   "2026-12": {
+   "ADS_CARD": 894897.47,
    "AGENCY": 20000.0,
    "KLV": 2210.0,
-   "MC": 2574.48,
-   "MT": 1013.95,
+   "MC": 2732.73,
+   "MT": 1131.95,
    "SHOP": 15145.49,
    "SUP": 24541.96,
    "SW": 916.0,
@@ -329,8 +330,8 @@
   "2026-12": {
    "AGENCY": 20000.0,
    "KLV": 2210.0,
-   "MC": 2765.31,
-   "MT": 1326.71,
+   "MC": 2923.56,
+   "MT": 1444.71,
    "SHOP": 15145.49,
    "SUP": 24541.96,
    "SW": 916.0,
@@ -385,7 +386,7 @@
   }
  },
  "pending": {
-  "SHOP": -65333.0
+  "MT": 34.49
  },
  "charges": [
   {
@@ -8244,6 +8245,22 @@
    "a": 130.0,
    "k": "card",
    "cy": "M"
+  },
+  {
+   "d": "2026-12-11",
+   "v": "Adnova.ai",
+   "l": "MT",
+   "a": 118.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-11",
+   "v": "OpenRouter",
+   "l": "MC",
+   "a": 158.25,
+   "k": "card",
+   "cy": "U"
   }
  ],
  "unclassified_card": [
