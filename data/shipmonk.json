@@ -1,6 +1,6 @@
 {
   "bom": {
-    "as_of": "2026-12-11T08:12:22Z",
+    "as_of": "2026-12-11T08:42:06Z",
     "bundles": {
       "\bCLMDNT-V1": {
         "\bCLMDNT-V1": 1
@@ -55908,7 +55908,7 @@
       "cost_missing_orders": 17,
       "foreign_cost": {},
       "orders": 832,
-      "orders_onhold": 44,
+      "orders_onhold": 43,
       "orders_shipped": 117,
       "orders_unshipped": 715,
       "packages": 134,
@@ -55926,6 +55926,56 @@
       "shipping_cost": 15176.07,
       "total_cost": 17657.49,
       "units": 1662
+    },
+    "2026-12-11": {
+      "by_carrier": {
+        "ShipMonk": {
+          "orders": 1,
+          "shipping_cost": 16.65
+        },
+        "unknown": {
+          "orders": 1,
+          "shipping_cost": 0.0
+        }
+      },
+      "by_store": {
+        "Cattasaurus - shoproxstore - Shopify": {
+          "orders": 2,
+          "packaging_cost": 0.0,
+          "pick_pack_cost": 3.16,
+          "shipping_cost": 16.65,
+          "total_cost": 19.81,
+          "units": 5
+        }
+      },
+      "by_type": {
+        "direct_to_consumer": {
+          "orders": 2,
+          "packaging_cost": 0.0,
+          "pick_pack_cost": 3.16,
+          "shipping_cost": 16.65,
+          "total_cost": 19.81,
+          "units": 5
+        }
+      },
+      "cost_missing_orders": 1,
+      "foreign_cost": {},
+      "orders": 2,
+      "orders_onhold": 0,
+      "orders_shipped": 0,
+      "orders_unshipped": 2,
+      "packages": 0,
+      "packaging_cost": 0.0,
+      "packaging_items": {
+        "NEW-PKCTCVBX-SNGL-L": 1
+      },
+      "packaging_orders_est": 0,
+      "packaging_units": 1,
+      "packaging_units_est": 0,
+      "pick_pack_cost": 3.16,
+      "shipping_cost": 16.65,
+      "total_cost": 19.81,
+      "units": 5
     }
   },
   "daily_shipped": {
@@ -102680,8 +102730,8 @@
           "shipping_cost": 3145.13
         },
         "UPS": {
-          "orders": 75,
-          "shipping_cost": 1543.0
+          "orders": 74,
+          "shipping_cost": 1524.07
         },
         "gofoexpress": {
           "orders": 11,
@@ -102714,47 +102764,47 @@
           "units": 2
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 227,
+          "orders": 226,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 513.51,
-          "shipping_cost": 4093.13,
-          "total_cost": 4606.64,
-          "units": 452
+          "pick_pack_cost": 510.65,
+          "shipping_cost": 4074.2,
+          "total_cost": 4584.85,
+          "units": 448
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 268,
+          "orders": 267,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 592.69,
-          "shipping_cost": 4889.72,
-          "total_cost": 5482.41,
-          "units": 493
+          "pick_pack_cost": 589.83,
+          "shipping_cost": 4870.79,
+          "total_cost": 5460.62,
+          "units": 489
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {
         "CAD": 2.67
       },
-      "orders": 268,
+      "orders": 267,
       "orders_onhold": 0,
-      "orders_shipped": 268,
+      "orders_shipped": 267,
       "orders_unshipped": 0,
-      "packages": 272,
+      "packages": 271,
       "packaging_cost": 0.0,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 159,
+        "NEW-PKCTCVBX-SNGL-L": 158,
         "PKCTCVBX-SNGL-J": 98,
         "PKCTCVBX-SNGL-L": 4,
         "PKCTCVBX-TRIO-L": 4
       },
-      "packaging_orders_est": 89,
-      "packaging_units": 265,
-      "packaging_units_est": 90,
-      "pick_pack_cost": 592.69,
-      "shipping_cost": 4889.72,
-      "total_cost": 5482.41,
-      "units": 493
+      "packaging_orders_est": 88,
+      "packaging_units": 264,
+      "packaging_units_est": 89,
+      "pick_pack_cost": 589.83,
+      "shipping_cost": 4870.79,
+      "total_cost": 5460.62,
+      "units": 489
     },
     "2026-10-31": {
       "by_carrier": {
@@ -106538,9 +106588,9 @@
       "units": 1234
     }
   },
-  "generated_at": "2026-12-11T08:07:19Z",
+  "generated_at": "2026-12-11T08:37:16Z",
   "inventory": {
-    "as_of": "2026-12-11T08:12:22Z",
+    "as_of": "2026-12-11T08:42:06Z",
     "fields": {
       "allocated": "derived: on_hand - available - quarantined - unavailable (reserved for open orders)",
       "available": "quantity_total_available - units ShipMonk can allocate to new orders (use as 'available to sell')",
@@ -106560,7 +106610,7 @@
     "packaging": {
       "NEW-PKCTCVBX-SNGL-L": {
         "active": true,
-        "available": 14563,
+        "available": 14562,
         "name": "Peekaboo's Box Single Large (23)",
         "on_hand": 14932
       },
@@ -109161,7 +109211,7 @@
         "on_hand": 161,
         "on_hand_updated_at": "2026-12-10T17:19:29-05:00",
         "quarantined": 0,
-        "stock_out_days": 92,
+        "stock_out_days": 96,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -109770,7 +109820,7 @@
         "on_hand": 557,
         "on_hand_updated_at": "2026-12-10T16:37:47-05:00",
         "quarantined": 0,
-        "stock_out_days": 373,
+        "stock_out_days": 358,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -109857,7 +109907,7 @@
         "on_hand": 177,
         "on_hand_updated_at": "2026-12-10T21:15:03-05:00",
         "quarantined": 0,
-        "stock_out_days": 95,
+        "stock_out_days": 91,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -109944,7 +109994,7 @@
         "on_hand": 593,
         "on_hand_updated_at": "2026-12-10T14:12:44-05:00",
         "quarantined": 0,
-        "stock_out_days": 640,
+        "stock_out_days": 661,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -110031,7 +110081,7 @@
         "on_hand": 425,
         "on_hand_updated_at": "2026-12-01T13:00:32-05:00",
         "quarantined": 0,
-        "stock_out_days": 1843,
+        "stock_out_days": 1904,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -110118,7 +110168,7 @@
         "on_hand": 655,
         "on_hand_updated_at": "2026-12-10T17:03:47-05:00",
         "quarantined": 0,
-        "stock_out_days": 639,
+        "stock_out_days": 635,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -110205,7 +110255,7 @@
         "on_hand": 665,
         "on_hand_updated_at": "2026-12-09T10:12:04-05:00",
         "quarantined": 0,
-        "stock_out_days": 795,
+        "stock_out_days": 861,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -110725,7 +110775,7 @@
         "incoming": 2356,
         "name": "Peekaboo Cat Cave - Jumbo - Blue",
         "on_hand": 2010,
-        "on_hand_updated_at": "2026-12-10T21:57:24-05:00",
+        "on_hand_updated_at": "2026-12-11T03:33:49-05:00",
         "quarantined": 0,
         "stock_out_days": 36,
         "type": "pick_and_pack",
@@ -110814,7 +110864,7 @@
         "on_hand": 146,
         "on_hand_updated_at": "2026-12-11T00:17:57-05:00",
         "quarantined": 0,
-        "stock_out_days": 25,
+        "stock_out_days": 22,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -110901,7 +110951,7 @@
         "on_hand": 183,
         "on_hand_updated_at": "2026-12-08T09:23:29-05:00",
         "quarantined": 0,
-        "stock_out_days": 316,
+        "stock_out_days": 322,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -111247,9 +111297,9 @@
         "incoming": 0,
         "name": "Peekaboo Cat Cave, Jumbo, Gothic",
         "on_hand": 52,
-        "on_hand_updated_at": "2026-12-11T02:47:44-05:00",
+        "on_hand_updated_at": "2026-12-11T03:31:58-05:00",
         "quarantined": 0,
-        "stock_out_days": 10,
+        "stock_out_days": 11,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -111336,7 +111386,7 @@
         "on_hand": 1621,
         "on_hand_updated_at": "2026-12-10T21:57:24-05:00",
         "quarantined": 0,
-        "stock_out_days": 9,
+        "stock_out_days": 8,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -111595,7 +111645,7 @@
         "incoming": 780,
         "name": "Peekaboo, Jumbo, Orange",
         "on_hand": 119,
-        "on_hand_updated_at": "2026-12-10T22:03:15-05:00",
+        "on_hand_updated_at": "2026-12-11T03:29:54-05:00",
         "quarantined": 0,
         "stock_out_days": 13,
         "type": "pick_and_pack",
@@ -112038,8 +112088,8 @@
       },
       "PKCTCV-L-BL": {
         "active": true,
-        "allocated": 125,
-        "available": 4065,
+        "allocated": 127,
+        "available": 4063,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -112063,10 +112113,10 @@
             "unavailable": 0
           },
           "NV3": {
-            "allocated": 50,
-            "available": 1776,
+            "allocated": 51,
+            "available": 1775,
             "backordered": 0,
-            "final": 1776,
+            "final": 1775,
             "incoming": 1964,
             "on_hand": 1826,
             "quarantined": 0,
@@ -112083,10 +112133,10 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 75,
-            "available": 2110,
+            "allocated": 76,
+            "available": 2109,
             "backordered": 0,
-            "final": 2104,
+            "final": 2103,
             "incoming": 2306,
             "on_hand": 2185,
             "quarantined": 0,
@@ -112113,13 +112163,13 @@
             "unavailable": 0
           }
         },
-        "final": 4059,
+        "final": 4057,
         "incoming": 4270,
         "name": "Peekaboo Cat Cave - Large - Blue",
         "on_hand": 4190,
         "on_hand_updated_at": "2026-12-10T22:54:40-05:00",
         "quarantined": 0,
-        "stock_out_days": 53,
+        "stock_out_days": 49,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -112206,7 +112256,7 @@
         "on_hand": 1218,
         "on_hand_updated_at": "2026-12-10T19:38:21-05:00",
         "quarantined": 0,
-        "stock_out_days": 402,
+        "stock_out_days": 366,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -112293,14 +112343,14 @@
         "on_hand": 1275,
         "on_hand_updated_at": "2026-12-10T19:30:45-05:00",
         "quarantined": 0,
-        "stock_out_days": 191,
+        "stock_out_days": 189,
         "type": "pick_and_pack",
         "unavailable": 0
       },
       "PKCTCV-L-DGR": {
         "active": true,
-        "allocated": 391,
-        "available": 3709,
+        "allocated": 392,
+        "available": 3708,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -112324,10 +112374,10 @@
             "unavailable": 0
           },
           "NV3": {
-            "allocated": 136,
-            "available": 1084,
+            "allocated": 137,
+            "available": 1083,
             "backordered": 0,
-            "final": 1083,
+            "final": 1082,
             "incoming": 4326,
             "on_hand": 1220,
             "quarantined": 0,
@@ -112374,7 +112424,7 @@
             "unavailable": 0
           }
         },
-        "final": 3699,
+        "final": 3698,
         "incoming": 10034,
         "name": "Peekaboo Cat Cave - Large - Dark Grey",
         "on_hand": 4100,
@@ -112467,7 +112517,7 @@
         "on_hand": 1325,
         "on_hand_updated_at": "2026-12-10T21:25:44-05:00",
         "quarantined": 0,
-        "stock_out_days": 132,
+        "stock_out_days": 134,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -112560,8 +112610,8 @@
       },
       "PKCTCV-L-LGR": {
         "active": true,
-        "allocated": 434,
-        "available": 2307,
+        "allocated": 435,
+        "available": 2306,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -112605,10 +112655,10 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 286,
-            "available": 1211,
+            "allocated": 287,
+            "available": 1210,
             "backordered": 0,
-            "final": 1197,
+            "final": 1196,
             "incoming": 7316,
             "on_hand": 1497,
             "quarantined": 0,
@@ -112635,7 +112685,7 @@
             "unavailable": 0
           }
         },
-        "final": 2291,
+        "final": 2290,
         "incoming": 12176,
         "name": "Peekaboo Cat Cave - Large - Light Grey",
         "on_hand": 2742,
@@ -112728,7 +112778,7 @@
         "on_hand": 2151,
         "on_hand_updated_at": "2026-12-10T21:47:25-05:00",
         "quarantined": 0,
-        "stock_out_days": 248,
+        "stock_out_days": 242,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -112902,7 +112952,7 @@
         "on_hand": 1482,
         "on_hand_updated_at": "2026-12-10T20:49:58-05:00",
         "quarantined": 0,
-        "stock_out_days": 250,
+        "stock_out_days": 251,
         "type": "pick_and_pack",
         "unavailable": 14
       },
@@ -113076,7 +113126,7 @@
         "on_hand": 1155,
         "on_hand_updated_at": "2026-12-11T02:38:49-05:00",
         "quarantined": 0,
-        "stock_out_days": 124,
+        "stock_out_days": 121,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -113163,7 +113213,7 @@
         "on_hand": 1549,
         "on_hand_updated_at": "2026-12-10T20:01:26-05:00",
         "quarantined": 0,
-        "stock_out_days": 254,
+        "stock_out_days": 265,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -113424,7 +113474,7 @@
         "on_hand": 833,
         "on_hand_updated_at": "2026-12-11T01:19:13-05:00",
         "quarantined": 0,
-        "stock_out_days": 77,
+        "stock_out_days": 76,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -113598,7 +113648,7 @@
         "on_hand": 4361,
         "on_hand_updated_at": "2026-12-11T01:24:07-05:00",
         "quarantined": 0,
-        "stock_out_days": 255,
+        "stock_out_days": 254,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -115607,7 +115657,7 @@
         "active": true,
         "allocated": 0,
         "available": 0,
-        "backordered": 23,
+        "backordered": 24,
         "by_warehouse": {
           "CA1": {
             "allocated": 0,
@@ -115652,8 +115702,8 @@
           "PA2": {
             "allocated": 0,
             "available": 0,
-            "backordered": 23,
-            "final": -23,
+            "backordered": 24,
+            "final": -24,
             "incoming": 0,
             "on_hand": 0,
             "quarantined": 0,
@@ -115680,7 +115730,7 @@
             "unavailable": 0
           }
         },
-        "final": -23,
+        "final": -24,
         "incoming": 0,
         "name": "Stainless Steel Water Fountain 4L",
         "on_hand": 0,
@@ -116476,9 +116526,9 @@
     },
     "source_endpoint": "POST /v1/integrations/products/search + GET /v1/integrations/products/search/paginate",
     "totals": {
-      "allocated": 1647,
-      "available": 36407,
-      "backordered": 628,
+      "allocated": 1651,
+      "available": 36403,
+      "backordered": 629,
       "by_warehouse": {
         "CA1": {
           "allocated": 0,
@@ -116501,10 +116551,10 @@
           "unavailable": 0
         },
         "NV3": {
-          "allocated": 549,
-          "available": 10604,
+          "allocated": 551,
+          "available": 10602,
           "backordered": 16,
-          "final": 10576,
+          "final": 10574,
           "incoming": 27461,
           "on_hand": 11154,
           "quarantined": 0,
@@ -116521,10 +116571,10 @@
           "unavailable": 0
         },
         "PA2": {
-          "allocated": 1098,
-          "available": 23862,
-          "backordered": 636,
-          "final": 23117,
+          "allocated": 1100,
+          "available": 23860,
+          "backordered": 637,
+          "final": 23114,
           "incoming": 30190,
           "on_hand": 24974,
           "quarantined": 34,
@@ -116551,7 +116601,7 @@
           "unavailable": 0
         }
       },
-      "final": 35634,
+      "final": 35629,
       "incoming": 57651,
       "on_hand": 38069,
       "quarantined": 34,
@@ -117660,7 +117710,7 @@
         "src": "sync"
       },
       "2026-12-11": {
-        "as_of": "2026-12-11T08:12:22Z",
+        "as_of": "2026-12-11T08:42:06Z",
         "at_dock": {},
         "incoming": {
           "NV3": 27461,
@@ -117680,7 +117730,7 @@
           "TO1": 1941
         },
         "packaging_on_hand": 26173,
-        "samples": 1,
+        "samples": 2,
         "src": "sync"
       }
     },
@@ -117707,26 +117757,26 @@
       "unknown"
     ],
     "counts": {
-      "cost_missing_orders": 23,
+      "cost_missing_orders": 24,
       "fx_converted_charges": 137,
       "fx_unknown_currency_charges": 0,
-      "orders_counted": 26662,
+      "orders_counted": 26664,
       "orders_duplicate": 0,
       "orders_fulfilled_outside": 252,
-      "orders_onhold_counted": 1065,
-      "orders_outside_window": 23,
+      "orders_onhold_counted": 1064,
+      "orders_outside_window": 22,
       "orders_seen": 29000,
-      "orders_shipped_series_only": 398,
+      "orders_shipped_series_only": 397,
       "orders_skipped_cancelled": 1663,
       "orders_skipped_store": 0,
       "orders_skipped_type": 2,
       "orders_skipped_unshipped": 0,
-      "orders_unshipped_counted": 1974,
+      "orders_unshipped_counted": 1976,
       "shipping_from_shipment_estimate": 0
     },
     "currencies_seen": {
       "CAD": 137,
-      "USD": 79013
+      "USD": 79012
     },
     "fx": {
       "native_converted_this_run": {
@@ -117750,24 +117800,22 @@
           "start": "2025-01-01"
         }
       ],
-      "days": 709,
+      "days": 710,
       "fetched": {
         "end": "2026-12-11",
         "start": "2026-10-27"
       },
       "first_day": "2025-01-01",
-      "last_day": "2026-12-10",
-      "missing_count": 1,
-      "missing_days": [
-        "2026-12-11"
-      ],
+      "last_day": "2026-12-11",
+      "missing_count": 0,
+      "missing_days": [],
       "mode": "rolling",
       "start": "2025-01-01"
     },
     "inventory": {
       "api_requests": 4,
       "api_retries": 0,
-      "as_of": "2026-12-11T08:12:22Z",
+      "as_of": "2026-12-11T08:42:06Z",
       "bundles": 636,
       "carried_over": false,
       "counts": {
@@ -117781,7 +117829,7 @@
         "products_seen": 138,
         "skus": 113
       },
-      "elapsed_s": 1.8,
+      "elapsed_s": 1.9,
       "error": null,
       "fetched": true,
       "incoming": {
@@ -117828,7 +117876,7 @@
     ],
     "oldest_order_day_seen": "2026-08-28",
     "order_currencies_seen": {
-      "USD": 27060
+      "USD": 27061
     },
     "order_types_seen": {
       "direct_to_consumer": 28967,
@@ -117845,28 +117893,28 @@
     ],
     "packaging_inference": {
       "bom_bundles_used": 636,
-      "boxes_estimated": 8955,
+      "boxes_estimated": 8954,
       "by_basis": {
         "fallback": 212,
-        "rule_any": 116,
+        "rule_any": 115,
         "rule_warehouse": 8217
       },
       "by_warehouse": {
         "NV3": {
-          "boxes_estimated": 8498,
-          "orders_estimated": 8387,
-          "orders_without_line": 8548
+          "boxes_estimated": 8497,
+          "orders_estimated": 8386,
+          "orders_without_line": 8547
         },
         "PA2": {
           "boxes_estimated": 457,
           "orders_estimated": 158,
-          "orders_without_line": 738
+          "orders_without_line": 739
         }
       },
       "note": "orders with no packaging line in the API get the box inferred from orders of the same composition (warehouse first, then any), else one box per cave/donut; counted in packaging_units_est / packaging_orders_est",
-      "orders_estimated": 8545,
-      "orders_no_box": 741,
-      "orders_with_lines": 17774,
+      "orders_estimated": 8544,
+      "orders_no_box": 742,
+      "orders_with_lines": 17775,
       "rules_learned_this_run": 380,
       "rules_prior": 400
     },
@@ -117905,10 +117953,10 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1194
       },
       "*|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 844233
+        "PKCTCVBX-SNGL-Jx1": 844830
       },
       "*|J\u00d71|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16455
+        "PKCTCVBX-SNGL-Jx1": 16463
       },
       "*|J\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 2850
@@ -117917,7 +117965,7 @@
         "PKCTCVBX-SNGL-Jx1": 4513
       },
       "*|J\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4748
+        "PKCTCVBX-SNGL-Jx1": 4750
       },
       "*|J\u00d71|O:AP03\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1194
@@ -117929,46 +117977,46 @@
         "PKCTCVBX-SNGL-Jx1": 1246
       },
       "*|J\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5150
+        "PKCTCVBX-SNGL-Jx1": 5154
       },
       "*|J\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1883
+        "PKCTCVBX-SNGL-Jx1": 1884
       },
       "*|J\u00d71|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 89
       },
       "*|J\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4036
+        "PKCTCVBX-SNGL-Jx1": 4039
       },
       "*|J\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 86
       },
       "*|J\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 6207
+        "PKCTCVBX-SNGL-Jx1": 6212
       },
       "*|J\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1703
       },
       "*|J\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2578
+        "PKCTCVBX-SNGL-Jx1": 2579
       },
       "*|J\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1353
       },
       "*|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4971524
+        "PKCTCVBX-SNGL-Jx1": 4976199
       },
       "*|J\u00d72|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 254211
+        "PKCTCVBX-SNGL-Jx1": 254427
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 22422
+        "PKCTCVBX-SNGL-Jx1": 22443
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 25455
+        "PKCTCVBX-SNGL-Jx1": 25479
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 20679
+        "PKCTCVBX-SNGL-Jx1": 20696
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1561
@@ -117977,31 +118025,31 @@
         "PKCTCVBX-SNGL-Jx1": 11
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 2988
+        "PKCTCVBX-SNGL-Jx1": 2989
       },
       "*|J\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 150
+        "PKCTCVBX-SNGL-Jx1": 151
       },
       "*|J\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 28884
+        "PKCTCVBX-SNGL-Jx1": 28906
       },
       "*|J\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 634
+        "PKCTCVBX-SNGL-Jx1": 636
       },
       "*|J\u00d72|O:AP03\u00d71|O:SSWF\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 626
+        "PKCTCVBX-SNGL-Jx1": 627
       },
       "*|J\u00d72|O:AP03\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 39178
+        "PKCTCVBX-SNGL-Jx1": 39213
       },
       "*|J\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4137
+        "PKCTCVBX-SNGL-Jx1": 4141
       },
       "*|J\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 2565
+        "PKCTCVBX-SNGL-Jx1": 2567
       },
       "*|J\u00d72|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 11535
+        "PKCTCVBX-SNGL-Jx1": 11546
       },
       "*|J\u00d72|O:AP03\u00d73|O:AP14\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 1338
@@ -118010,13 +118058,13 @@
         "PKCTCVBX-SNGL-Jx1": 1644
       },
       "*|J\u00d72|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 60237
+        "PKCTCVBX-SNGL-Jx1": 60281
       },
       "*|J\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9561
+        "PKCTCVBX-SNGL-Jx1": 9568
       },
       "*|J\u00d72|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4085
+        "PKCTCVBX-SNGL-Jx1": 4087
       },
       "*|J\u00d72|O:AP14\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 11
@@ -118031,13 +118079,13 @@
         "PKCTCVBX-SNGL-Jx1": 170
       },
       "*|J\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 29293
+        "PKCTCVBX-SNGL-Jx1": 29316
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 339
+        "PKCTCVBX-SNGL-Jx1": 340
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 8290
+        "PKCTCVBX-SNGL-Jx1": 8301
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 82
@@ -118046,22 +118094,22 @@
         "PKCTCVBX-SNGL-Jx1": 59
       },
       "*|J\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 70271
+        "PKCTCVBX-SNGL-Jx1": 70334
       },
       "*|J\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 6296
+        "PKCTCVBX-SNGL-Jx1": 6301
       },
       "*|J\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 30298
+        "PKCTCVBX-SNGL-Jx1": 30326
       },
       "*|J\u00d72|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 344
       },
       "*|J\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 144410
+        "PKCTCVBX-SNGL-Jx1": 144542
       },
       "*|J\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10214
+        "PKCTCVBX-SNGL-Jx1": 10224
       },
       "*|J\u00d73|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 78
@@ -118070,7 +118118,7 @@
         "PKCTCVBX-SNGL-Jx1": 436
       },
       "*|J\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1675
+        "PKCTCVBX-SNGL-Jx1": 1676
       },
       "*|J\u00d73|O:AP03\u00d71|O:AP14\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 22
@@ -118079,40 +118127,40 @@
         "PKCTCVBX-SNGL-Jx1": 1161
       },
       "*|J\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 691
+        "PKCTCVBX-SNGL-Jx1": 693
       },
       "*|J\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7112
+        "PKCTCVBX-SNGL-Jx1": 7117
       },
       "*|J\u00d73|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3320
+        "PKCTCVBX-SNGL-Jx1": 3322
       },
       "*|J\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5063
+        "PKCTCVBX-SNGL-Jx1": 5070
       },
       "*|J\u00d73|O:FCNT01\u00d72|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 64
       },
       "*|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1833858
+        "NEW-PKCTCVBX-SNGL-Lx1": 1835591
       },
       "*|L\u00d71|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 38381
+        "NEW-PKCTCVBX-SNGL-Lx1": 38401
       },
       "*|L\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 341
       },
       "*|L\u00d71|O:AP03\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 1806
+        "PKCTCVBX-SNGL-Lx1": 1807
       },
       "*|L\u00d71|O:AP03\u00d71|O:CLMDNT\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 341
       },
       "*|L\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5923
+        "NEW-PKCTCVBX-SNGL-Lx1": 5924
       },
       "*|L\u00d71|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1668
+        "NEW-PKCTCVBX-SNGL-Lx1": 1669
       },
       "*|L\u00d71|O:AP03\u00d72": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1332
@@ -118121,13 +118169,13 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1496
       },
       "*|L\u00d71|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4181
+        "NEW-PKCTCVBX-SNGL-Lx1": 4182
       },
       "*|L\u00d71|O:AP03\u00d73|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 98
       },
       "*|L\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 11999
+        "NEW-PKCTCVBX-SNGL-Lx1": 12003
       },
       "*|L\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 471
@@ -118136,57 +118184,57 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 360
       },
       "*|L\u00d71|O:CLMDNT\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1643,
-        "PKCTCVBX-SNGL-Lx1": 568499
+        "NEW-PKCTCVBX-SNGL-Lx1": 1644,
+        "PKCTCVBX-SNGL-Lx1": 569072
       },
       "*|L\u00d71|O:CLMDNT\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 4432
+        "PKCTCVBX-SNGL-Lx1": 4434
       },
       "*|L\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5191
+        "NEW-PKCTCVBX-SNGL-Lx1": 5195
       },
       "*|L\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 16732
+        "NEW-PKCTCVBX-SNGL-Lx1": 16740
       },
       "*|L\u00d71|O:PT07C\u00d73": {
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "*|L\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 11573
+        "NEW-PKCTCVBX-SNGL-Lx1": 11579
       },
       "*|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 8142478
+        "NEW-PKCTCVBX-SNGL-Lx1": 8149973
       },
       "*|L\u00d72|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 370929
+        "NEW-PKCTCVBX-SNGL-Lx1": 371248
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 22548
+        "NEW-PKCTCVBX-SNGL-Lx1": 22567
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 30954
+        "NEW-PKCTCVBX-SNGL-Lx1": 30985
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 38604
+        "NEW-PKCTCVBX-SNGL-Lx1": 38640
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 8
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1333
+        "NEW-PKCTCVBX-SNGL-Lx1": 1334
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 20
       },
       "*|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 342,
-        "PKCTCVBX-SNGL-Lx1": 26713
+        "NEW-PKCTCVBX-SNGL-Lx1": 343,
+        "PKCTCVBX-SNGL-Lx1": 26738
       },
       "*|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 11921
+        "PKCTCVBX-SNGL-Lx1": 11928
       },
       "*|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7033
+        "NEW-PKCTCVBX-SNGL-Lx1": 7041
       },
       "*|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 3067
@@ -118195,55 +118243,55 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 78
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 79716
+        "NEW-PKCTCVBX-SNGL-Lx1": 79784
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 6610
+        "NEW-PKCTCVBX-SNGL-Lx1": 6618
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1802
+        "NEW-PKCTCVBX-SNGL-Lx1": 1804
       },
       "*|L\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 16806
+        "NEW-PKCTCVBX-SNGL-Lx1": 16816
       },
       "*|L\u00d72|O:AP03\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 56763
+        "NEW-PKCTCVBX-SNGL-Lx1": 56815
       },
       "*|L\u00d72|O:AP03\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1666
+        "NEW-PKCTCVBX-SNGL-Lx1": 1667
       },
       "*|L\u00d72|O:AP03\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 3757
+        "PKCTCVBX-SNGL-Lx1": 3760
       },
       "*|L\u00d72|O:AP03\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3471
+        "NEW-PKCTCVBX-SNGL-Lx1": 3474
       },
       "*|L\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 17730
+        "NEW-PKCTCVBX-SNGL-Lx1": 17741
       },
       "*|L\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4138
+        "NEW-PKCTCVBX-SNGL-Lx1": 4143
       },
       "*|L\u00d72|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5870
+        "NEW-PKCTCVBX-SNGL-Lx1": 5874
       },
       "*|L\u00d72|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 75513
+        "NEW-PKCTCVBX-SNGL-Lx1": 75577
       },
       "*|L\u00d72|O:AP14\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 69
       },
       "*|L\u00d72|O:AP14\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 9195
+        "PKCTCVBX-SNGL-Lx1": 9203
       },
       "*|L\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 24881
+        "NEW-PKCTCVBX-SNGL-Lx1": 24898
       },
       "*|L\u00d72|O:AP14\u00d71|O:PT07C\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3272
+        "NEW-PKCTCVBX-SNGL-Lx1": 3274
       },
       "*|L\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3858
+        "NEW-PKCTCVBX-SNGL-Lx1": 3859
       },
       "*|L\u00d72|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2510
@@ -118258,60 +118306,60 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "*|L\u00d72|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1954,
-        "PKCTCVBX-SNGL-Lx1": 425126
+        "NEW-PKCTCVBX-SNGL-Lx1": 1955,
+        "PKCTCVBX-SNGL-Lx1": 425529
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 5248
+        "PKCTCVBX-SNGL-Lx1": 5256
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 145,
-        "PKCTCVBX-SNGL-Lx1": 10203
+        "NEW-PKCTCVBX-SNGL-Lx1": 146,
+        "PKCTCVBX-SNGL-Lx1": 10212
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 2879
+        "PKCTCVBX-SNGL-Lx1": 2882
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 805
       },
       "*|L\u00d72|O:EMRCRD\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 157
+        "NEW-PKCTCVBX-SNGL-Lx1": 160
       },
       "*|L\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 62379
+        "NEW-PKCTCVBX-SNGL-Lx1": 62433
       },
       "*|L\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 144
       },
       "*|L\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13140
+        "NEW-PKCTCVBX-SNGL-Lx1": 13152
       },
       "*|L\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 142309
+        "NEW-PKCTCVBX-SNGL-Lx1": 142435
       },
       "*|L\u00d72|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5455
+        "NEW-PKCTCVBX-SNGL-Lx1": 5457
       },
       "*|L\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 21601
+        "NEW-PKCTCVBX-SNGL-Lx1": 21615
       },
       "*|L\u00d72|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 65430
+        "NEW-PKCTCVBX-SNGL-Lx1": 65487
       },
       "*|L\u00d72|O:SSWF\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2467
+        "NEW-PKCTCVBX-SNGL-Lx1": 2468
       },
       "*|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 448761
+        "PKCTCVBX-TRIO-Lx1": 449131
       },
       "*|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 14710
+        "PKCTCVBX-TRIO-Lx1": 14721
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 341
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 3944
+        "PKCTCVBX-TRIO-Lx1": 3946
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP15\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 86
@@ -118320,7 +118368,7 @@
         "PKCTCVBX-TRIO-Lx1": 30
       },
       "*|L\u00d73|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1696
+        "PKCTCVBX-TRIO-Lx1": 1697
       },
       "*|L\u00d73|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 30
@@ -118329,13 +118377,13 @@
         "PKCTCVBX-TRIO-Lx1": 41
       },
       "*|L\u00d73|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2324
+        "PKCTCVBX-TRIO-Lx1": 2325
       },
       "*|L\u00d73|O:AP03\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1507
       },
       "*|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 4812
+        "PKCTCVBX-TRIO-Lx1": 4814
       },
       "*|L\u00d73|O:AP03\u00d72|O:AP14\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-TRIO-Lx1": 970
@@ -118344,13 +118392,13 @@
         "PKCTCVBX-TRIO-Lx1": 995
       },
       "*|L\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 4119
+        "PKCTCVBX-TRIO-Lx1": 4122
       },
       "*|L\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4268
+        "PKCTCVBX-TRIO-Lx1": 4269
       },
       "*|L\u00d73|O:AP14\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1045
+        "PKCTCVBX-TRIO-Lx1": 1046
       },
       "*|L\u00d73|O:AP15\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 237
@@ -118359,26 +118407,26 @@
         "PKCTCVBX-TRIO-Lx1": 223
       },
       "*|L\u00d73|O:CLMDNT\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 4209
+        "PKCTCVBX-TRIO-Lx1": 4218
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1043
+        "PKCTCVBX-TRIO-Lx1": 1044
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:PT07C\u00d72|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 55
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 11945
+        "PKCTCVBX-TRIO-Lx1": 11956
       },
       "*|L\u00d73|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 3391
+        "PKCTCVBX-TRIO-Lx1": 3392
       },
       "*|L\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1703
       },
       "*|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 225,
-        "PKCTCVBX-SNGL-Jx1": 25
+        "PKCTCVBX-SNGL-Jx1": 26
       },
       "NV3|J\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 6767
@@ -118492,7 +118540,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 86
       },
       "NV3|L\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 97349
+        "PKCTCVBX-SNGL-Lx1": 97501
       },
       "NV3|L\u00d71|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 559
@@ -118513,7 +118561,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1002
       },
       "NV3|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 610
+        "PKCTCVBX-SNGL-Lx1": 612
       },
       "NV3|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 98
@@ -118546,7 +118594,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 78
       },
       "NV3|L\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 48132
+        "PKCTCVBX-SNGL-Lx1": 48214
       },
       "NV3|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Lx1": 30
@@ -118570,7 +118618,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 492
       },
       "NV3|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 170846
+        "PKCTCVBX-TRIO-Lx1": 170956
       },
       "NV3|L\u00d73|O:AP03\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 3368
@@ -118579,10 +118627,10 @@
         "PKCTCVBX-TRIO-Lx1": 341
       },
       "NV3|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2830
+        "PKCTCVBX-TRIO-Lx1": 2831
       },
       "NV3|L\u00d73|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1696
+        "PKCTCVBX-TRIO-Lx1": 1697
       },
       "NV3|L\u00d73|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 30
@@ -118594,7 +118642,7 @@
         "PKCTCVBX-TRIO-Lx1": 1507
       },
       "NV3|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 2268
+        "PKCTCVBX-TRIO-Lx1": 2269
       },
       "NV3|L\u00d73|O:AP03\u00d72|O:AP14\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-TRIO-Lx1": 970
@@ -118603,7 +118651,7 @@
         "PKCTCVBX-TRIO-Lx1": 995
       },
       "NV3|L\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 2676
+        "PKCTCVBX-TRIO-Lx1": 2677
       },
       "NV3|L\u00d73|O:AP14\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1650
@@ -118621,10 +118669,10 @@
         "PKCTCVBX-TRIO-Lx1": 55
       },
       "NV3|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2999
+        "PKCTCVBX-TRIO-Lx1": 3001
       },
       "NV3|L\u00d73|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 3391
+        "PKCTCVBX-TRIO-Lx1": 3392
       },
       "NV3|L\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 19
@@ -118663,10 +118711,10 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1194
       },
       "PA2|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 822696
+        "PKCTCVBX-SNGL-Jx1": 823285
       },
       "PA2|J\u00d71|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 15952
+        "PKCTCVBX-SNGL-Jx1": 15960
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 2850
@@ -118675,7 +118723,7 @@
         "PKCTCVBX-SNGL-Jx1": 4513
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4698
+        "PKCTCVBX-SNGL-Jx1": 4700
       },
       "PA2|J\u00d71|O:AP03\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1194
@@ -118687,43 +118735,43 @@
         "PKCTCVBX-SNGL-Jx1": 1246
       },
       "PA2|J\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5064
+        "PKCTCVBX-SNGL-Jx1": 5068
       },
       "PA2|J\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1883
+        "PKCTCVBX-SNGL-Jx1": 1884
       },
       "PA2|J\u00d71|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 17
       },
       "PA2|J\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3986
+        "PKCTCVBX-SNGL-Jx1": 3989
       },
       "PA2|J\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 6206
+        "PKCTCVBX-SNGL-Jx1": 6211
       },
       "PA2|J\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1703
       },
       "PA2|J\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2237
+        "PKCTCVBX-SNGL-Jx1": 2238
       },
       "PA2|J\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1353
       },
       "PA2|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4908892
+        "PKCTCVBX-SNGL-Jx1": 4913548
       },
       "PA2|J\u00d72|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 253193
+        "PKCTCVBX-SNGL-Jx1": 253409
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 22340
+        "PKCTCVBX-SNGL-Jx1": 22361
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 24763
+        "PKCTCVBX-SNGL-Jx1": 24787
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 20338
+        "PKCTCVBX-SNGL-Jx1": 20355
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1561
@@ -118732,31 +118780,31 @@
         "PKCTCVBX-SNGL-Jx1": 11
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 2988
+        "PKCTCVBX-SNGL-Jx1": 2989
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 150
+        "PKCTCVBX-SNGL-Jx1": 151
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 28559
+        "PKCTCVBX-SNGL-Jx1": 28581
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 634
+        "PKCTCVBX-SNGL-Jx1": 636
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:SSWF\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 626
+        "PKCTCVBX-SNGL-Jx1": 627
       },
       "PA2|J\u00d72|O:AP03\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 39128
+        "PKCTCVBX-SNGL-Jx1": 39163
       },
       "PA2|J\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4137
+        "PKCTCVBX-SNGL-Jx1": 4141
       },
       "PA2|J\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 2506
+        "PKCTCVBX-SNGL-Jx1": 2508
       },
       "PA2|J\u00d72|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 11363
+        "PKCTCVBX-SNGL-Jx1": 11374
       },
       "PA2|J\u00d72|O:AP03\u00d73|O:AP14\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 1338
@@ -118765,13 +118813,13 @@
         "PKCTCVBX-SNGL-Jx1": 1644
       },
       "PA2|J\u00d72|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 60091
+        "PKCTCVBX-SNGL-Jx1": 60135
       },
       "PA2|J\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9561
+        "PKCTCVBX-SNGL-Jx1": 9568
       },
       "PA2|J\u00d72|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4085
+        "PKCTCVBX-SNGL-Jx1": 4087
       },
       "PA2|J\u00d72|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 964
@@ -118783,31 +118831,31 @@
         "PKCTCVBX-SNGL-Jx1": 170
       },
       "PA2|J\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 29021
+        "PKCTCVBX-SNGL-Jx1": 29044
       },
       "PA2|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 8048
+        "PKCTCVBX-SNGL-Jx1": 8059
       },
       "PA2|J\u00d72|O:FCNT01\u00d72|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 59
       },
       "PA2|J\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 69906
+        "PKCTCVBX-SNGL-Jx1": 69969
       },
       "PA2|J\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 6295
+        "PKCTCVBX-SNGL-Jx1": 6300
       },
       "PA2|J\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 30298
+        "PKCTCVBX-SNGL-Jx1": 30326
       },
       "PA2|J\u00d72|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 344
       },
       "PA2|J\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 143774
+        "PKCTCVBX-SNGL-Jx1": 143906
       },
       "PA2|J\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10214
+        "PKCTCVBX-SNGL-Jx1": 10224
       },
       "PA2|J\u00d73|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 78
@@ -118816,7 +118864,7 @@
         "PKCTCVBX-SNGL-Jx1": 46
       },
       "PA2|J\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1675
+        "PKCTCVBX-SNGL-Jx1": 1676
       },
       "PA2|J\u00d73|O:AP03\u00d71|O:AP14\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 22
@@ -118825,37 +118873,37 @@
         "PKCTCVBX-SNGL-Jx1": 1055
       },
       "PA2|J\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 691
+        "PKCTCVBX-SNGL-Jx1": 693
       },
       "PA2|J\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7112
+        "PKCTCVBX-SNGL-Jx1": 7117
       },
       "PA2|J\u00d73|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3331
+        "PKCTCVBX-SNGL-Jx1": 3333
       },
       "PA2|J\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4439
+        "PKCTCVBX-SNGL-Jx1": 4446
       },
       "PA2|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1791238
+        "NEW-PKCTCVBX-SNGL-Lx1": 1792959
       },
       "PA2|L\u00d71|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 37631
+        "NEW-PKCTCVBX-SNGL-Lx1": 37651
       },
       "PA2|L\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 341
       },
       "PA2|L\u00d71|O:AP03\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 1670
+        "PKCTCVBX-SNGL-Lx1": 1671
       },
       "PA2|L\u00d71|O:AP03\u00d71|O:CLMDNT\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 341
       },
       "PA2|L\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5923
+        "NEW-PKCTCVBX-SNGL-Lx1": 5924
       },
       "PA2|L\u00d71|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1668
+        "NEW-PKCTCVBX-SNGL-Lx1": 1669
       },
       "PA2|L\u00d71|O:AP03\u00d72": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1246
@@ -118864,10 +118912,10 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1496
       },
       "PA2|L\u00d71|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4181
+        "NEW-PKCTCVBX-SNGL-Lx1": 4182
       },
       "PA2|L\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 11783
+        "NEW-PKCTCVBX-SNGL-Lx1": 11787
       },
       "PA2|L\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 471
@@ -118876,105 +118924,105 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 274
       },
       "PA2|L\u00d71|O:CLMDNT\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1643,
-        "PKCTCVBX-SNGL-Lx1": 468914
+        "NEW-PKCTCVBX-SNGL-Lx1": 1644,
+        "PKCTCVBX-SNGL-Lx1": 469332
       },
       "PA2|L\u00d71|O:CLMDNT\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 4432
+        "PKCTCVBX-SNGL-Lx1": 4434
       },
       "PA2|L\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4632
+        "NEW-PKCTCVBX-SNGL-Lx1": 4636
       },
       "PA2|L\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 16562
+        "NEW-PKCTCVBX-SNGL-Lx1": 16570
       },
       "PA2|L\u00d71|O:PT07C\u00d73": {
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "PA2|L\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 11428
+        "NEW-PKCTCVBX-SNGL-Lx1": 11434
       },
       "PA2|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 8029021
+        "NEW-PKCTCVBX-SNGL-Lx1": 8036490
       },
       "PA2|L\u00d72|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 368624
+        "NEW-PKCTCVBX-SNGL-Lx1": 368943
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 22548
+        "NEW-PKCTCVBX-SNGL-Lx1": 22567
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 29952
+        "NEW-PKCTCVBX-SNGL-Lx1": 29983
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 38604
+        "NEW-PKCTCVBX-SNGL-Lx1": 38640
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 8
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1333
+        "NEW-PKCTCVBX-SNGL-Lx1": 1334
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 20
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 342,
-        "PKCTCVBX-SNGL-Lx1": 26103
+        "NEW-PKCTCVBX-SNGL-Lx1": 343,
+        "PKCTCVBX-SNGL-Lx1": 26126
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 11104
+        "PKCTCVBX-SNGL-Lx1": 11110
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 6935
+        "NEW-PKCTCVBX-SNGL-Lx1": 6943
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 3067
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 78928
+        "NEW-PKCTCVBX-SNGL-Lx1": 78996
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 6610
+        "NEW-PKCTCVBX-SNGL-Lx1": 6618
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1802
+        "NEW-PKCTCVBX-SNGL-Lx1": 1804
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 16692
+        "NEW-PKCTCVBX-SNGL-Lx1": 16702
       },
       "PA2|L\u00d72|O:AP03\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 56345
+        "NEW-PKCTCVBX-SNGL-Lx1": 56397
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1666
+        "NEW-PKCTCVBX-SNGL-Lx1": 1667
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 3222
+        "PKCTCVBX-SNGL-Lx1": 3224
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3471
+        "NEW-PKCTCVBX-SNGL-Lx1": 3474
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 17730
+        "NEW-PKCTCVBX-SNGL-Lx1": 17741
       },
       "PA2|L\u00d72|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5870
+        "NEW-PKCTCVBX-SNGL-Lx1": 5874
       },
       "PA2|L\u00d72|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 74606
+        "NEW-PKCTCVBX-SNGL-Lx1": 74670
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 8950
+        "PKCTCVBX-SNGL-Lx1": 8957
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 24881
+        "NEW-PKCTCVBX-SNGL-Lx1": 24898
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:PT07C\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3272
+        "NEW-PKCTCVBX-SNGL-Lx1": 3274
       },
       "PA2|L\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3858
+        "NEW-PKCTCVBX-SNGL-Lx1": 3859
       },
       "PA2|L\u00d72|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1355
@@ -118989,48 +119037,48 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1954,
-        "PKCTCVBX-SNGL-Lx1": 376957
+        "NEW-PKCTCVBX-SNGL-Lx1": 1955,
+        "PKCTCVBX-SNGL-Lx1": 377278
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 7659
+        "PKCTCVBX-SNGL-Lx1": 7666
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 145,
-        "PKCTCVBX-SNGL-Lx1": 8458
+        "NEW-PKCTCVBX-SNGL-Lx1": 146,
+        "PKCTCVBX-SNGL-Lx1": 8464
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 805
       },
       "PA2|L\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 60154
+        "NEW-PKCTCVBX-SNGL-Lx1": 60208
       },
       "PA2|L\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 12983
+        "NEW-PKCTCVBX-SNGL-Lx1": 12995
       },
       "PA2|L\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 141403
+        "NEW-PKCTCVBX-SNGL-Lx1": 141529
       },
       "PA2|L\u00d72|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5455
+        "NEW-PKCTCVBX-SNGL-Lx1": 5457
       },
       "PA2|L\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 21601
+        "NEW-PKCTCVBX-SNGL-Lx1": 21615
       },
       "PA2|L\u00d72|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 64938
+        "NEW-PKCTCVBX-SNGL-Lx1": 64995
       },
       "PA2|L\u00d72|O:SSWF\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2464
+        "NEW-PKCTCVBX-SNGL-Lx1": 2465
       },
       "PA2|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 277280
+        "PKCTCVBX-TRIO-Lx1": 277539
       },
       "PA2|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 11342
+        "PKCTCVBX-TRIO-Lx1": 11353
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1114
+        "PKCTCVBX-TRIO-Lx1": 1115
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:AP15\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 86
@@ -119039,13 +119087,13 @@
         "PKCTCVBX-TRIO-Lx1": 30
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2324
+        "PKCTCVBX-TRIO-Lx1": 2325
       },
       "PA2|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 2544
+        "PKCTCVBX-TRIO-Lx1": 2545
       },
       "PA2|L\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2618
+        "PKCTCVBX-TRIO-Lx1": 2619
       },
       "PA2|L\u00d73|O:AP15\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 59
@@ -119054,29 +119102,29 @@
         "PKCTCVBX-TRIO-Lx1": 64
       },
       "PA2|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 8946
+        "PKCTCVBX-TRIO-Lx1": 8955
       },
       "PA2|L\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1684
       },
       "PA2|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 225,
-        "PKCTCVBX-SNGL-Jx1": 25
+        "PKCTCVBX-SNGL-Jx1": 26
       },
       "TO1|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 14770
+        "PKCTCVBX-SNGL-Jx1": 14778
       },
       "TO1|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 39796
+        "PKCTCVBX-SNGL-Jx1": 39815
       },
       "TO1|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 19330
+        "NEW-PKCTCVBX-SNGL-Lx1": 19342
       },
       "TO1|L\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 2236
+        "PKCTCVBX-SNGL-Lx1": 2239
       },
       "TO1|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 59917
+        "NEW-PKCTCVBX-SNGL-Lx1": 59943
       },
       "TO1|L\u00d72|O:CLMDNT\u00d72": {
         "PKCTCVBX-SNGL-Lx1": 37
@@ -119105,9 +119153,9 @@
       "TO1": "Toronto"
     },
     "warnings": [
-      "23 orders had no cost estimate from ShipMonk yet - their cost is $0 until ShipMonk fills it in (re-fetched every run)",
+      "24 orders had no cost estimate from ShipMonk yet - their cost is $0 until ShipMonk fills it in (re-fetched every run)",
       "30 orders came back with no order_type (counted as D2C); samples: [{'order_number': '276960', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'fulfilled', 'shipped': False}, {'order_number': '114-9763699-9492212', 'store': 'Cattasaurus - Amazon USA', 'status': 'cancelled', 'shipped': False}, {'order_number': '113-1457909-2969035', 'store': 'Cattasaurus - Amazon USA', 'status': 'cancelled', 'shipped': False}, {'order_number': '272743', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'fulfilled', 'shipped': False}, {'order_number': '112-9618920-9605012', 'store': 'Cattasaurus - Amazon USA', 'status': 'cancelled', 'shipped': False}]",
-      "8545 orders had no packaging line in the API - their box (8955 boxes) was inferred from the orders that list it (NV3 8387/8548, PA2 158/738)",
+      "8544 orders had no packaging line in the API - their box (8954 boxes) was inferred from the orders that list it (NV3 8386/8547, PA2 158/739)",
       "charges stated in CAD (211.57 CAD this run) converted to USD at 0.73 - set SHIPMONK_FX_TO_USD to the rate on ShipMonk's invoice if it differs"
     ]
   },
@@ -119303,52 +119351,52 @@
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "cost_missing_orders": 20,
-      "orders": 20053,
-      "orders_onhold": 789,
+      "cost_missing_orders": 21,
+      "orders": 20055,
+      "orders_onhold": 788,
       "orders_shipped": 18357,
-      "orders_unshipped": 1696,
+      "orders_unshipped": 1698,
       "packages": 18672,
       "packaging_cost": 203.1,
       "packaging_orders_est": 6506,
-      "packaging_units": 19981,
+      "packaging_units": 19982,
       "packaging_units_est": 6870,
-      "pick_pack_cost": 46491.05,
-      "shipping_cost": 396394.83,
-      "total_cost": 443088.98,
-      "units": 39354
+      "pick_pack_cost": 46494.21,
+      "shipping_cost": 396411.48,
+      "total_cost": 443108.79,
+      "units": 39359
     },
     "mtd": {
-      "cost_missing_orders": 20,
-      "orders": 7716,
-      "orders_onhold": 273,
+      "cost_missing_orders": 21,
+      "orders": 7718,
+      "orders_onhold": 272,
       "orders_shipped": 6541,
-      "orders_unshipped": 1175,
+      "orders_unshipped": 1177,
       "packages": 6709,
       "packaging_cost": 81.4,
       "packaging_orders_est": 2129,
-      "packaging_units": 7831,
+      "packaging_units": 7832,
       "packaging_units_est": 2394,
-      "pick_pack_cost": 18702.66,
-      "shipping_cost": 148980.19,
-      "total_cost": 167764.25,
-      "units": 15654
+      "pick_pack_cost": 18705.82,
+      "shipping_cost": 148996.84,
+      "total_cost": 167784.06,
+      "units": 15659
     },
     "today": {
-      "cost_missing_orders": 0,
-      "orders": 0,
+      "cost_missing_orders": 1,
+      "orders": 2,
       "orders_onhold": 0,
       "orders_shipped": 0,
-      "orders_unshipped": 0,
+      "orders_unshipped": 2,
       "packages": 0,
-      "packaging_cost": 0,
+      "packaging_cost": 0.0,
       "packaging_orders_est": 0,
-      "packaging_units": 0,
+      "packaging_units": 1,
       "packaging_units_est": 0,
-      "pick_pack_cost": 0,
-      "shipping_cost": 0,
-      "total_cost": 0,
-      "units": 0
+      "pick_pack_cost": 3.16,
+      "shipping_cost": 16.65,
+      "total_cost": 19.81,
+      "units": 5
     }
   },
   "window": {
