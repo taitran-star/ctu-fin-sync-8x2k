@@ -35,6 +35,12 @@ Optional env vars:
                            2025-01-01): a run refetches only its window and keeps the rest
   BACKFILL_START/_END      one-off run over a past range (YYYY-MM-DD, END defaults to today),
                            merged into the same file - run it in 2-3 month chunks
+  BACKFILL_KEYS            v2.4, with BACKFILL_START/_END: comma list out of tips, tips_refunded,
+                           sku_units_void. The run fills ONLY these keys of the stored days in the range
+                           (and sku_units_void inside the market buckets a day already has). Every other
+                           figure of those days, the journey records and the rest of the file stay as
+                           stored; edit ledgers and earlier sessions are not fetched. For giving old days
+                           a key that a newer script version added.
   PAGE_SIZE                orders per request, default 60 (auto-halves if the
                            API says the query cost is too high)
   LATE_ORDERS_MODE         which orders created BEFORE the window are scanned for
@@ -189,7 +195,7 @@ try:
 except ImportError:  # pragma: no cover
     ZoneInfo = None
 
-SCRIPT_VERSION = "2.3"   # 2.0 = order funnel counters + per-SKU units / sales / refund units per day (additive)
+SCRIPT_VERSION = "2.4"   # 2.0 = order funnel counters + per-SKU units / sales / refund units per day (additive)
                          # 2.1 = per-market (country) split of every daily row (additive)
                          # 2.2 = line items without a SKU keyed "(no sku) <line item name>" instead of one "(no sku)" bucket
 SCHEMA = 3   # 3 = daily "attribution" block (customer-journey last-touch channels). Kept at 3 on purpose: the
@@ -541,6 +547,8 @@ SHOP_QUERY = "query { shop { name myshopifyDomain ianaTimezone currencyCode taxe
 HISTORY_START = os.environ.get("HISTORY_START", "2025-01-01").strip() or "2025-01-01"
 BACKFILL_START = os.environ.get("BACKFILL_START", "").strip()
 BACKFILL_END = os.environ.get("BACKFILL_END", "").strip()
+BACKFILL_KEYS_ALLOWED = ("tips", "tips_refunded", "sku_units_void")   # v2.4: keys a keys-only backfill may fill
+BACKFILL_KEYS = [k.strip() for k in os.environ.get("BACKFILL_KEYS", "").split(",") if k.strip()]
 
 
 def history_previous(path):
@@ -562,6 +570,85 @@ def history_merge(previous, fetched_daily, fetched_start, fetched_end, key="dail
             merged[day] = row
     merged.update(fetched_daily)
     return dict(sorted(merged.items()))
+
+
+def backfill_keys(mode, keys=None):
+    """v2.4: the keys of a keys-only backfill ([] = a normal run); exits on a bad request so nothing is written."""
+    keys = BACKFILL_KEYS if keys is None else keys
+    if not keys:
+        return []
+    bad = [k for k in keys if k not in BACKFILL_KEYS_ALLOWED]
+    if bad:
+        log(f"BACKFILL_KEYS: unknown key(s) {bad} - allowed: {', '.join(BACKFILL_KEYS_ALLOWED)}")
+        sys.exit(2)
+    if mode != "backfill":
+        log("BACKFILL_KEYS needs BACKFILL_START (and BACKFILL_END): it only fills a past range")
+        sys.exit(2)
+    return list(dict.fromkeys(keys))
+
+
+def keys_merge(previous, fetched_daily, fetched_start, fetched_end, keys):
+    """v2.4: the stored days, with only `keys` taken from the freshly fetched rows inside [fetched_start,
+    fetched_end]. A stored day of the range the fetch saw nothing for gets the empty value (0 / {}), because the
+    whole range was read. sku_units_void also goes into the market buckets the stored row already has; a market
+    the stored row lacks is not created (counted in `no_bucket`). Returns (daily, days filled, days of the range
+    that are not in the stored file, units left out of a market bucket)."""
+    merged, filled, no_bucket = {}, 0, 0
+    for day, row in ((previous or {}).get("daily") or {}).items():
+        if isinstance(row, dict) and fetched_start <= day <= fetched_end:
+            new = fetched_daily.get(day)
+            new = new if isinstance(new, dict) else {}
+            row = dict(row)
+            for k in keys:
+                row[k] = new.get(k, {} if k in SKU_FIELDS else 0)
+            if isinstance(row.get(MARKET_KEY), dict):
+                fresh = new.get(MARKET_KEY) if isinstance(new.get(MARKET_KEY), dict) else {}
+                buckets = {}
+                for cc, b in row[MARKET_KEY].items():
+                    if isinstance(b, dict):
+                        b = dict(b)
+                        for k in keys:
+                            if k in MARKET_SKU_FIELDS:
+                                b[k] = (fresh.get(cc) or {}).get(k, {}) if isinstance(fresh.get(cc), dict) else {}
+                    buckets[cc] = b
+                row[MARKET_KEY] = buckets
+                for cc, b in fresh.items():
+                    if cc not in buckets and isinstance(b, dict):
+                        no_bucket += sum(v for k in keys if k in MARKET_SKU_FIELDS for v in (b.get(k) or {}).values())
+            filled += 1
+        merged[day] = row
+    missing = sorted(d for d in fetched_daily if fetched_start <= d <= fetched_end and d not in merged)
+    return dict(sorted(merged.items())), filled, missing, no_bucket
+
+
+def write_keys_backfill(path, fetched_daily, fetched_start, fetched_end, keys):
+    """v2.4: rewrite the stored file with `keys` filled for the range; nothing else in it changes except
+    meta.schema_info (first day carrying each key) and one more entry in meta.history.backfills."""
+    previous = history_previous(path)
+    if not previous:
+        log(f"BACKFILL_KEYS: {path} does not exist yet - run a normal fetch first")
+        sys.exit(2)
+    daily, filled, missing, no_bucket = keys_merge(previous, fetched_daily, fetched_start, fetched_end, keys)
+    previous["daily"] = daily
+    meta = previous.setdefault("meta", {})
+    meta["schema_info"] = schema_info(daily)
+    hist = meta.setdefault("history", {})
+    hist["backfills"] = (list(hist.get("backfills") or []) + [{
+        "start": fetched_start, "end": fetched_end, "keys": list(keys),
+        "run_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}])[-60:]
+    with open(path, "w") as f:
+        json.dump(previous, f, indent=2, sort_keys=True)
+    in_range = [r for d, r in daily.items() if fetched_start <= d <= fetched_end]
+    tot = []
+    for k in keys:
+        if k in SKU_FIELDS:
+            tot.append(f"{k} {sum(sum(r.get(k, {}).values()) for r in in_range)} units")
+        else:
+            tot.append(f"{k} {sum(r.get(k, 0) for r in in_range):,.2f}")
+    log(f"BACKFILL_KEYS: {filled} stored days {fetched_start}..{fetched_end} filled with {', '.join(tot)}; "
+        f"{len(missing)} fetched day(s) not in the file (left out){': ' + ', '.join(missing[:5]) if missing else ''}; "
+        f"{no_bucket} unit(s) in a market the stored day has no bucket for; every other key left as stored")
+    return filled
 
 
 def history_meta(previous, mode, fetched_start, fetched_end, merged_daily, today_key):
@@ -2156,6 +2243,7 @@ def main():
         window_end = today_key
         window_start = (now_local - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%d")
         mode = "rolling"
+    keys_only = backfill_keys(mode)   # v2.4: [] on a normal run
     agg = Aggregator(tz, window_start, window_end)
     load_conversions(agg.warnings)
     if CONVERSION_FILES:
@@ -2198,8 +2286,11 @@ def main():
     log(f"  late orders scanned: {agg.counts['late_orders_scanned']}, with refunds in the window: {agg.counts['late_refund_orders']}")
 
     # Edited orders: book what an edit added on the edit date (Shopify Analytics does).
-    log(f"Fetching sales ledger for {len(agg.edited)} edited orders ...")
-    pages += fetch_edit_agreements(client, agg)
+    if keys_only:
+        log(f"BACKFILL_KEYS {','.join(keys_only)}: edit ledgers and earlier sessions are not fetched")
+    else:
+        log(f"Fetching sales ledger for {len(agg.edited)} edited orders ...")
+        pages += fetch_edit_agreements(client, agg)
 
     # v2.0: orders with more than LINE_ITEMS_FIRST line items (rare) - read the rest.
     if agg.line_items_pending:
@@ -2207,7 +2298,7 @@ def main():
         pages += fetch_line_item_pages(client, agg)
 
     # Attribution: orders whose last session was direct need their earlier sessions.
-    if ATTRIBUTION:
+    if ATTRIBUTION and not keys_only:
         log(f"Fetching earlier sessions for {len(agg.deferred)} orders whose last session was direct ...")
         pages += fetch_journey_moments(client, agg)
         if agg.counts["journeys_pending"]:
@@ -2216,6 +2307,10 @@ def main():
             agg.warnings.add(f"{agg.counts['journeys_unresolved']} orders booked as their last session (direct) because the moments pass failed for them")
 
     agg.finalise()
+    if keys_only:   # v2.4: only these keys of the stored days change; journeys, Snowball and the rest stay as stored
+        write_keys_backfill(OUTPUT_PATH, agg.daily, window_start, window_end, keys_only)
+        log(f"{agg.counts['orders_counted']} orders read in {pages} pages, {client.requests} API calls")
+        return
     # merge with the copy already in the repo: days outside the fetched range are kept
     previous = history_previous(OUTPUT_PATH)
     daily = history_merge(previous, agg.daily, window_start, window_end)

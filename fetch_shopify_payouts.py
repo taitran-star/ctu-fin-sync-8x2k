@@ -21,6 +21,9 @@ Needs the app scopes read_shopify_payments_accounts, read_shopify_payments_payou
 read_shopify_payments_disputes. Secrets (names only): SHOPIFY_SHOP, SHOPIFY_CLIENT_ID,
 SHOPIFY_CLIENT_SECRET. Optional env: BACKFILL_START (YYYY-MM-DD), PAYOUTS_HISTORY_START, PAYOUTS_DAILY_HISTORY_START,
 PAYOUTS_ROLLING_DAYS, PAYOUTS_FETCH_TRANSACTIONS=0 to skip the per-transaction part.
+BACKFILL_DAILY_ONLY=true with BACKFILL_START (v1.3): read the balance transactions from that day and rebuild ONLY
+daily{} from it (fees, charges, refunds, disputes per day). The payout list, monthly{} and pending{} stay exactly as
+stored, so a long look back adds no old payout to the file (the QuickBooks posting reads the payout list).
 """
 import json
 import os
@@ -32,7 +35,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-SCRIPT_VERSION = "1.2"
+SCRIPT_VERSION = "1.3"
 SHOP = os.environ.get("SHOPIFY_SHOP", "").strip().lower().replace("https://", "").rstrip("/")
 API_VERSION = os.environ.get("SHOPIFY_API_VERSION", "2026-07").strip()
 TZ_NAME = os.environ.get("REPORT_TIMEZONE", "America/Los_Angeles").strip() or "America/Los_Angeles"
@@ -42,6 +45,7 @@ HISTORY_START = os.environ.get("PAYOUTS_HISTORY_START", "2026-05-01").strip()
 DAILY_HISTORY_START = os.environ.get("PAYOUTS_DAILY_HISTORY_START", "2026-01-01").strip()   # daily{} fees go back further than the payout list
 ROLLING_DAYS = int(os.environ.get("PAYOUTS_ROLLING_DAYS", "45") or 45)
 BACKFILL_START = os.environ.get("BACKFILL_START", "").strip()
+DAILY_ONLY = os.environ.get("BACKFILL_DAILY_ONLY", "").strip().lower() in ("1", "true", "yes", "on")   # v1.3
 FETCH_TX = os.environ.get("PAYOUTS_FETCH_TRANSACTIONS", "1").strip().lower() not in ("0", "false", "no")
 TX_LOOKBACK_DAYS = 7     # a payout never holds a transaction older than this before its window start
 
@@ -288,8 +292,11 @@ def main():
                 old = json.load(fh)
         except Exception as e:
             log(f"Could not read existing {OUT}: {e} - starting fresh")
+    if DAILY_ONLY and not (BACKFILL_START and FETCH_TX and old.get("payouts")):
+        log("BACKFILL_DAILY_ONLY needs BACKFILL_START, the per-transaction part switched on and an existing file")
+        sys.exit(2)
     if BACKFILL_START:
-        start, mode = BACKFILL_START, "backfill"
+        start, mode = BACKFILL_START, ("backfill_daily_only" if DAILY_ONLY else "backfill")
     elif not old.get("payouts"):
         start, mode = HISTORY_START, "first_run"
     elif not old.get("daily") and FETCH_TX:
@@ -301,7 +308,10 @@ def main():
     log(f"scope: {scope}")
     log(f"mode {mode}: payouts issued on/after {start} ({TZ_NAME})")
 
-    payouts, summary_access, payout_err = fetch_payouts(token, start)
+    if mode == "backfill_daily_only":   # v1.3: the payout list is not read and not changed
+        payouts, summary_access, payout_err = [], (old.get("meta") or {}).get("summary_access"), (old.get("meta") or {}).get("summary_error")
+    else:
+        payouts, summary_access, payout_err = fetch_payouts(token, start)
     if payouts is None:
         log("ERROR: cannot read Shopify Payments payouts. Check the app scopes "
             "(read_shopify_payments_accounts, read_shopify_payments_payouts) and re-install the app.")
@@ -323,6 +333,9 @@ def main():
         tx_meta.update({"ok": tx is not None, "error": err, "pages": pages, "count": count})
         if tx is None:
             log(f"WARNING: balance transactions not read: {err}")
+            if mode == "backfill_daily_only":
+                log("BACKFILL_DAILY_ONLY: nothing written")
+                sys.exit(1)
         else:
             log(f"balance transactions: {count} in {pages} pages")
             for p in payouts:
@@ -342,6 +355,12 @@ def main():
             # days fully inside this run's window replace the stored ones (the query starts TX_LOOKBACK_DAYS before
             # `start`; its first day can be cut by the time zone, so it is left as stored)
             daily_new = {d: v for d, v in rounded_daily(tx["daily"]).items() if d > since}
+            if mode == "backfill_daily_only":   # v1.3: only daily{} is rebuilt
+                pending, monthly_new = None, {}
+                dn = sorted(daily_new)
+                log(f"BACKFILL_DAILY_ONLY: {len(dn)} days {dn[0] if dn else '-'}..{dn[-1] if dn else '-'} rebuilt; "
+                    f"disputes {sum(v.get('disputes', 0) for v in daily_new.values()):,.2f} in {sum(v.get('disputes_n', 0) for v in daily_new.values())} transactions; "
+                    "payouts, monthly and pending left as stored")
 
     merged = {p["id"]: p for p in (old.get("payouts") or []) if isinstance(p, dict) and p.get("id")}
     for p in payouts:
