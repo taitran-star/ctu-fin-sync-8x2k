@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-11T13:38:18Z",
+ "generated_at": "2026-12-12T06:47:52Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-11",
+  "to": "2026-12-12",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3599,
-  "charges": 897,
+  "transactions_read": 3615,
+  "charges": 901,
   "stats": {
-   "status:posted": 2739,
+   "status:posted": 2746,
    "rail:rtp": 13,
-   "rail:ach": 974,
+   "rail:ach": 983,
    "rail:fee": 110,
    "rail:wire": 37,
    "status:failed": 853,
-   "rail:card": 1987,
-   "rail:other": 478,
-   "status:pending": 7
+   "rail:card": 1992,
+   "rail:other": 480,
+   "status:pending": 16
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -212,10 +212,10 @@
   "2026-12": {
    "ADS_CARD": 894897.47,
    "AGENCY": 20000.0,
-   "KLV": 2210.0,
+   "KLV": 2470.0,
    "MC": 2732.73,
-   "MT": 1131.95,
-   "SHOP": 15145.49,
+   "MT": 1166.44,
+   "SHOP": 15150.48,
    "SUP": 24541.96,
    "SW": 916.0,
    "TAX": 2325.0,
@@ -329,10 +329,10 @@
   },
   "2026-12": {
    "AGENCY": 20000.0,
-   "KLV": 2210.0,
+   "KLV": 2470.0,
    "MC": 2923.56,
-   "MT": 1444.71,
-   "SHOP": 15145.49,
+   "MT": 1479.2,
+   "SHOP": 15150.48,
    "SUP": 24541.96,
    "SW": 916.0,
    "TAX": 2381.26,
@@ -386,7 +386,7 @@
   }
  },
  "pending": {
-  "MT": 34.49
+  "MC": 240.0
  },
  "charges": [
   {
@@ -8256,11 +8256,43 @@
   },
   {
    "d": "2026-12-11",
+   "v": "Adobe",
+   "l": "MT",
+   "a": 34.49,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-11",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-11",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 130.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-11",
    "v": "OpenRouter",
    "l": "MC",
    "a": 158.25,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-11",
+   "v": "Shopify",
+   "l": "SHOP",
+   "a": 4.99,
+   "k": "card",
+   "cy": "M"
   }
  ],
  "unclassified_card": [
