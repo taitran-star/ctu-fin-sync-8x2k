@@ -18854,14 +18854,14 @@
     "2026-12-12": {
       "by_event_code": {
         "T0003": {
-          "amount": 60.42,
-          "count": 1,
-          "fee": -2.6
+          "amount": 120.84,
+          "count": 2,
+          "fee": -5.2
         },
         "T0006": {
-          "amount": 3183.18,
-          "count": 27,
-          "fee": -132.71
+          "amount": 3635.37,
+          "count": 31,
+          "fee": -150.46
         },
         "T0400": {
           "amount": -8155.61,
@@ -18869,38 +18869,38 @@
           "fee": 0.0
         }
       },
-      "fees": 135.31,
+      "fees": 155.66,
       "fees_credited": 0,
       "other": 0,
-      "payments": 3243.6,
-      "payments_count": 28,
+      "payments": 3756.21,
+      "payments_count": 33,
       "refunds": 0,
       "refunds_count": 0,
-      "transactions": 29,
+      "transactions": 34,
       "withdrawals": 8155.61
     }
   },
-  "generated_at": "2026-12-12T18:07:18Z",
+  "generated_at": "2026-12-12T18:37:17Z",
   "meta": {
     "api_requests": 6,
     "api_retries": 0,
     "counts": {
-      "transactions_counted": 2259,
+      "transactions_counted": 2264,
       "transactions_duplicate": 0,
       "transactions_not_success": 14,
       "transactions_outside_window": 18,
-      "transactions_seen": 2291,
+      "transactions_seen": 2296,
       "transactions_without_date": 0
     },
     "currencies_seen": {
       "CAD": 21,
-      "USD": 4385
+      "USD": 4395
     },
     "event_codes_seen": {
       "T0000": 1,
       "T0001": 1,
-      "T0003": 74,
-      "T0006": 2083,
+      "T0003": 75,
+      "T0006": 2087,
       "T0114": 3,
       "T0200": 16,
       "T0300": 6,
@@ -18938,43 +18938,43 @@
     "script_version": "1.0",
     "slices": 2,
     "warnings": [
-      "transactions in currencies other than USD were summed as-is: {'USD': 4385, 'CAD': 21}"
+      "transactions in currencies other than USD were summed as-is: {'USD': 4395, 'CAD': 21}"
     ]
   },
   "source": "paypal_transaction_search",
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "fees": 7538.05,
+      "fees": 7558.4,
       "fees_credited": 0,
       "other": -509.0,
-      "payments": 185158.86,
-      "payments_count": 1531,
+      "payments": 185671.47,
+      "payments_count": 1536,
       "refunds": 4204.26,
       "refunds_count": 40,
-      "transactions": 1610,
+      "transactions": 1615,
       "withdrawals": 175714.37
     },
     "mtd": {
-      "fees": 3108.08,
+      "fees": 3128.43,
       "fees_credited": 0,
       "other": -136.0,
-      "payments": 76593.58,
-      "payments_count": 646,
+      "payments": 77106.19,
+      "payments_count": 651,
       "refunds": 1429.28,
       "refunds_count": 16,
-      "transactions": 676,
+      "transactions": 681,
       "withdrawals": 74180.97
     },
     "today": {
-      "fees": 135.31,
+      "fees": 155.66,
       "fees_credited": 0,
       "other": 0,
-      "payments": 3243.6,
-      "payments_count": 28,
+      "payments": 3756.21,
+      "payments_count": 33,
       "refunds": 0,
       "refunds_count": 0,
-      "transactions": 29,
+      "transactions": 34,
       "withdrawals": 8155.61
     }
   },
