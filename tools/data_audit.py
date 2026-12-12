@@ -34,7 +34,7 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "audit-1.4"
+VERSION = "audit-1.5"
 LA = ZoneInfo("America/Los_Angeles")
 AMAZON_STORE = "Cattasaurus - Amazon USA"
 
@@ -489,6 +489,45 @@ class Audit:
                      "Amazon Ads hôm qua: số chốt từ Sellerboard" if final else "Amazon Ads hôm qua: chưa có số chốt từ export Sellerboard",
                      "Amazon Ads yesterday: final figure from Sellerboard" if final else "Amazon Ads yesterday: no final figure from the Sellerboard export yet",
                      affects="Quảng cáo Amazon")
+        # audit-1.5 (2026-12-12): two hand-fed sources went stale and nobody was told - October and November ran on
+        # September's Vietnam payroll / office / other costs until the owner noticed, and the ShipMonk invoice file
+        # stopped at 14/11 while the 15-30/11 invoice ($260k) had been issued for ten days.
+        ox = (self.load("opex_monthly.json") or {}).get("months")
+        if isinstance(ox, dict) and ox:
+            late = []
+            y, m = self.today.year, self.today.month
+            for _ in range(3):                                   # the three months before the current one
+                y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+                end = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+                r = ox.get(f"{y:04d}-{m:02d}")
+                have = isinstance(r, dict) and (r.get("salary_vn") is not None or r.get("salary") is not None) and r.get("office") is not None
+                if not have:
+                    late.append((f"{m:02d}/{y}", (self.today - end).days))
+            worst = max((d for _, d in late), default=0)
+            names = ", ".join(n for n, _ in sorted(late, key=lambda x: -x[1]))
+            if late:
+                self.add("E.opex_vn_actual", "warn" if worst > 15 else "info",
+                         f"G&A Việt Nam tháng {names}: vẫn là số tạm tính (lấy bằng tháng đã chốt gần nhất)",
+                         f"Vietnam G&A for {names}: still an estimate (the last closed month carried forward)",
+                         "lương, BHXH, văn phòng, chi phí khác: nhập từ BCTC tháng của kế toán (sheet %CHIPHI-P&L, dòng 5.x) vào data/opex_monthly.json"
+                         + (f" - tháng cũ nhất đã hết {worst} ngày" if worst > 15 else " - BCTC thường có trước ngày 10"),
+                         "payroll, social insurance, office, other: enter them from the accountant's monthly statements (sheet %CHIPHI-P&L, lines 5.x) into data/opex_monthly.json"
+                         + (f" - the oldest month ended {worst} days ago" if worst > 15 else " - the statements usually arrive by the 10th"),
+                         "G&A: lương VN, văn phòng, khác")
+            else:
+                self.add("E.opex_vn_actual", "ok", "G&A Việt Nam: 3 tháng gần nhất đã có số thật", "Vietnam G&A: the last 3 months have actual figures",
+                         affects="G&A: lương VN, văn phòng, khác")
+        inv_last = ((self.load("shipmonk_invoices.json", site=True) or {}).get("meta") or {}).get("last_day")
+        if inv_last:
+            # billing periods end on the 14th and on the last day of the month; the invoice is issued 2-3 days later,
+            # so a healthy file is never more than about 20 days behind
+            gap_i = (self.today - dt.date.fromisoformat(inv_last)).days
+            self.add("E.shipmonk_invoices", "fail" if gap_i > 40 else ("warn" if gap_i > 21 else "ok"),
+                     f"Hoá đơn ShipMonk: có tới {inv_last}" + (f", đã {gap_i} ngày - thiếu ít nhất một kỳ đã đóng" if gap_i > 21 else ""),
+                     f"ShipMonk invoices: in to {inv_last}" + (f", {gap_i} days ago - at least one closed period is missing" if gap_i > 21 else ""),
+                     "kỳ thiếu đang dùng cước theo từng đơn từ API và lưu kho ước tính; cần đăng nhập app.shipmonk.com trên máy để kéo hoá đơn (tools/shipmonk_billing/RUNBOOK.md)" if gap_i > 21 else "",
+                     "the missing period runs on per-order postage from the API and modelled storage; needs the app.shipmonk.com login on the computer to pull the invoice (tools/shipmonk_billing/RUNBOOK.md)" if gap_i > 21 else "",
+                     "Cước ShipMonk, lưu kho, receiving, trả hàng")
         fin = self.load("finance_inputs.json") or {}
         mc = fin.get("meta_credit") or {}
         live = (self.load("meta_ads.json") or {}).get("credit")
@@ -601,6 +640,8 @@ def main():
 #   A.fresh.shopify_ltv                            2026-11-24  ShopifyQL throttled, file left unchanged for days
 #   E.meta_credit_limit                            2026-11-29  Meta raised the credit limit, the manual figure kept the alert on "urgent"
 #   E.dsp, E.amazon_ads_yesterday                  2026-11    sources that need a login on a computer
+#   E.opex_vn_actual, E.shipmonk_invoices          2026-12-12 Oct + Nov G&A ran on September's Vietnam costs; the ShipMonk invoice file
+#                                                             stopped at 14/11 (the 15-30/11 invoice moved November by -$21k)
 # TUNING - false alarms that were corrected
 #   C.amazon_sales_vs_sellerboard  2026-11-30  audit-1.1: warned on a 0.82% gap two days after Black Friday (cancelled orders;
 #                                              Sellerboard's export lags) -> wider margin for the last 4 days only
