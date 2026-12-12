@@ -51,7 +51,7 @@ import re
 import sys
 from collections import defaultdict
 
-TOOLKIT_VERSION = "1.2"
+TOOLKIT_VERSION = "1.3"
 SCRIPT_VERSION = "1.0"      # kept as in the live files (meta.script_version) so the schema is unchanged
 STORAGE_TOLERANCE = 0.15    # documented max |sum(storage days) - invoice storage| per billing period
 
@@ -397,7 +397,35 @@ def assemble_storage(prev, new_days, report, generated_at=None):
         "daily": out_daily,
         "meta": dict(STORAGE_META),
     }
+    if prev and isinstance(prev.get("sku"), dict):      # v1.3: the per-SKU split of each day's storage is carried over as it is
+        doc["sku"] = prev["sku"]
     return doc, added, replaced
+
+
+def check_storage_sku(sku, daily_days):
+    """v1.3: validate a per-SKU storage section (collect_storage_sku.js): {skus:[...], daily:{iso:[index, bp, ...]}}.
+    bp = 1/10000 of that day's invoiced storage. Returns the list of problems (empty = usable)."""
+    bad = []
+    if not isinstance(sku, dict) or not isinstance(sku.get("skus"), list) or not isinstance(sku.get("daily"), dict):
+        return ["sku section must be {skus:[...], daily:{iso:[index, bp, ...]}}"]
+    n = len(sku["skus"])
+    if not n or any(not isinstance(s, str) or not s for s in sku["skus"]) or len(set(sku["skus"])) != n:
+        bad.append("skus must be a list of distinct non-empty strings")
+    for iso, arr in sku["daily"].items():
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", iso):
+            bad.append(f"{iso}: not a day"); continue
+        if not isinstance(arr, list) or len(arr) % 2 or not arr:
+            bad.append(f"{iso}: expected a flat list [index, bp, ...]"); continue
+        idx, bps = arr[0::2], arr[1::2]
+        if any((not isinstance(i, int)) or isinstance(i, bool) or i < 0 or i >= n for i in idx) or len(set(idx)) != len(idx):
+            bad.append(f"{iso}: SKU index out of range or repeated"); continue
+        if any((not isinstance(b, int)) or isinstance(b, bool) or b <= 0 for b in bps):
+            bad.append(f"{iso}: shares must be positive integers"); continue
+        if not 9900 <= sum(bps) <= 10100:
+            bad.append(f"{iso}: shares add up to {sum(bps)} instead of about 10000")
+        if daily_days is not None and iso not in daily_days:
+            bad.append(f"{iso}: no storage amount for that day in the file")
+    return bad
 
 
 # ----------------------------------------------------------------------------------------------- report
@@ -476,6 +504,7 @@ def main(argv=None):
     ap.add_argument("--storage-blob", help="v1.1: phase-2 blob from collect_shipmonk_storage_phase2.js ({storage:{chunks..}} or the storage object itself); overrides blob.storage")
     ap.add_argument("--raw-invoices", help="legacy raw export (list of raw invoices) - rebuild mode")
     ap.add_argument("--storage-rows", action="append", default=[], help="legacy storage rows file(s) [date, wh, true, cap, inv, strategy]")
+    ap.add_argument("--storage-sku", help="v1.3: per-SKU split from collect_storage_sku.js ({skus, daily, ...}) - replaces the file's sku section; without it the previous section is kept")
     ap.add_argument("--current-start")
     ap.add_argument("--current-end")
     ap.add_argument("--history-start", default=os.environ.get("HISTORY_START", "2025-01-01"))
@@ -577,6 +606,18 @@ def main(argv=None):
     st_added, st_replaced = [], []
     if st_prev or new_days:
         st_doc, st_added, st_replaced = assemble_storage(st_prev, new_days, st_report, a.generated_at)
+    if a.storage_sku:                                   # v1.3
+        if not st_doc:
+            raise SystemExit("--storage-sku needs --storage-prev or storage rows")
+        sku_new = load_json(a.storage_sku)
+        sku_bad = check_storage_sku(sku_new, set(st_doc["daily"]))
+        if sku_bad:
+            raise SystemExit("--storage-sku rejected: " + "; ".join(sku_bad[:8]) + (f" (+{len(sku_bad) - 8} more)" if len(sku_bad) > 8 else ""))
+        st_doc["sku"] = sku_new
+        st_report.append(f"sku section replaced from {os.path.basename(a.storage_sku)}: {len(sku_new['skus'])} SKUs, {len(sku_new['daily'])} days")
+    elif st_doc and isinstance(st_doc.get("sku"), dict):
+        sku_bad = check_storage_sku(st_doc["sku"], set(st_doc["daily"]))
+        st_report.append(f"sku section kept from the previous file: {len(st_doc['sku'].get('skus') or [])} SKUs, {len(st_doc['sku'].get('daily') or {})} days" + (f" - WARNING {len(sku_bad)} problems, first: {sku_bad[0]}" if sku_bad else ""))
 
     # ---- write
     inv_path = os.path.join(a.out_dir, "shipmonk_invoices.json")

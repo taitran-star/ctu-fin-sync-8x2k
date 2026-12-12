@@ -4,6 +4,21 @@ Toolkit v1.0 (2026-10-16). For a **fresh Claude session with no memory**, run tw
 closes a billing period: periods are 1–14 and 15–end of month, so run on the **2nd and the 17th**).
 Needs the user's Mac online with the Claude desktop app (built-in browser + the `Documents/ctu-fin` folder).
 
+> **v1.3 (2026-12-12) - storage report moved into the app; storage split by SKU.**
+> ShipMonk's "Storage Fees Capping Breakdown" report now lives in the app (the embedded Metabase report at
+> reporting.shipmonk.cloud no longer loads from Claude's browser). The app reads it with
+> `POST https://app.shipmonk.com/api/v1/reports/storage-fees-capping-breakdown/<endpoint>` (Bearer = the JSON-quoted
+> `localStorage.api_token`; never print it), body `{"paginator":{"page":N,"pageSize":1000},"filter":{"storageDay":
+> {"greaterThanOrEquals":"YYYY-MM-DD","lessThanOrEquals":"YYYY-MM-DD"}}}`, reply `{status, data:{items, has_next_page}}`,
+> at most 5,000 rows per query. `warehouse-daily-totals/list` gives the rows the builder takes with `--storage-blob`
+> (map `storage_day, warehouse_name, true_storage_usd, capped_storage_usd, invoiced_usd, invoiced_approach` to the cols
+> `STORAGE_DAY, WAREHOUSE_NAME, TRUE_STORAGE_USD_SUM, STORAGE_CAPPING_SUM, INVOICED_SUM, WINNING_STRATEGY`).
+> `collect_storage_sku.js` (run on app.shipmonk.com) adds `sku-breakdown/list` (bins and pallets each SKU needs per day and
+> warehouse) and `storage-quantities/list` (rate per location type) and builds the per-SKU split of each day's invoiced
+> storage; the builder writes it as the `sku` section of `shipmonk_storage_daily.json` with `--storage-sku SKU.json`
+> (validated: indexes, shares adding up to ~10,000 per day, no day without a storage amount) and KEEPS the previous
+> section when the flag is absent. The dashboard (V12.29+) uses it under a Product filter. Tests: `test_storage_sku.py`.
+
 > **v1.2 (2026-11-16) - payment state, and loading the snippet without pasting it.**
 > The invoice list gives `paid` and `due_date`. The collector returns them (`payments[]` for every closed
 > invoice, one call) and the builder writes `paid`, `balance`, `due` on each invoice row plus
@@ -34,6 +49,8 @@ Toolkit files (keep the four together):
 | `collect_shipmonk_billing.js` | snippet run inside the app.shipmonk.com tab → one JSON blob (invoices + current period + storage rows) |
 | `build_shipmonk_billing.py` | stdlib Python: blob + previous files → new files + `REPORT.txt` + `HUONG_DAN_UP.txt` |
 | `test_build.py` | acceptance tests (reproduces the Sept-2026 files byte-for-byte; merge invariants; collector e2e under node) |
+| `collect_storage_sku.js` | v1.3: snippet on app.shipmonk.com → per-SKU split of the daily storage (`--storage-sku`) |
+| `test_storage_sku.py` | v1.3: tests of the `sku` section (kept, replaced, rejected when broken) |
 | `RUNBOOK.md` | this file |
 
 Background docs in the project: `claude/shipmonk-invoices.md` (endpoints, category table) and
