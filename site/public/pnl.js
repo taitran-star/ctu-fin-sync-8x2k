@@ -1,4 +1,4 @@
-// Cattasaurus P&L dashboard — built from the template by build_site.py (build 07654b0785).
+// Cattasaurus P&L dashboard — built from the template by build_site.py (build 4aed1a9fad).
 // Data arrives in window.__LIVE (see the loader in index.html); do not edit by hand, rebuild instead.
 
   // Brand icon set: 24px grid, 2px round strokes with a 16% tint fill (the mascot's line style); colour = currentColor.
@@ -62,7 +62,7 @@
     'rev.title':'Doanh thu, chi phí & lợi nhuận', 'rev.daily':'Ngày', 'rev.weekly':'Tuần', 'rev.monthly':'Tháng', 'rev.peak':'Đỉnh', 'rev.bar':'Biểu đồ cột', 'rev.line':'Biểu đồ đường', 'stmt.compact':'Thu gọn', 'stmt.full':'Chi tiết', 'rev.note':'Cao nhất {day}: {best}', 'rev.caption':'Cùng số với báo cáo P&L, theo ngày đặt hàng (giờ Los Angeles). Doanh thu thuần = gộp − giảm giá − hoàn tiền. Chi phí đơn hàng = giá vốn COGS (sản phẩm, bao bì, fulfillment, cước) + phí giao dịch. Marketing & quảng cáo = quảng cáo, affiliate, agency, creator. Chi phí vận hành = kho bãi & logistics + G&A. Lợi nhuận = EBITDA = doanh thu thuần − tất cả các khoản trên. Bấm vào chú thích để ẩn/hiện từng cột; số cạnh chú thích là tổng cả kỳ.',
     'chan.title':'Kênh bán', 'chan.note':'{total} trên {n} kênh', 'chan.avgDay':'Trung bình mỗi ngày', 'chan.perOrder':'Doanh thu mỗi đơn',
     'pl.title':'Dòng sản phẩm', 'pl.line':'Dòng sản phẩm', 'pl.share':'Tỷ trọng', 'pl.vsPrior':'so kỳ trước', 'pl.cover':'Ngày còn hàng', 'pl.dollar':'Mỗi $100 doanh thu thuần đi đâu',
-    'pl.note':'{n} dòng trên {ch}{cov}', 'pl.caption':'Trên Amazon mỗi SKU mang phí, phí FBA, khuyến mãi và hoàn tiền của chính các dòng đơn của nó (các ngày có dữ liệu theo SKU, khoảng 45 ngày gần nhất); quảng cáo — và mọi khoản của kênh khác hay ngày cũ hơn — phân bổ theo tỷ trọng doanh thu gộp, fulfillment theo units. Ngày còn hàng = FBA bán được + ShipMonk sẵn bán ÷ units bán mỗi ngày (30 ngày gần nhất). Dòng sản phẩm lấy từ data/products.json.',
+    'pl.note':'{n} dòng trên {ch}{cov}', 'pl.caption':'Trên Amazon mỗi SKU mang phí, phí FBA, khuyến mãi và hoàn tiền của chính các dòng đơn của nó (các ngày có dữ liệu theo SKU, khoảng 45 ngày gần nhất); quảng cáo Meta và Google lấy theo chiến dịch ghi tên dòng sản phẩm (trong dòng chia theo doanh thu của SKU); quảng cáo còn lại — và mọi khoản của kênh khác hay ngày cũ hơn — phân bổ theo tỷ trọng doanh thu gộp, fulfillment theo units. Ngày còn hàng = FBA bán được + ShipMonk sẵn bán ÷ units bán mỗi ngày (30 ngày gần nhất). Dòng sản phẩm lấy từ data/products.json.',
     'pl.realCost':'Giá vốn theo lô nhập FIFO (data/cogs_lots.json) hoặc data/cogs_skus.json cho {n}/{of} SKU; còn lại ước tính.', 'pl.estCost':'Giá vốn đang ước tính cho đến khi điền data/cogs_skus.json.',
     'd.productCost':'Giá vốn sản phẩm', 'd.fulfillment':'Fulfillment', 'd.fees':'Phí sàn & thanh toán', 'd.marketing':'Marketing', 'd.opex':'Chi phí hoạt động', 'd.keep':'EBITDA giữ lại',
     'm.netRevenue':'Doanh thu thuần', 'm.orders':'Đơn hàng', 'm.adSpend':'Chi quảng cáo', 'm.units':'Units',
@@ -95,7 +95,7 @@
     'f.bn.channel':'Channel: {ch}', 'f.bn.market':'Market: {m}', 'f.bn.product':'Product: {p}',
     'f.bn.alloc':'Every page shows only this selection. Shared costs (G&A, ShipMonk warehousing, D&A / interest / tax) are allocated by net-revenue share — {pct}% in this period — and marked “allocated”; company plans are not compared while filtering.',
     'f.bn.unknown':'{n} of {of} days in this period have no market / product split yet (synced before the split existed) and are excluded.',
-    'f.bn.productNote':'Walmart and TikTok Shop carry per-SKU data only from the day their syncs started recording it (October 2026); earlier days of those channels are excluded from product filters. On Amazon, a product\'s referral fee, FBA fee, promotions, shipping charged and refunds come from its own order lines (days synced by the Amazon sync 2.10+, about the last 45 days); ads, storage, account-level fees - and every fee on earlier days and on other channels - are allocated by its share of gross sales.',
+    'f.bn.productNote':'Walmart and TikTok Shop carry per-SKU data only from the day their syncs started recording it (October 2026); earlier days of those channels are excluded from product filters. On Amazon, a product\'s referral fee, FBA fee, promotions, shipping charged and refunds come from its own order lines (days synced by the Amazon sync 2.10+, about the last 45 days); Meta and Google ads follow the campaigns that name the product line; the other ads, storage, account-level fees - and every fee on earlier days and on other channels - are allocated by its share of gross sales.',
     'f.bn.clear':'Clear filters',
   });
   Object.assign(L.vi, {
@@ -103,7 +103,7 @@
     'f.bn.channel':'Kênh: {ch}', 'f.bn.market':'Thị trường: {m}', 'f.bn.product':'Sản phẩm: {p}',
     'f.bn.alloc':'Mọi trang chỉ tính phần đang chọn. Chi phí chung (G&A, kho bãi ShipMonk, khấu hao / lãi vay / thuế) được phân bổ theo tỷ trọng doanh thu thuần — {pct}% trong kỳ này — và ghi “phân bổ”; kế hoạch tổng công ty không so sánh khi đang lọc.',
     'f.bn.unknown':'{n}/{of} ngày trong kỳ chưa có dữ liệu tách thị trường / sản phẩm (đồng bộ trước khi có) nên bị loại.',
-    'f.bn.productNote':'Walmart và TikTok Shop chỉ có dữ liệu theo SKU từ khi sync bắt đầu ghi (10/2026); những ngày trước đó của hai kênh này bị loại khi lọc sản phẩm. Trên Amazon, phí referral, phí FBA, khuyến mãi, phí ship khách trả và hoàn tiền của sản phẩm lấy theo từng dòng đơn của chính nó (các ngày đã có dữ liệu từ sync Amazon 2.10, khoảng 45 ngày gần nhất); quảng cáo, lưu kho, phí cấp tài khoản — và mọi khoản phí của ngày cũ hơn hay của kênh khác — phân bổ theo tỷ trọng doanh thu gộp.',
+    'f.bn.productNote':'Walmart và TikTok Shop chỉ có dữ liệu theo SKU từ khi sync bắt đầu ghi (10/2026); những ngày trước đó của hai kênh này bị loại khi lọc sản phẩm. Trên Amazon, phí referral, phí FBA, khuyến mãi, phí ship khách trả và hoàn tiền của sản phẩm lấy theo từng dòng đơn của chính nó (các ngày đã có dữ liệu từ sync Amazon 2.10, khoảng 45 ngày gần nhất); quảng cáo Meta và Google lấy theo chiến dịch ghi tên dòng sản phẩm; quảng cáo còn lại, lưu kho, phí cấp tài khoản — và mọi khoản phí của ngày cũ hơn hay của kênh khác — phân bổ theo tỷ trọng doanh thu gộp.',
     'f.bn.clear':'Bỏ lọc',
   });
   // ---------- V10 dictionary, part A: period picker, P&L statement tags and other strings reused across renderers ----------
@@ -847,6 +847,42 @@
     let sel = 0; Object.entries(src||{}).forEach(([s,v])=>{ if(plHas(productLineOf(s))) sel += +v||0; });
     return tot>0.005 ? Math.min(1, Math.max(0, sel/tot)) : 0;
   }
+  // V12.28 (owner 12/12/2026: "ads by product ... Google and Meta too"): Meta and Google campaigns name the product (the syncs
+  // keep it as campaign.product, with the campaign's market and its spend per day). Under a Product filter a campaign of the
+  // product line is that line's own cost; before, every ad dollar was split by the line's share of the day's Shopify sales.
+  // Campaigns that name no product line (catalogue, YouTube, brand) stay shared by that share. Amazon / TikTok ads: unchanged.
+  function adLabelLine(t){ const s = String(t||'').toLowerCase(); if(/fountain|water/.test(s)) return 'fountain'; if(/filter/.test(s)) return 'filters'; if(/litter/.test(s)) return 'sslb'; if(/bunk|bed/.test(s)) return 'bed'; if(/donut|calming/.test(s)) return 'clmdnt'; if(/play ?box|scratch|nof/.test(s)) return 'playbox'; if(/peekaboo|cave|halloween|coffin|boo/.test(s)) return 'cave'; return 'other'; }
+  function applyAdParts(data, key, valueKey){
+    const camps = data && data.campaigns; if(!camps || typeof camps!=='object') return 0;
+    const byDay = {};
+    Object.keys(camps).forEach(id=>{ const c = camps[id]; if(!c || !c.daily || typeof c.daily!=='object') return;
+      const l = adLabelLine(c.product), line = l==='other' ? null : l, mk = String(c.market||'US').toUpperCase();
+      Object.keys(c.daily).forEach(iso=>{ const x = c.daily[iso]||{}, sp = Math.max(0, parseFloat(x.spend)||0), v = Math.max(0, parseFloat(x[valueKey])||0); if(!(sp>0) && !(v>0)) return;
+        const d = byDay[iso] = byDay[iso] || {}, kk = (line||'')+'|'+mk, p = d[kk] = d[kk] || {line, mk, spend:0, value:0}; p.spend += sp; p.value += v; }); });
+    let n = 0; days.forEach(d=>{ const b = byDay[d.iso]; if(!b) return; d.adParts = d.adParts || {}; d.adParts[key] = Object.values(b); n++; });
+    return n;
+  }
+  // the selection's own part of one ad platform's day: {spend, value, f}; null = no campaign rows that day (keep the revenue share)
+  function adSelExact(r, k, f){
+    const parts = r.adParts && r.adParts[k];
+    if(!parts || !parts.length || FILTER.product==='all' || !CH_MASK[AD_CHANNEL[k]]) return null;
+    const tot = r.ads[k]||0, totV = r.adsAttr[k]||0; if(!(tot>0.005)) return null;
+    const ff = (typeof f==='number') ? f : 0;
+    let sel = 0, selV = 0, gen = 0, genV = 0, all = 0, allV = 0;
+    parts.forEach(p=>{ all += p.spend; allV += p.value; if(p.line===null){ gen += p.spend; genV += p.value; } else if(plHas(p.line) && mkHas(p.mk)){ sel += p.spend; selV += p.value; } });
+    if(!(all>0.005)) return null;
+    const z = tot/all;   // campaign rows and the day's total come from the same sync; this keeps the day exact if they ever differ
+    const spend = (sel + gen*ff)*z;
+    const value = allV>0.005 ? totV*(selV + genV*ff)/allV : totV*(spend/tot);
+    return {spend, value, f: Math.min(1, Math.max(0, spend/tot))};
+  }
+  // Meta + Google spend of the campaigns that name a product line, per line, for the selection, over raw day rows
+  function adDirectByLine(rows){
+    const out = {}; if(!CH_MASK.shopify) return out;
+    rows.forEach(r=>{ if(!r.adParts) return; ['meta','google'].forEach(k=>{ const parts = r.adParts[k], tot = r.ads[k]||0; if(!parts || !(tot>0.005)) return; let all = 0; parts.forEach(p=>{ all += p.spend; }); if(!(all>0.005)) return; const z = tot/all;
+      parts.forEach(p=>{ if(p.line===null || !plHas(p.line) || !mkHas(p.mk)) return; out[p.line] = (out[p.line]||0) + p.spend*z; }); }); });
+    return out;
+  }
   function scaleDeep(o, f){
     if(o===null || o===undefined) return o;
     if(typeof o==='number') return o*f;
@@ -888,7 +924,8 @@
     m.channels = {}; m.refunds = {}; m.orders = {}; m.discounts = {};
     CH_KEYS.forEach(k=>{ const f = F[k]; m.channels[k] = r.channels[k]*f; m.refunds[k] = r.refunds[k]*f; m.orders[k] = r.orders[k]*f; m.discounts[k] = r.discounts[k]*f; });
     m.ads = {}; m.adsAttr = {};
-    AD_KEYS.forEach(k=>{ const f = F[AD_CHANNEL[k]]; m.ads[k] = r.ads[k]*f; m.adsAttr[k] = r.adsAttr[k]*f; });
+    const adF = {};   // V12.28: the part of each ad platform's day that belongs to the selection (campaigns of the product first)
+    AD_KEYS.forEach(k=>{ const f = F[AD_CHANNEL[k]], x = adSelExact(r, k, f); adF[k] = x ? x.f : f; m.ads[k] = x ? x.spend : r.ads[k]*f; m.adsAttr[k] = x ? x.value : r.adsAttr[k]*f; });
     const sc = (obj, f) => (obj===null || obj===undefined) ? obj : (f>=1 ? obj : (f<=0 ? null : scaleDeep(obj, f)));
     m.amazonReal = sc(r.amazonReal, F.amazon); m.amazonAdsReal = sc(r.amazonAdsReal, F.amazon); m.dspReal = sc(r.dspReal, F.amazon);
     const ax = amazonSelExact(r);   // V12.26: the selection's own order lines replace the share for what Amazon ties to a line
@@ -901,6 +938,8 @@
       m._amzMfn = ax.mfnAll>0 ? ax.mfn/ax.mfnAll : null;   // share of the day's merchant-fulfilled units: the key for the Amazon FBM store at ShipMonk
     }
     ['shopifyReal','paypalReal','snowballReal','shopifyAttr','klaviyoReal','klaviyoCost','loopReal','metaReal','googleReal','applovinReal'].forEach(key=>{ m[key] = sc(r[key], F.shopify); });
+    if(adF.meta!==F.shopify) m.metaReal = sc(r.metaReal, adF.meta);       // V12.28: purchases / clicks / impressions follow the spend that stayed
+    if(adF.google!==F.shopify) m.googleReal = sc(r.googleReal, adF.google);
     m.tiktokReal = sc(r.tiktokReal, F.tiktok); m.tiktokAdsReal = sc(r.tiktokAdsReal, F.tiktok);
     m.walmartReal = sc(r.walmartReal, F.walmart);
     if(r.opex && Object.keys(OPEX_MKT_CH).some(k=> r.opex.vals[k] && F[OPEX_MKT_CH[k]]<1)){ const v = Object.assign({}, r.opex.vals); Object.keys(OPEX_MKT_CH).forEach(k=>{ v[k] = (v[k]||0)*F[OPEX_MKT_CH[k]]; }); m.opex = Object.assign({}, r.opex, {vals: v}); }   // V11.8; V12.4: + ful_other, mkt_other
@@ -3279,6 +3318,11 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       const ak = aggregate(rk), ck = channelEcon(ak)[k]; chCm += ck.cm;
       const skus = [...new Set(Object.keys(o.units).concat(Object.keys(o.sales)).concat(exact ? Object.keys(exact) : []))];
       const fc = fifoSkuCosts(rk, k);   // V11: FIFO cost per SKU over the same (masked) days
+      // V12.28: Meta / Google campaigns that name a product line are that line's ad cost (inside the line by the SKU's sales);
+      // the rest of the channel's ads keeps the share of gross sales. A line with campaigns but no sales here stays in the rest.
+      const adL = k==='shopify' ? adDirectByLine(rk) : null, lineG = {}; let adDir = 0;
+      if(adL){ skus.forEach(x=>{ const l = productLineOf(x); lineG[l] = (lineG[l]||0) + (o.sales[x]||0); }); Object.keys(adL).forEach(l=>{ if(lineG[l]>0.005) adDir += adL[l]; else delete adL[l]; });
+        if(adDir > ck.adsAll && adDir>0){ const z = ck.adsAll/adDir; Object.keys(adL).forEach(l=>{ adL[l] *= z; }); adDir = ck.adsAll; } }
       const G = sum(skus.map(x=>o.sales[x]||0)), U = sum(skus.map(x=>o.units[x]||0));
       const rw = {}; let RW = 0; skus.forEach(x=>{ const u = o.units[x]||0, g = o.sales[x]||0; rw[x] = u>0 ? (o.refunds[x]||0)*(g/u) : 0; RW += rw[x]; });
       let feeX = 0, fbaX = 0, mfnX = 0;
@@ -3290,7 +3334,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
         const gross = ak.gross[k]*g, disc = e ? e.promo : ak.discountBy[k]*g, ref = e ? e.refund : ak.refund[k]*rs, net = gross - disc - ref;
         const sc = skuCogsOf(fc, x, units, net, ck, g), cogs = sc.cogs;
         const fulfil = e ? e.fba + (ck.fulfil - fbaX)*(mfnX>0 ? e.mfn/mfnX : us) : ck.fulfil*us;
-        const fees = e ? e.fees + (ck.fees - feeX)*g : ck.fees*g, ads = ck.adsAll*g;
+        const fees = e ? e.fees + (ck.fees - feeX)*g : ck.fees*g, pl0 = adL ? productLineOf(x) : null, ads = adL ? (ck.adsAll - adDir)*g + (adL[pl0] ? adL[pl0]*(o.sales[x]||0)/lineG[pl0] : 0) : ck.adsAll*g;
         const it = items[x] = items[x] || {sku:x, line: productLineOf(x), ch:{}, chNet:{}, units:0, refunds:0, gross:0, disc:0, ref:0, net:0, cogs:0, cogsReal:0, fulfil:0, fees:0, ads:0, cm:0};
         it.ch[k] = true; it.chNet[k] = (it.chNet[k]||0) + net; it.units += units; it.refunds += o.refunds[x]||0; it.gross += gross; it.disc += disc; it.ref += ref; it.net += net; it.cogs += cogs; it.cogsReal += sc.real; it.fulfil += fulfil; it.fees += fees; it.ads += ads; it.cm += net - cogs - fulfil - fees - ads;
         const sk = k+'|'+x, was = seen[sk];
@@ -4336,7 +4380,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       `<tr style="font-weight:700;"><td class="name" colspan="3">${tx('u.total')} ${list.length} ${tv('rows','dòng')}${list.length>40 ? tv(' (showing 40)',' (hiện 40)') : ''}</td><td class="num">${intFmt(tot.units)}</td><td class="num">${intFmt(tot.refunds)}</td><td class="num">${money(tot.gross,{compact:true})}</td><td class="num">${money(tot.net,{compact:true})}</td><td class="num">${money(tot.cogs,{compact:true})}</td><td class="num">${money(tot.fulfil,{compact:true})}</td><td class="num">${money(tot.fees,{compact:true})}</td><td class="num">${money(tot.ads,{compact:true})}</td><td class="num ${tot.cm<0?'d-down':''}">${money(tot.cm,{compact:true})}</td><td class="num">${tot.units>0 ? money(tot.cm/tot.units) : '—'}</td><td class="num">${tot.net>0 ? (tot.cm/tot.net*100).toFixed(0)+'%' : '—'}</td></tr></tbody>`;
     const best = list[0], worst = list.length>1 ? list[list.length-1] : null;
     setNote('prodNote', allSkus+tv(' SKUs on ',' SKU trên ')+keys.map(k=>CH_LABEL[k]).join(' + ')+tv(' · actual cost for ',' · giá vốn thật cho ')+realCost+'/'+allSkus+(covMin<n ? ' · '+covMin+'/'+n+' '+tx('u.daysWithSku') : '')+(best ? tv(' · best ',' · tốt nhất ')+best.key+' '+money(best.cm,{compact:true}) : '')+(worst && worst.cm<0 ? tv(' · worst ',' · kém nhất ')+worst.key+' '+money(worst.cm,{compact:true}) : ''));
-    setNote('prodCaption', tv('(pb) = allocated from the channel total over the days with SKU data: gross sales, discounts, fees and ads by the SKU\'s share of gross sales; refunds by units returned × average price; fulfillment by units. Product cost = FIFO by receipt lot (data/cogs_lots.json) for each day\'s units, else units × landed cost in data/cogs_skus.json, otherwise allocated from the channel\'s ','(pb) = phân bổ từ tổng của kênh trong những ngày có dữ liệu SKU: doanh thu gộp, giảm giá, phí và ads theo tỷ trọng doanh thu gộp của SKU; hoàn tiền theo units trả × giá bình quân; fulfillment theo units. Giá vốn = FIFO theo lô nhập (data/cogs_lots.json) cho units từng ngày, không có thì units × giá landed trong data/cogs_skus.json, nếu không phân bổ từ giá vốn ')+(COGS_EST ? tv('estimated cost of ','ước ')+(COGS_EST.rate*100).toFixed(0)+'%' : tv('product cost','của kênh'))+tv(' ("est."). Total CM3 of the SKUs',' ("ước"). Tổng CM3 các SKU')+(Math.abs(tot.cm - chCm) > Math.max(50, Math.abs(chCm)*0.01) && !q ? tv(' differs by ',' lệch ')+money(tot.cm - chCm,{compact:true})+tv(' from the channel CM3 because actual costs replace the estimate',' so CM3 kênh vì giá vốn thật thay cho ước tính') : tv(' = the channel CM3 over the same days',' = CM3 của kênh trên cùng số ngày'))+'.');
+    setNote('prodCaption', tv('(pb) = allocated from the channel total over the days with SKU data: gross sales, discounts, fees and ads by the SKU\'s share of gross sales (Meta and Google campaigns that name a product line go to that line first); refunds by units returned × average price; fulfillment by units. Product cost = FIFO by receipt lot (data/cogs_lots.json) for each day\'s units, else units × landed cost in data/cogs_skus.json, otherwise allocated from the channel\'s ','(pb) = phân bổ từ tổng của kênh trong những ngày có dữ liệu SKU: doanh thu gộp, giảm giá, phí và ads theo tỷ trọng doanh thu gộp của SKU (chiến dịch Meta và Google ghi tên dòng sản phẩm thì tính cho dòng đó trước); hoàn tiền theo units trả × giá bình quân; fulfillment theo units. Giá vốn = FIFO theo lô nhập (data/cogs_lots.json) cho units từng ngày, không có thì units × giá landed trong data/cogs_skus.json, nếu không phân bổ từ giá vốn ')+(COGS_EST ? tv('estimated cost of ','ước ')+(COGS_EST.rate*100).toFixed(0)+'%' : tv('product cost','của kênh'))+tv(' ("est."). Total CM3 of the SKUs',' ("ước"). Tổng CM3 các SKU')+(Math.abs(tot.cm - chCm) > Math.max(50, Math.abs(chCm)*0.01) && !q ? tv(' differs by ',' lệch ')+money(tot.cm - chCm,{compact:true})+tv(' from the channel CM3 because actual costs replace the estimate',' so CM3 kênh vì giá vốn thật thay cho ước tính') : tv(' = the channel CM3 over the same days',' = CM3 của kênh trên cùng số ngày'))+'.');
   }
   // ---------- V10: ShipMonk warehouse stock (sync v1.4+ `inventory` block) ----------
   function runOutDays(stock0, perDay, arrivals){
@@ -4544,7 +4588,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     line: () => {
       const le = lineEconomics(currentRows());
       const rows = Object.values(le.lines).filter(l=> Math.abs(l.net)>0.005 || l.units>0).map(l=>({key: l.id, label: productLineName(l.id), sub: l.skus+' SKU', v: {units: l.units, net: l.net, cogs: l.cogs, fulfil: l.fulfil, fees: l.fees, ads: l.ads, cm: l.cm, margin: rpRatio(l.cm, l.net)}, o: l}));
-      return {title: tv('Profit by product line', 'Lãi theo dòng sản phẩm'), desc: tv('Product cost is exact per SKU (FIFO by receipt lot); fees and ads are shared by each line\'s revenue share in its channel, fulfillment by units. Channels with sales per SKU only.', 'Giá vốn chính xác theo SKU (FIFO theo lô nhập); phí và quảng cáo chia theo tỷ trọng doanh thu của dòng trong từng kênh, fulfillment theo units. Chỉ các kênh có số theo SKU.') + (le.covMin < le.n ? ' ' + le.covMin + '/' + le.n + tv(' days have sales per SKU.', ' ngày có số theo SKU.') : ''),
+      return {title: tv('Profit by product line', 'Lãi theo dòng sản phẩm'), desc: tv('Product cost is exact per SKU (FIFO by receipt lot); fees are shared by each line\'s revenue share in its channel; Meta and Google ads follow the line\'s own campaigns, the other ads the revenue share; fulfillment by units. Channels with sales per SKU only.', 'Giá vốn chính xác theo SKU (FIFO theo lô nhập); phí chia theo tỷ trọng doanh thu của dòng trong từng kênh; quảng cáo Meta và Google lấy theo chiến dịch của dòng, quảng cáo còn lại theo tỷ trọng doanh thu; fulfillment theo units. Chỉ các kênh có số theo SKU.') + (le.covMin < le.n ? ' ' + le.covMin + '/' + le.n + tv(' days have sales per SKU.', ' ngày có số theo SKU.') : ''),
         cols: [{k:'label', l:tv('Product line', 'Dòng sản phẩm'), t:'text'}, {k:'units', l:'Units', t:'int'}, {k:'net', l:tv('Net revenue', 'Doanh thu thuần'), t:'money'}, {k:'cogs', l:tv('Product cost', 'Giá vốn SP'), t:'money'}, {k:'fulfil', l:'Fulfillment', t:'money'}, {k:'fees', l:tv('Fees', 'Phí'), t:'money'}, {k:'ads', l:tv('Ads', 'Quảng cáo'), t:'money'}, {k:'cm', l:'CM3', t:'money', sign:true}, {k:'margin', l:tv('CM3 margin', 'Biên CM3'), t:'pct', sign:true}],
         rows, total: {v: null}, defSort: {k: 'net', dir: -1},
         detail: r => { const l = r.o; return rpPanel([[tv('Revenue', 'Doanh thu'), [[tv('Gross sales', 'Doanh thu gộp'), l.gross], [tv('Discounts & refunds', 'Giảm giá & hoàn tiền'), -(l.gross - l.net)], [tv('Net revenue', 'Doanh thu thuần'), l.net, 1], ['Units', l.units, 0, 'int'], [tv('Units refunded', 'Units hoàn'), l.refunds, 0, 'int'], ['SKU', l.skus, 0, 'int']]], [tv('Costs', 'Chi phí'), [[tv('Product cost', 'Giá vốn sản phẩm'), -l.cogs], [tv('… of which from receipt lots', '… trong đó theo lô nhập'), -l.cogsReal], ['Fulfillment', -l.fulfil], [tv('Marketplace & payment fees', 'Phí sàn & thanh toán'), -l.fees], [tv('Ads & affiliates', 'Quảng cáo & affiliate'), -l.ads]]], [tv('Profit', 'Lợi nhuận'), [['CM3', l.cm, 1], [tv('CM3 margin', 'Biên CM3'), rpRatio(l.cm, l.net), 0, 'pct'], [tv('CM3 per unit', 'CM3 mỗi unit'), l.units>0 ? l.cm/l.units : null]]]]); }};
@@ -5299,7 +5343,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     // products: line net revenue (all channels) ÷ product ad spend (Meta + Google by campaign product + Amazon Ads / TikTok Ads by the line's share of that channel)
     try{
       const le = lineEconomics(rows), lines = le.lines;
-      const tagLine = t => { const s = String(t||'').toLowerCase(); if(/fountain|water/.test(s)) return 'fountain'; if(/filter/.test(s)) return 'filters'; if(/litter/.test(s)) return 'sslb'; if(/bunk|bed/.test(s)) return 'bed'; if(/donut|calming/.test(s)) return 'clmdnt'; if(/play ?box|scratch|nof/.test(s)) return 'playbox'; if(/peekaboo|cave|halloween|coffin|boo/.test(s)) return 'cave'; return 'other'; };
+      const tagLine = adLabelLine;   /* V12.28: the same rule the Product filter uses */;
       const tagged = {}; camps.forEach(c=>{ const l = tagLine(c.product); tagged[l] = (tagged[l]||0) + c.spend; });
       const amzNet = sum(Object.values(lines).map(l=> l.chNet.amazon||0)), ttNet = sum(Object.values(lines).map(l=> l.chNet.tiktok||0));
       const amzAds = chAds.amazon, ttAds = chAds.tiktok;
@@ -7808,6 +7852,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       };
       matched++;
     });
+    try{ applyAdParts(data, 'meta', 'purchase_value'); }catch(e){ console.warn('Meta campaigns by product', e); }   // V12.28
     return matched>0;
   }
   // ---------- live data: AppLovin advertiser spend per day (GitHub Actions sync, data/applovin.json) ----------
@@ -7862,6 +7907,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       };
       matched++;
     });
+    try{ applyAdParts(data, 'google', 'conversion_value'); }catch(e){ console.warn('Google campaigns by product', e); }   // V12.28
     return matched>0;
   }
 
@@ -8269,12 +8315,12 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
       plCard: {
         vi: {lead: 'Mỗi dòng sản phẩm bán được bao nhiêu, còn lãi bao nhiêu — và mỗi $100 doanh thu đi đâu.', items: [
           '<b>Chính xác theo SKU:</b> doanh thu, units, giá vốn sản phẩm (FIFO theo lô nhập).',
-          '<b>Phân bổ:</b> phí sàn, thanh toán, quảng cáo theo tỷ trọng doanh thu của dòng trong từng kênh; fulfillment theo units.',
+          '<b>Phân bổ:</b> phí sàn, thanh toán theo tỷ trọng doanh thu của dòng trong từng kênh; quảng cáo Meta, Google theo chiến dịch của dòng, quảng cáo khác theo tỷ trọng doanh thu; fulfillment theo units.',
           '<b>Mỗi $100</b>: tách $100 doanh thu thuần thành giá vốn, fulfillment, phí, marketing, chi phí hoạt động và phần EBITDA còn lại.',
           '<b>Ngày còn hàng</b> = tồn FBA + ShipMonk ÷ units bán mỗi ngày (30 ngày gần nhất).']},
         en: {lead: 'What each product line sells and keeps — and where each $100 of revenue goes.', items: [
           '<b>Exact per SKU:</b> revenue, units, product cost (FIFO by receipt lot).',
-          '<b>Allocated:</b> marketplace & payment fees and ads by the line\'s revenue share in each channel; fulfillment by units.',
+          '<b>Allocated:</b> marketplace & payment fees by the line\'s revenue share in each channel; Meta and Google ads by the line\'s campaigns, other ads by revenue share; fulfillment by units.',
           '<b>Each $100</b>: splits $100 of net revenue into product cost, fulfillment, fees, marketing, operating costs and the EBITDA kept.',
           '<b>Days of stock</b> = FBA + ShipMonk stock ÷ units sold per day (last 30 days).']},
       },
