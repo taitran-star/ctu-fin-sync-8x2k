@@ -15,6 +15,10 @@ on:
         description: "Refetch payouts from (YYYY-MM-DD). Leave empty for the normal run (last 45 days; first run starts 2026-05-01)."
         required: false
         default: ""
+      daily_only:
+        description: "true + the date above: rebuild only the per-day fees / chargebacks from that day; the payout list is not touched"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -45,6 +49,7 @@ jobs:
         env:
           REPORT_TIMEZONE: America/Los_Angeles
           BACKFILL_START: ${{ github.event.inputs.backfill_start }}
+          BACKFILL_DAILY_ONLY: ${{ github.event.inputs.daily_only }}
           SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
           SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}

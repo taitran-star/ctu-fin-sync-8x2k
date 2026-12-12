@@ -19,6 +19,10 @@ on:
         description: "true = only re-apply the channel rules to the stored journey records (no Shopify call, seconds)"
         required: false
         default: "false"
+      only_keys:
+        description: "With the two dates: fill ONLY these daily keys in that range, everything else stays as stored (tips,tips_refunded,sku_units_void)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -57,6 +61,8 @@ jobs:
           HISTORY_START: "2025-01-01"
           BACKFILL_START: ${{ github.event.inputs.backfill_start }}
           BACKFILL_END: ${{ github.event.inputs.backfill_end }}
+          # v2.4: keys-only backfill - gives old days a key a newer script added without touching their other figures
+          BACKFILL_KEYS: ${{ github.event.inputs.only_keys }}
           # Attribution (v1.9): raw journey signals per order are kept in data/shopify_journeys/YYYY-MM.json;
           # "reclassify" re-applies the channel rules to them without touching Shopify.
           RECLASSIFY_ONLY: ${{ github.event.inputs.reclassify }}
