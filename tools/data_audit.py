@@ -34,7 +34,7 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "audit-1.5"
+VERSION = "audit-1.6"
 LA = ZoneInfo("America/Los_Angeles")
 AMAZON_STORE = "Cattasaurus - Amazon USA"
 
@@ -528,6 +528,41 @@ class Audit:
                      "kỳ thiếu đang dùng cước theo từng đơn từ API và lưu kho ước tính; cần đăng nhập app.shipmonk.com trên máy để kéo hoá đơn (tools/shipmonk_billing/RUNBOOK.md)" if gap_i > 21 else "",
                      "the missing period runs on per-order postage from the API and modelled storage; needs the app.shipmonk.com login on the computer to pull the invoice (tools/shipmonk_billing/RUNBOOK.md)" if gap_i > 21 else "",
                      "Cước ShipMonk, lưu kho, receiving, trả hàng")
+        # audit-1.6 (2026-12-12): the Product filter of the P&L reads Amazon ad cost per product (amazon_ads.json -> products,
+        # refreshed by the computer tasks with the same-day spend, script A) and ShipMonk storage per SKU
+        # (shipmonk_storage_daily.json -> sku, refreshed with the invoices, RUNBOOK v1.3). When one stops, the dashboard keeps
+        # the last mix for 14 / 62 days and then goes back to the revenue share - say so before that.
+        ap = (self.load("amazon_ads.json") or {}).get("products")
+        if isinstance(ap, dict) and ap.get("last_day"):
+            gap_p = (self.today - dt.date.fromisoformat(ap["last_day"])).days
+            self.add("E.amazon_ads_products", "fail" if gap_p > 14 else ("warn" if gap_p > 3 else "ok"),
+                     f"Quảng cáo Amazon theo sản phẩm (Sellerboard): có tới {ap['last_day']}" + (f", đã {gap_p} ngày" if gap_p > 3 else ""),
+                     f"Amazon ad cost per product (Sellerboard): in to {ap['last_day']}" + (f", {gap_p} days ago" if gap_p > 3 else ""),
+                     ("lọc theo sản phẩm đang dùng tỷ lệ của các ngày cũ" if gap_p <= 14 else "lọc theo sản phẩm đã quay về chia theo doanh thu")
+                     + "; task máy tính đọc Sellerboard (script A) cần Sellerboard còn đăng nhập trong trình duyệt của Claude" if gap_p > 3 else "",
+                     ("the Product filter is using the mix of older days" if gap_p <= 14 else "the Product filter is back to the revenue share")
+                     + "; the computer task reading Sellerboard (script A) needs the Sellerboard login in Claude's browser" if gap_p > 3 else "",
+                     "Quảng cáo Amazon khi lọc theo sản phẩm")
+        else:
+            self.add("E.amazon_ads_products", "warn", "Quảng cáo Amazon theo sản phẩm: chưa có trong data/amazon_ads.json",
+                     "Amazon ad cost per product: not in data/amazon_ads.json", "lọc theo sản phẩm chia quảng cáo Amazon theo doanh thu",
+                     "the Product filter splits Amazon ads by revenue", "Quảng cáo Amazon khi lọc theo sản phẩm")
+        smk = self.load("shipmonk_storage_daily.json", site=True) or {}
+        sku = smk.get("sku")
+        if isinstance(sku, dict) and sku.get("last_day"):
+            gap_k = (self.today - dt.date.fromisoformat(sku["last_day"])).days
+            self.add("E.shipmonk_storage_sku", "fail" if gap_k > 62 else ("warn" if gap_k > 21 else "ok"),
+                     f"Lưu kho ShipMonk theo SKU: có tới {sku['last_day']}" + (f", đã {gap_k} ngày" if gap_k > 21 else ""),
+                     f"ShipMonk storage per SKU: in to {sku['last_day']}" + (f", {gap_k} days ago" if gap_k > 21 else ""),
+                     ("làm mới cùng lúc kéo hoá đơn ShipMonk: collect_storage_sku.js + --storage-sku (tools/shipmonk_billing/RUNBOOK.md v1.3)"
+                      + ("; lọc theo sản phẩm đã quay về chia theo doanh thu" if gap_k > 62 else "; lọc theo sản phẩm đang dùng tỷ lệ của ngày cuối")) if gap_k > 21 else "",
+                     ("refresh it with the ShipMonk invoices: collect_storage_sku.js + --storage-sku (tools/shipmonk_billing/RUNBOOK.md v1.3)"
+                      + ("; the Product filter is back to the revenue share" if gap_k > 62 else "; the Product filter uses the last day's mix")) if gap_k > 21 else "",
+                     "Lưu kho ShipMonk khi lọc theo sản phẩm")
+        elif smk:
+            self.add("E.shipmonk_storage_sku", "warn", "Lưu kho ShipMonk theo SKU: chưa có trong shipmonk_storage_daily.json",
+                     "ShipMonk storage per SKU: not in shipmonk_storage_daily.json", "lọc theo sản phẩm chia lưu kho ShipMonk theo doanh thu",
+                     "the Product filter splits ShipMonk storage by revenue", "Lưu kho ShipMonk khi lọc theo sản phẩm")
         fin = self.load("finance_inputs.json") or {}
         mc = fin.get("meta_credit") or {}
         live = (self.load("meta_ads.json") or {}).get("credit")
@@ -642,6 +677,8 @@ def main():
 #   E.dsp, E.amazon_ads_yesterday                  2026-11    sources that need a login on a computer
 #   E.opex_vn_actual, E.shipmonk_invoices          2026-12-12 Oct + Nov G&A ran on September's Vietnam costs; the ShipMonk invoice file
 #                                                             stopped at 14/11 (the 15-30/11 invoice moved November by -$21k)
+#   E.amazon_ads_products, E.shipmonk_storage_sku  2026-12-12 new per-product sources of the Product filter (Sellerboard ad cost per
+#                                                             product; ShipMonk bins and pallets per SKU) - stale = back to the revenue share
 # TUNING - false alarms that were corrected
 #   C.amazon_sales_vs_sellerboard  2026-11-30  audit-1.1: warned on a 0.82% gap two days after Black Friday (cancelled orders;
 #                                              Sellerboard's export lags) -> wider margin for the last 4 days only
