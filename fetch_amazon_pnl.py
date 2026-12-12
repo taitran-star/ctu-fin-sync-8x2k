@@ -156,8 +156,19 @@ SERVICE_FEE_BUCKET_MAP = {
     "FBADisposalFee": "service_fees",
     "CustomerReturnHRRUnitFee": "service_fees",          # FBA customer-returns processing fee
     "ReCommerceGradingAndListingFee": "service_fees",    # Grade & Resell
-    "VineFee": "service_fees",                           # Vine enrollment (marketing)
-    "CouponParticipationFee": "service_fees",            # coupon participation (marketing)
+    "VineFee": "service_fees",                           # Vine enrollment (marketing - also in promo_fees_vine, v2.11)
+    "CouponParticipationFee": "service_fees",            # coupon participation (marketing - also in promo_fees_coupon)
+    # v2.11: types that reached the "unmapped" warning when 2025 was read again. Same bucket as before (the money
+    # was already in service_fees); listed so the warning only fires for types nobody has looked at.
+    "CouponPerformanceFee": "service_fees",              # 2.5 % of the sales made with a coupon (promo_fees_coupon)
+    "CouponRedemptionFee": "service_fees",               # older per-redemption coupon fee (promo_fees_coupon)
+    "DealParticipationFee": "service_fees",              # deal fees (promo_fees_deal)
+    "DealPerformanceFee": "service_fees",
+    "RunLightningDealFee": "service_fees",
+    "ReCommerceGradingAndListingCharge": "service_fees",  # Grade & Resell (charge variant of the fee above)
+    "STARStorageFee": "service_fees",                    # AWD (Amazon Warehousing & Distribution) storage
+    "AmazonUpstreamProcessingFee": "service_fees",       # AWD processing
+    "AmazonUpstreamStorageTransportationFee": "service_fees",   # AWD -> FBA transport
     # inbound logistics -> inbound_freight. Freight, duties and placement fees for moving
     # inventory INTO FBA are landed cost of inventory (COGS), not a selling fee, and Amazon
     # bills them in large lumps on the invoice date - keep them out of the per-order fee lines.
@@ -219,6 +230,16 @@ SKU_STATS = {}           # sku -> {"units", "fba", "commission", "principal"} fr
 # "MFN", so every merchant-fulfilled line counted as FBA and got an expected FBA fee it never pays.)
 FULFILMENT_FIELDS = ["ordered_units_mfn"]   # units on merchant-fulfilled (FBM) lines, Amazon.com channel, by order day
 DAILY_FIELDS += FULFILMENT_FIELDS
+# v2.11 (owner 12/12/2026: "deal and coupon where US GAAP puts them"): fees Amazon charges for running a Deal, a
+# Coupon or Vine are a selling / marketing expense of the seller (a service bought from Amazon, not a price cut given
+# to the customer - the discount itself stays in promotions, a reduction of revenue). They are memo parts of
+# service_fees (like fba_storage_posted is the storage part), so every earlier total stays what it was and the
+# dashboard moves them from the service-fee line to Marketing. Negative = cost, on the day Amazon posts them.
+PROMO_FEE_FIELDS = ["promo_fees_deal", "promo_fees_coupon", "promo_fees_vine"]
+DAILY_FIELDS += PROMO_FEE_FIELDS
+PROMO_FEE_FIELD = {"DealParticipationFee": "promo_fees_deal", "DealPerformanceFee": "promo_fees_deal", "RunLightningDealFee": "promo_fees_deal",
+                   "CouponParticipationFee": "promo_fees_coupon", "CouponPerformanceFee": "promo_fees_coupon",
+                   "CouponRedemptionFee": "promo_fees_coupon", "VineFee": "promo_fees_vine"}
 FULFILMENT_COUNTS = {"raw_values": {}, "afn_units": 0, "mfn_units": 0, "unknown_units": 0}
 
 
@@ -282,7 +303,8 @@ def schema_info(daily):
             "statuses_since": min(status_days) if status_days else None,
             "markets_since": min(market_days) if market_days else None,
             "sku_detail_since": min(detail_days) if detail_days else None,
-            "sku_detail_days": len(detail_days)}
+            "sku_detail_days": len(detail_days),
+            "promo_fees_since": min((day for day, row in daily.items() if isinstance(row, dict) and "promo_fees_deal" in row), default=None)}   # v2.11
 
 
 # ---------------------------------------------------------------- v2.10: money per SKU, from each order line
@@ -388,6 +410,9 @@ MARKET_NOT_SPLIT = {
     "ordered_units_pending_fees": "belongs to the pending-fee model",
     "ordered_lines_pending_fees": "belongs to the pending-fee model",
     "ordered_units_mfn": "fulfilment split of ordered_units (v2.9.1), kept at account level",
+    "promo_fees_deal": "ServiceFeeEvent / SellerDealPaymentEvent carry no MarketplaceName (part of service_fees)",
+    "promo_fees_coupon": "ServiceFeeEvent / CouponPaymentEvent carry no MarketplaceName (part of service_fees)",
+    "promo_fees_vine": "ServiceFeeEvent carries no MarketplaceName (part of service_fees)",
 }
 MARKET_COUNTS = {"report_names": {}, "finances_names": {}, "unmapped_names": {}, "currencies": {}}
 
@@ -610,6 +635,7 @@ class Diag:
         self.service_fee_types = {}    # ServiceFeeEventList FeeType -> summed amount
         self.adjustment_types = {}     # AdjustmentEventList AdjustmentType -> summed amount
         self.ignored = {}              # cash-flow / tax-only event lists deliberately not in P&L -> count
+        self.promo_events = []         # v2.11: SellerDeal / CouponPayment events as read (type, fee type, amounts) - to check signs
 
     def bump(self, table, key, value=None):
         if value is None:
@@ -627,6 +653,7 @@ class Diag:
             "service_fee_types": sorted_dict(self.service_fee_types),
             "adjustment_types": sorted_dict(self.adjustment_types),
             "ignored_event_lists": sorted_dict(self.ignored),
+            "promo_events": self.promo_events[-60:],
         }
 
 
@@ -886,6 +913,8 @@ def process_service_fee_event(ev, daily, warnings):
         bucket = SERVICE_FEE_BUCKET_MAP.get(ftype)
         if bucket:
             add(d, bucket, v)
+            if ftype in PROMO_FEE_FIELD:
+                add(d, PROMO_FEE_FIELD[ftype], v)   # v2.11: memo - the marketing part of service_fees
             if ftype == "FBAStorageFee":
                 # Monthly inventory storage fee: Amazon posts it between the 7th and 15th for the
                 # PREVIOUS month. Keep it on the posted day (cash view) and allocate it to the month stored.
@@ -981,9 +1010,71 @@ def process_adjustment_event(ev, daily, warnings):
 #  - RetrochargeEventList: retroactive TAX charges/reversals - tax is pass-through here.
 #  - ChargebackEventList / GuaranteeClaimEventList: same shape as refunds and would be
 #    handled below if they ever appear (they are processed like refunds).
-CASHFLOW_ONLY_LISTS = {"DebtRecoveryEventList", "RetrochargeEventList", "LoanServicingEventList",
+CASHFLOW_ONLY_LISTS = {"DebtRecoveryEventList", "RetrochargeEventList", "LoanServicingEventList", "AdhocDisbursementEventList",
                        "PayWithAmazonEventList", "AffordabilityExpenseEventList",
                        "AffordabilityExpenseReversalEventList"}
+
+
+def money_any(obj):
+    """v2.11: an amount in any of the shapes the Finances API uses (Currency object in either case, or a number)."""
+    if isinstance(obj, (int, float)) and not isinstance(obj, bool):
+        return float(obj)
+    if isinstance(obj, dict):
+        for k in ("CurrencyAmount", "currencyAmount", "Amount", "amount"):
+            if obj.get(k) is not None:
+                try:
+                    return float(obj.get(k) or 0)
+                except (TypeError, ValueError):
+                    return 0.0
+    return 0.0
+
+
+def promo_cost(total, kind, warnings):
+    """v2.11: a Deal / Coupon payment is a charge to the seller. The API documents the amount but not its sign, so a
+    charge is booked as a cost whatever sign it carries; an event whose type says it gives money back is booked as
+    a credit. Every event is kept in meta.diagnostics.promo_events so the reading can be checked."""
+    k = (kind or "").lower()
+    if any(w in k for w in ("refund", "reversal", "reverse", "credit", "cancel")):
+        return abs(total)
+    if total > 0:
+        warnings.add("promo payment with a positive amount booked as a cost: " + (kind or "?"))
+    return -abs(total)
+
+
+def process_seller_deal_payment_event(ev, daily, warnings):
+    """v2.11: fees for running a Deal (Lightning / Best Deal), paid to Amazon -> service_fees + promo_fees_deal."""
+    dk = event_day(ev)
+    if not dk:
+        return
+    d = daily.setdefault(dk, new_daily_bucket())
+    g = lambda *ks: next((ev.get(k) for k in ks if ev.get(k) is not None), None)
+    fee, tax, total = money_any(g("FeeAmount", "feeAmount")), money_any(g("TaxAmount", "taxAmount")), money_any(g("TotalAmount", "totalAmount"))
+    if not total:
+        total = fee + tax
+    kind = f"{g('EventType', 'eventType') or ''} {g('FeeType', 'feeType') or ''}".strip()
+    v = round(promo_cost(total, kind, warnings), 2)
+    add(d, "service_fees", v)
+    add(d, "promo_fees_deal", v)
+    diag.bump(diag.service_fee_types, "SellerDealPayment:" + (g("FeeType", "feeType") or "fee"), v)
+    diag.promo_events.append({"day": dk, "list": "SellerDealPayment", "type": kind, "fee": fee, "tax": tax, "total": total, "booked": v})
+
+
+def process_coupon_payment_event(ev, daily, warnings):
+    """v2.11: coupon clip / redemption charges, paid to Amazon -> service_fees + promo_fees_coupon."""
+    dk = event_day(ev)
+    if not dk:
+        return
+    d = daily.setdefault(dk, new_daily_bucket())
+    fc, cc = ev.get("FeeComponent") or ev.get("feeComponent") or {}, ev.get("ChargeComponent") or ev.get("chargeComponent") or {}
+    fee = money_any(fc.get("FeeAmount") or fc.get("feeAmount"))
+    charge = money_any(cc.get("ChargeAmount") or cc.get("chargeAmount"))
+    total = money_any(ev.get("TotalAmount") or ev.get("totalAmount")) or (fee + charge)
+    kind = f"{fc.get('FeeType') or fc.get('feeType') or ''} {cc.get('ChargeType') or cc.get('chargeType') or ''}".strip() or "coupon"
+    v = round(promo_cost(total, kind, warnings), 2)
+    add(d, "service_fees", v)
+    add(d, "promo_fees_coupon", v)
+    diag.bump(diag.service_fee_types, "CouponPayment:" + (fc.get("FeeType") or cc.get("ChargeType") or "fee"), v)
+    diag.promo_events.append({"day": dk, "list": "CouponPayment", "type": kind, "count": ev.get("ClipOrRedemptionCount"), "fee": fee, "charge": charge, "total": total, "booked": v})
 
 
 def process_safet_reimbursement_event(ev, daily, warnings):
@@ -1057,6 +1148,8 @@ def _fetch_window(access_token, posted_after, posted_before, daily, warnings):
             "RemovalShipmentEventList": process_removal_shipment_event,
             "RemovalShipmentAdjustmentEventList": process_removal_shipment_adjustment_event,
             "SAFETReimbursementEventList": process_safet_reimbursement_event,
+            "SellerDealPaymentEventList": process_seller_deal_payment_event,   # v2.11
+            "CouponPaymentEventList": process_coupon_payment_event,             # v2.11
         }
         for key, fn in handlers.items():
             for ev in fe.get(key, []) or []:
@@ -1560,7 +1653,7 @@ def main():
             "warnings": sorted(warnings),
             "schema": 5,   # 2 = other_fees + giftwrap_credits + diagnostics; 3 = ordered_* fields by order date; 4 = ordered_* fees + monthly storage; 5 = *_pending expected fees per SKU
                            # (kept at 5 in v2.8 / v2.9: the dashboard compares it numerically; the per-SKU / funnel / market keys are announced by schema_info)
-            "script_version": "2.10",   # 2.10 = sku_detail: fees, pending fees, promotions, shipping, refunds and merchant-fulfilled units per SKU from each order line; 2.9.1 = fulfillment-channel read as Amazon/Merchant (FBM lines get no expected FBA fee) + ordered_units_mfn; 2.4 = All Orders report; 2.5 = history + backfill; 2.6 = fees by order date, FBA storage by month stored; 2.7 = pending fees priced per SKU; 2.8 = sku_units / sku_sales / sku_refund_units + order status counters per day; 2.9 = per-market split (daily[].markets)
+            "script_version": "2.11",   # 2.11 = Deal / Coupon / Vine fees as memo parts of service_fees (promo_fees_*), SellerDealPayment + CouponPayment events read; 2.10 = sku_detail: fees, pending fees, promotions, shipping, refunds and merchant-fulfilled units per SKU from each order line; 2.9.1 = fulfillment-channel read as Amazon/Merchant (FBM lines get no expected FBA fee) + ordered_units_mfn; 2.4 = All Orders report; 2.5 = history + backfill; 2.6 = fees by order date, FBA storage by month stored; 2.7 = pending fees priced per SKU; 2.8 = sku_units / sku_sales / sku_refund_units + order status counters per day; 2.9 = per-market split (daily[].markets)
             "schema_info": schema_info(daily),   # v2.8 (additive): first day carrying the per-SKU / funnel keys; v2.9: + markets_since
             "sku_counts": dict(SKU_COUNTS),      # v2.8: report lines / refund items read for them, and the ones without SKU or quantity
             "markets": market_meta(),            # v2.9: configured marketplaces, split / not-split fields, marketplace names + currencies seen
