@@ -1,4 +1,4 @@
-// Cattasaurus P&L dashboard — built from the template by build_site.py (build 83eecc73ac).
+// Cattasaurus P&L dashboard — built from the template by build_site.py (build 73b64f7ab1).
 // Data arrives in window.__LIVE (see the loader in index.html); do not edit by hand, rebuild instead.
 
   // Brand icon set: 24px grid, 2px round strokes with a 16% tint fill (the mascot's line style); colour = currentColor.
@@ -862,6 +862,20 @@
     let n = 0; days.forEach(d=>{ const b = byDay[d.iso]; if(!b) return; d.adParts = d.adParts || {}; d.adParts[key] = Object.values(b); n++; });
     return n;
   }
+  // V12.30 (owner 12/12/2026: "Calming and Peekaboo are shared"): the Peekaboo cave and the Calming Donut sell off the same
+  // ads, so the ads of the two lines (Meta / Google campaigns named Peekaboo / Halloween, Amazon ad cost of either line's
+  // products) are one pool, split between the two lines by each line's gross sales in that channel, market and day. A day on
+  // which neither line sold in that market keeps the split by product named (campaign / advertised product).
+  const AD_POOL = {cave: true, clmdnt: true};
+  function adPoolSplit(r, ch, mk, own){
+    const mks = r.markets && r.markets[ch]; let src = null;
+    if(mks) src = (mks[mk] && mks[mk].sku_sales) || {}; else if(r.sku && r.sku[ch]) src = r.sku[ch].sales || {};
+    const s = {}; let t = 0; Object.entries(src||{}).forEach(([sku,v])=>{ const l = productLineOf(sku), x = +v||0; if(AD_POOL[l] && x>0){ s[l] = (s[l]||0) + x; t += x; } });
+    const o = {};
+    if(t>0.005){ Object.keys(s).forEach(l=>{ o[l] = s[l]/t; }); return o; }
+    let ot = 0; Object.values(own||{}).forEach(v=>{ ot += v; }); if(ot>0) Object.keys(own).forEach(l=>{ o[l] = own[l]/ot; });
+    return o;
+  }
   // the selection's own part of one ad platform's day: {spend, value, f}; null = no campaign rows that day (keep the revenue share)
   function adSelExact(r, k, f){
     const parts = r.adParts && r.adParts[k];
@@ -869,7 +883,9 @@
     const tot = r.ads[k]||0, totV = r.adsAttr[k]||0; if(!(tot>0.005)) return null;
     const ff = (typeof f==='number') ? f : 0;
     let sel = 0, selV = 0, gen = 0, genV = 0, all = 0, allV = 0;
-    parts.forEach(p=>{ all += p.spend; allV += p.value; if(p.line===null){ gen += p.spend; genV += p.value; } else if(plHas(p.line) && mkHas(p.mk)){ sel += p.spend; selV += p.value; } });
+    const pool = {};   // V12.30: Peekaboo + Calming Donut ads, per market
+    parts.forEach(p=>{ all += p.spend; allV += p.value; if(p.line===null){ gen += p.spend; genV += p.value; } else if(AD_POOL[p.line]){ if(mkHas(p.mk)){ const q = pool[p.mk] = pool[p.mk] || {spend:0, value:0, own:{}}; q.spend += p.spend; q.value += p.value; q.own[p.line] = (q.own[p.line]||0) + p.spend; } } else if(plHas(p.line) && mkHas(p.mk)){ sel += p.spend; selV += p.value; } });
+    Object.keys(pool).forEach(mk=>{ const q = pool[mk], sp = adPoolSplit(r, AD_CHANNEL[k], mk, q.own); let fp = 0; Object.keys(sp).forEach(l=>{ if(plHas(l)) fp += sp[l]; }); sel += q.spend*fp; selV += q.value*fp; });
     if(!(all>0.005)) return null;
     const z = tot/all;   // campaign rows and the day's total come from the same sync; this keeps the day exact if they ever differ
     const spend = (sel + gen*ff)*z;
@@ -880,7 +896,9 @@
   function adDirectByLine(rows, ch){
     const out = {}, c = ch||'shopify', ks = c==='amazon' ? ['amazonads'] : ['meta','google']; if(!CH_MASK[c]) return out;   // V12.29: + Amazon Ads per product (Sellerboard)
     rows.forEach(r=>{ if(!r.adParts) return; ks.forEach(k=>{ const parts = r.adParts[k], tot = r.ads[k]||0; if(!parts || !(tot>0.005)) return; let all = 0; parts.forEach(p=>{ all += p.spend; }); if(!(all>0.005)) return; const z = tot/all;
-      parts.forEach(p=>{ if(p.line===null || !plHas(p.line) || !mkHas(p.mk)) return; out[p.line] = (out[p.line]||0) + p.spend*z; }); }); });
+      const pool = {};   // V12.30: Peekaboo + Calming Donut share their ads
+      parts.forEach(p=>{ if(p.line===null || !mkHas(p.mk)) return; if(AD_POOL[p.line]){ const q = pool[p.mk] = pool[p.mk] || {spend:0, own:{}}; q.spend += p.spend; q.own[p.line] = (q.own[p.line]||0) + p.spend; return; } if(!plHas(p.line)) return; out[p.line] = (out[p.line]||0) + p.spend*z; });
+      Object.keys(pool).forEach(mk=>{ const q = pool[mk], sp = adPoolSplit(r, AD_CHANNEL[k], mk, q.own); Object.keys(sp).forEach(l=>{ if(plHas(l)) out[l] = (out[l]||0) + q.spend*z*sp[l]; }); }); }); });
     return out;
   }
   // V12.29 (owner 12/12/2026: "Amazon ads by product through Sellerboard ... storage can be split by product too").
@@ -1107,12 +1125,14 @@
     let amazonStorageAlloc=0, amazonStorageMissingDays=0, amazonStoragePosted=0, amazonRefundFeeAdj=0, amazonFeeOrderedDays=0;
     let amazonStorageReportDays=0, amazonStorageEstDays=0, amazonStorageEstAmt=0, amazonStorageSkuDays=0;
     let amazonFeeEstDays=0, amazonRefEst=0, amazonFbaEst=0, amazonPendSkuDays=0, amazonPendUnits=0;
+    let amazonPromoDeal=0, amazonPromoCoupon=0, amazonPromoVine=0;   // V12.30
     rows.forEach(r=>{
       if(r.amazonReal){
         amazonOrdersReal += r.orders.amazon;
         amazonFbaFeesReal += r.amazonReal.fbaFees;
         amazonReferralFeesReal += r.amazonReal.referralFees;
         amazonServiceFeesReal += r.amazonReal.serviceFees;
+        amazonPromoDeal += r.amazonReal.promoDeal || 0; amazonPromoCoupon += r.amazonReal.promoCoupon || 0; amazonPromoVine += r.amazonReal.promoVine || 0;
         amazonInboundFreightReal += r.amazonReal.inboundFreight || 0;
         amazonOtherFeesReal += r.amazonReal.otherFees || 0;
         amazonOtherNetReal += r.amazonReal.otherNet;
@@ -1344,7 +1364,8 @@
       if(hit) mktSamplesDays++;
     }); }
     const feesTotal = paymentFeesAll + marketplaceFees;               // payment gateways + marketplace selling fees
-    const marketingTotal = adSpend + snowballCommission + tiktokAffiliate + tiktokSmart + walmartAds + mktManual + mktSamples;   // paid ads + affiliate commissions + manual marketing (V11.8) + products given away (V12.24)
+    const amazonPromoFees = amazonPromoDeal + amazonPromoCoupon + amazonPromoVine;   // V12.30: Amazon Deal / Coupon / Vine fees (ASC 720)
+    const marketingTotal = adSpend + snowballCommission + tiktokAffiliate + tiktokSmart + walmartAds + mktManual + mktSamples + amazonPromoFees;   // paid ads + affiliate commissions + manual marketing (V11.8) + products given away (V12.24)
     const otherVarTotal = feesTotal + marketingTotal;
     const cmBeforeMarketing = grossProfit - feesTotal;                 // CM2: what is left to pay for marketing
     const contributionProfit = cmBeforeMarketing - marketingTotal;     // CM3: after marketing
@@ -1451,7 +1472,7 @@
       opexDays, opexCarriedDays, opexEstDays, opexEstMonths, opexEstAmount, opexNote, salaryEntered, depreciation, interest, depreciationEntered, interestEntered, taxEntered, taxRate, ebit, ebt, incomeTax, incomeTaxEstimated, netIncome, belowEbitdaEntered,
       variableTotal, variableRatio, cmRatio, breakEvenRevenue, blendedAOV, breakEvenOrders,
       merValue, merSpend, attrRevenueSum,
-      amazonOrdersReal, amazonReferralFeesReal, amazonServiceFeesReal, amazonInboundFreightReal, amazonOtherFeesReal, amazonOtherUnclassifiedCost, amazonMarketplaceFeesReal, amazonMarketplaceFeesEst, walmartFees, walmartDays, walmartFeesEst, walmartAds, walmartSettledOrders, walmartUnsettledOrders, tiktokFees,
+      amazonPromoFees, amazonPromoDeal, amazonPromoCoupon, amazonPromoVine, amazonOrdersReal, amazonReferralFeesReal, amazonServiceFeesReal, amazonInboundFreightReal, amazonOtherFeesReal, amazonOtherUnclassifiedCost, amazonMarketplaceFeesReal, amazonMarketplaceFeesEst, walmartFees, walmartDays, walmartFeesEst, walmartAds, walmartSettledOrders, walmartUnsettledOrders, tiktokFees,
       tiktokDays, tiktokFeesEstSelling, tiktokAffiliate, tiktokAffiliateEst, tiktokSmart, tiktokSmartEst, tiktokSettledOrders, tiktokUnsettledOrders, tiktokNetUnsettled,
       amazonStorageSkuDays, amazonStorageAlloc, amazonStorageMissingDays, amazonStoragePosted, amazonStorageReportDays, amazonStorageEstDays, amazonStorageEstAmt, amazonRefundFeeAdj, amazonFeeOrderedDays, amazonFeeEstDays, amazonRefEst, amazonFbaEst, amazonPendSkuDays, amazonPendUnits,
       metaAdsRealDays, metaAdsPurchases, googleAdsRealDays, applovinRealDays, applovinPurchases, tiktokAdsRealDays, tiktokAdsOrders, googleAdsPurchases, googleAdsPurchaseDays, amazonAdsRealDays, amazonAdsPurchases, amazonAdsSalesDays, amazonAdsSalesSpend, amazonAdsSplit, amazonAdsConsoleSpend, amazonAdsImpressions, amazonAdsClicks, amazonAcos, amazonTacos, amazonRoas, amazonAdsProvisionalDays, amazonAdsProvisionalAmt,
@@ -1975,6 +1996,10 @@
         ? tv('Days after the last Xnurta read (data to '+(dspMeta.last||'')+') are estimated at the average paid spend of the last 7 complete days (today pro rata of the hours elapsed, Los Angeles); replaced when Claude reads Xnurta again', 'Các ngày sau lần đọc Xnurta gần nhất (số tới '+(dspMeta.last||'')+') tạm tính theo chi phí trả phí TB 7 ngày đủ gần nhất (hôm nay theo tỷ lệ giờ đã qua, giờ Los Angeles); tự thay khi Claude đọc lại Xnurta')
         : tv('Xnurta still revises the last 1–2 days', 'Xnurta còn cập nhật 1–2 ngày gần nhất'), hget: x=>-(x.dspLive||0)});
     }
+    if(Math.abs(a.amazonPromoFees||0)>=0.005){   // V12.30
+      rows.push({...stLine(tv('Amazon Deal / Coupon / Vine fees — what Amazon charges to run the promotion (US GAAP: marketing expense, ASC 720; the discount the customer gets is in discounts, a reduction of revenue)', 'Phí Deal / Coupon / Vine của Amazon — Amazon thu để chạy khuyến mãi (US GAAP: chi phí marketing, ASC 720; phần giảm giá cho khách nằm ở dòng giảm giá, trừ vào doanh thu)'), -a.amazonPromoFees, nr, 'var', 'mkt'), neg: a.amazonPromoFees>=0, live:true, hget: x=>-(x.amazonPromoFees||0)});
+      [['amazonPromoDeal', tv('Deal fees (Lightning / Best Deal)', 'Phí Deal (Lightning / Best Deal)')], ['amazonPromoCoupon', tv('Coupon fees', 'Phí Coupon')], ['amazonPromoVine', tv('Vine enrollment', 'Phí Vine')]].forEach(([k, n])=>{ if(Math.abs(a[k]||0)>=0.005) rows.push({...stLine(n, -a[k], nr, null, 'mkt'), detail:true, neg: a[k]>=0, live:true}); });
+    }
     rows.push({...stSub(tv('= Total marketing & selling', '= Tổng marketing & bán hàng'), -a.marketingTotal, nr, 'mkt_sub'), hget: x=>-x.marketingTotal});
     rows.push({...stSub(tv('= Contribution margin (CM3, after marketing)', '= Lợi nhuận đóng góp (Contribution Margin, sau marketing)'), a.contributionProfit, nr, 'cm'), hget: x=>x.contributionProfit});
 
@@ -1992,7 +2017,7 @@
         rows.push({...stLine(sl, -a.amazonStorageAlloc, nr, 'fix', 'logi'), neg:true, live:true, est: a.amazonStorageEstDays>0, estTitle: storageEstTitle(), hget: x=>-x.amazonStorageAlloc});
         if(Math.abs(a.amazonStoragePosted) >= 0.01) rows.push({...stLine(tv('Reconciliation: Amazon charged ', 'Đối chiếu: Amazon thu phí lưu kho ')+money(a.amazonStoragePosted)+tv(' of storage fees in this period (7th–15th of each month, for the previous month)', ' trong khoảng này (ngày 7–15 hàng tháng, cho tháng trước)'), 0, nr, null, 'logi'), detail:true, live:true});
       }
-      rows.push({...stLine(feeOrdered ? tv('Amazon service fees (subscription, returns processing, removal, Vine/coupon — excluding monthly storage)', 'Phí dịch vụ Amazon (subscription, xử lý trả hàng, removal, Vine/coupon — không gồm lưu kho tháng)') : tv('Amazon service fees (subscription, FBA storage, returns processing, removal, Vine/coupon)', 'Phí dịch vụ Amazon (subscription, lưu kho FBA, xử lý trả hàng, removal, Vine/coupon)'), -a.amazonServiceFeesReal, nr, 'fix', 'logi'), neg:true, gap: a.amazonServiceFeesReal===0, hget: x=>-x.amazonServiceFeesReal});
+      rows.push({...stLine(feeOrdered ? tv('Amazon service fees (subscription, returns processing, removal, AWD — excluding monthly storage; Deal / Coupon / Vine fees are under Marketing)', 'Phí dịch vụ Amazon (subscription, xử lý trả hàng, removal, AWD — không gồm lưu kho tháng; phí Deal / Coupon / Vine nằm ở Marketing)') : tv('Amazon service fees (subscription, FBA storage, returns processing, removal, AWD; Deal / Coupon / Vine fees are under Marketing)', 'Phí dịch vụ Amazon (subscription, lưu kho FBA, xử lý trả hàng, removal, AWD; phí Deal / Coupon / Vine nằm ở Marketing)'), -a.amazonServiceFeesReal, nr, 'fix', 'logi'), neg:true, gap: a.amazonServiceFeesReal===0, hget: x=>-x.amazonServiceFeesReal});
     }
     if(a.smInvDays>0 || a.smStorageOpenDays>0){
       const invNote = tx('st.perInvoice') + (a.smInvDays<a.n ? tx('st.noInvoiceDays', {n: a.n-a.smInvDays, d: dayWord(a.n-a.smInvDays)}) : '');
@@ -2833,8 +2858,10 @@
     [/^Subscription/, 'Professional selling plan', 'Gói bán hàng Professional', 'logi', 'ok_selling'],
     [/^(FBARemovalFee|FBADisposalFee|RemovalShipment:)/, 'Removal, disposal & liquidation of FBA stock', 'Rút, huỷ & thanh lý hàng FBA', 'logi', 'ok_period'],
     [/^CustomerReturnHRRUnitFee/, 'FBA customer-returns processing', 'Xử lý hàng khách trả (FBA)', 'logi', 'ok_period'],
-    [/^ReCommerceGradingAndListingFee/, 'Grade & Resell', 'Grade & Resell (bán lại hàng trả)', 'logi', 'ok_period'],
-    [/^(VineFee|Coupon|Deal|LightningDeal)/, 'Vine, coupon & deal fees', 'Phí Vine, coupon & deal', 'promo', 'promo'],
+    [/^ReCommerceGradingAndListing(Fee|Charge)/, 'Grade & Resell', 'Grade & Resell (bán lại hàng trả)', 'logi', 'ok_period'],
+    [/^(STARStorageFee|AmazonUpstreamProcessingFee)/, 'AWD storage & processing', 'Lưu kho & xử lý AWD', 'logi', 'ok_period'],
+    [/^AmazonUpstreamStorageTransportationFee/, 'AWD → FBA transport', 'Vận chuyển AWD → FBA', 'logi', 'awd_move'],
+    [/^(VineFee|Coupon|Deal|LightningDeal|RunLightningDeal|SellerDealPayment:|CouponPayment:)/, 'Vine, coupon & deal fees', 'Phí Vine, coupon & deal', 'promo', 'promo'],
     [/^(FBAInternationalInbound|FBAInboundTransportation|FBAInboundConvenienceFee)/, 'Inbound freight, duty & placement', 'Cước, thuế, placement nhập FBA', 'inventory', 'inventory'],
     [/^ItemFeeList:(Commission|GiftwrapCommission|DigitalServicesFee|VariableClosingFee|FixedClosingFee|SharedFixedFee|GiftwrapChargeback)/, 'Referral fees', 'Phí giới thiệu (referral)', 'fees', 'ok_fee'],
     [/^RefundFeeList:(Commission|GiftwrapCommission|DigitalServicesFee|VariableClosingFee|FixedClosingFee)/, 'Referral fees returned on refunds', 'Phí giới thiệu trả lại khi hoàn', 'fees', 'ok_fee'],
@@ -2864,7 +2891,8 @@
     ok_cogs: [['✓ Fulfillment cost', '✓ Chi phí giao hàng'], ['Pick, pack and ship of each order', 'Nhặt, đóng gói, giao từng đơn']],
     ok_adj: [['✓ Cost recovery', '✓ Thu hồi chi phí'], ['Amazon paying back for lost or damaged stock, and liquidation proceeds', 'Amazon bồi hoàn hàng mất/hỏng và tiền thanh lý hàng']],
     promo: [['⚠ Belongs in Marketing', '⚠ Nên ở Marketing'], ['ASC 720: fees paid to Amazon to run a promotion are marketing; the discount the customer gets already reduces revenue (ASC 606)', 'ASC 720: phí trả Amazon để chạy khuyến mãi là chi phí marketing; phần giảm giá cho khách đã trừ vào doanh thu (ASC 606)']],
-    promo_ok: [['✓ Marketing', '✓ Marketing'], ['ASC 720', 'ASC 720']],
+    promo_ok: [['✓ Marketing', '✓ Marketing'], ['ASC 720: fees paid to Amazon to run a promotion are marketing; the discount the customer gets reduces revenue (ASC 606)', 'ASC 720: phí trả Amazon để chạy khuyến mãi là marketing; phần giảm giá cho khách trừ vào doanh thu (ASC 606)']],
+    awd_move: [['≈ Expensed', '≈ Ghi chi phí'], ['ASC 330 would count moving stock into FBA as inventory cost; small, expensed in the period here', 'Theo ASC 330 chuyển hàng vào FBA là giá vốn hàng tồn; số nhỏ nên đang ghi chi phí trong kỳ']],
     inventory: [['✓ Inventory cost', '✓ Giá vốn hàng tồn'], ['ASC 330: freight, duty and placement to bring the goods into FBA are part of the inventory cost, expensed as COGS when sold — confirm the placement fee is in the lot cost', 'ASC 330: cước, thuế, phí placement đưa hàng vào FBA là giá vốn hàng tồn, vào giá vốn khi bán — cần xác nhận phí placement đã cộng vào giá lô']],
     none: [['— Not an expense', '— Không phải chi phí'], ['Money Amazon held and released', 'Tiền Amazon tạm giữ rồi trả']],
     other: [['? Map it', '? Cần phân loại'], ['', '']],
@@ -2876,7 +2904,7 @@
     card.style.display = '';
     const diag = (amazonMeta && amazonMeta.schema >= 2 && amazonMeta.diagnostics) || null;
     const body = document.getElementById('amazonGapsBody');
-    const promoMoved = !!(amazonMeta && amazonMeta.promo_fees_bucket);   // set by the sync once Vine / coupon / deal fees have their own field
+    const promoMoved = !!(amazonMeta && (amazonMeta.promo_fees_bucket || (amazonMeta.schema_info && amazonMeta.schema_info.promo_fees_since)));   // V12.30: sync 2.11 keeps them apart, the P&L books them in Marketing
     const L2 = p => p[LANG==='vi' ? 1 : 0];
     const fetched = amazonMeta && amazonMeta.history && amazonMeta.history.fetched;
     const win = fetched ? fmtDate(new Date(+fetched.start.slice(0,4), +fetched.start.slice(5,7)-1, +fetched.start.slice(8,10)))+' – '+fmtDateLong(new Date(+fetched.end.slice(0,4), +fetched.end.slice(5,7)-1, +fetched.end.slice(8,10))) : '';
@@ -3854,7 +3882,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     const cogsOf = k => (a.productCostBy && a.productCostBy[k]) || 0;
     const out = {};
     // same cost lines as the P&L down to CM3 (warehousing / storage stay below CM3 as OpEx, so the channel total = the CM3 tile)
-    out.amazon = {net: netOf('amazon'), orders: a.orders.amazon, fees: a.amazonMarketplaceFeesReal + a.amazonMarketplaceFeesEst, fulfil: a.fulfillment + (smCh.amazon||0), ads: a.ads.amazonads + (a.mktDsp||0) + (a.dspLive||0), aff: 0};   // V12.8: + Amazon DSP read daily from Xnurta (was left out, so CM3 by channel was above the P&L)
+    out.amazon = {net: netOf('amazon'), orders: a.orders.amazon, fees: a.amazonMarketplaceFeesReal + a.amazonMarketplaceFeesEst, fulfil: a.fulfillment + (smCh.amazon||0), ads: a.ads.amazonads + (a.mktDsp||0) + (a.dspLive||0) + (a.amazonPromoFees||0), aff: 0};   /* V12.30: + Deal / Coupon / Vine fees */   // V12.8: + Amazon DSP read daily from Xnurta (was left out, so CM3 by channel was above the P&L)
     out.shopify = {net: netOf('shopify'), orders: a.orders.shopify, fees: a.paymentFeesAll, fulfil: (smCh.shopify||0) + a.shipmonkInvoiceExtras + (a.cogsOther||0), ads: a.ads.meta + a.ads.google + a.ads.applovin + (a.mktAgency||0) + (a.mktOther||0), aff: a.snowballCommission + (a.mktCreator||0) + ((a.mktSamplesCh && a.mktSamplesCh.shopify)||0)};   // V12.24: + products given away
     out.walmart = {net: netOf('walmart'), orders: a.orders.walmart, fees: a.walmartFees, fulfil: smCh.walmart||0, ads: a.walmartAds, aff: 0};
     out.tiktok = {net: netOf('tiktok'), orders: a.orders.tiktok, fees: a.tiktokFees, fulfil: 0, ads: a.ads.tiktokads, aff: a.tiktokAffiliate + a.tiktokSmart + ((a.mktSamplesCh && a.mktSamplesCh.tiktok)||0)};
@@ -6189,7 +6217,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     const policies = [
       [tv('Revenue (ASC 606)', 'Doanh thu (ASC 606)'), tv('By order date in Los Angeles time; net of discounts and refunds; marketplace sales tax collected by the platform is excluded; shipping charged to customers is revenue.', 'Theo ngày đặt hàng giờ Los Angeles; trừ giảm giá, hoàn tiền; thuế bán hàng do sàn thu không tính; phí ship khách trả là doanh thu.')],
       [tv('Inventory (ASC 330)', 'Hàng tồn kho (ASC 330)'), tv('FIFO by purchase lot at landed cost (product + freight + duty + FBA placement/inbound); storage, disposal and removal are period costs.', 'FIFO theo lô nhập, giá landed (sản phẩm + cước + thuế nhập + phí đặt hàng/inbound FBA); lưu kho, tiêu huỷ, removal là chi phí kỳ.')],
-      [tv('Advertising (ASC 720-35)', 'Quảng cáo (ASC 720-35)'), tv('Expensed as incurred: ads, agency, creators, affiliate commissions, DSP. Amazon coupon / deal / Vine fees belong here (reclass from service fees pending).', 'Ghi nhận khi phát sinh: quảng cáo, agency, creator, hoa hồng affiliate, DSP. Phí coupon / deal / Vine của Amazon thuộc đây (đang chờ chuyển từ phí dịch vụ).')],
+      [tv('Advertising (ASC 720-35)', 'Quảng cáo (ASC 720-35)'), tv('Expensed as incurred: ads, agency, creators, affiliate commissions, DSP. Amazon coupon / deal / Vine fees are booked here (V12.30).', 'Ghi nhận khi phát sinh: quảng cáo, agency, creator, hoa hồng affiliate, DSP. Phí coupon / deal / Vine của Amazon ghi ở đây (V12.30).')],
       [tv('Fixed assets (ASC 360)', 'Tài sản cố định (ASC 360)'), tv('Capitalise ≥ $2,500; straight-line over 36 months from the month placed in service; deposits on moulds not yet in service are CIP.', 'Vốn hoá từ $2.500; khấu hao đường thẳng 36 tháng từ tháng đưa vào dùng; tiền cọc khuôn chưa dùng là tài sản dở dang.')],
       [tv('Prepaid & accruals', 'Trả trước & trích trước'), tv('Annual software, certifications and training spread over their term; agency retainers by service month; income tax accrued at the set rate on positive EBT until the return is filed.', 'Phần mềm năm, chứng nhận, đào tạo chia đều theo kỳ; agency theo tháng dịch vụ; thuế TNDN trích trước theo thuế suất trên EBT dương tới khi quyết toán.')],
     ];
@@ -7861,7 +7889,10 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
         refundFeeAdj,                                   // positive = fee Amazon gave back with a refund (reduces cost)
         // Subscription + FBA removal/returns fees (schema 4: the monthly storage lump is taken out and
         // re-spread below). Reads 0 when the Finances API returns no ServiceFee events in the window.
-        serviceFees: -((r.service_fees||0) - storagePosted),
+        // V12.30 (owner 12/12/2026, US GAAP): what Amazon charges to run a Deal, a Coupon or Vine is a marketing expense (ASC 720),
+        // not a service fee; sync 2.11 keeps it as memo parts of service_fees (promo_fees_*), taken out here and booked in Marketing
+        serviceFees: -((r.service_fees||0) - storagePosted - (r.promo_fees_deal||0) - (r.promo_fees_coupon||0) - (r.promo_fees_vine||0)),
+        promoDeal: -(r.promo_fees_deal||0), promoCoupon: -(r.promo_fees_coupon||0), promoVine: -(r.promo_fees_vine||0),
         storagePosted: -storagePosted,                  // cash-day amount of the monthly storage fee (info)
         storageAlloc: typeof storageMonthly === 'number' ? -storageMonthly / dim : 0,   // month stored, spread per day
         storageKnown: typeof storageMonthly === 'number',
@@ -8429,8 +8460,8 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
         en: {lead: 'For each $1 a channel sells, how much the channel and its services take.', items: ['Marketplace/payment fees, fulfillment & storage, and the channel\'s marketing.', 'Before product cost and G&A.', 'Same figures as the P&L, regrouped by channel.']},
       },
       amazonGapsCard: {
-        vi: {lead: 'Mỗi loại phí Amazon nằm ở dòng nào trên P&L, và đã đúng GAAP chưa.', items: ['Số liệu = các khoản Amazon ghi nhận trong cửa sổ đồng bộ gần nhất.', '⚠ = cần chỉnh: phí Vine/coupon/deal nên nằm ở Marketing.', 'Cước, thuế, phí placement nhập FBA không trừ trên P&L vì đã nằm trong giá vốn lô hàng.', 'Mã sự kiện gốc của Amazon ở tab Dữ liệu.']},
-        en: {lead: 'Where each Amazon fee sits on the P&L, and whether that follows GAAP.', items: ['Amounts = what Amazon posted in the latest sync window.', '⚠ = needs a fix: Vine/coupon/deal fees belong in Marketing.', 'Inbound freight, duty and placement are not deducted on the P&L — they are part of the lot\'s landed cost.', 'Amazon\'s raw event codes are on the Data tab.']},
+        vi: {lead: 'Mỗi loại phí Amazon nằm ở dòng nào trên P&L, và đã đúng GAAP chưa.', items: ['Số liệu = các khoản Amazon ghi nhận trong cửa sổ đồng bộ gần nhất.', 'Phí Vine/coupon/deal nằm ở Marketing (từ V12.30, theo ASC 720).', 'Cước, thuế, phí placement nhập FBA không trừ trên P&L vì đã nằm trong giá vốn lô hàng.', 'Mã sự kiện gốc của Amazon ở tab Dữ liệu.']},
+        en: {lead: 'Where each Amazon fee sits on the P&L, and whether that follows GAAP.', items: ['Amounts = what Amazon posted in the latest sync window.', 'Vine/coupon/deal fees are in Marketing (from V12.30, ASC 720).', 'Inbound freight, duty and placement are not deducted on the P&L — they are part of the lot\'s landed cost.', 'Amazon\'s raw event codes are on the Data tab.']},
       },
     };
     // V12.7: long notes read as a short lead + bullet points (split on " · " or, for plain text, on sentence ends)
