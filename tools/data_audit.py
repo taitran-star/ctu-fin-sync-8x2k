@@ -34,7 +34,7 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
-VERSION = "audit-1.6"
+VERSION = "audit-1.7"
 LA = ZoneInfo("America/Los_Angeles")
 AMAZON_STORE = "Cattasaurus - Amazon USA"
 
@@ -243,6 +243,31 @@ class Audit:
                 self.add("B.amazon_sku_detail", "ok", "Amazon: số theo từng dòng đơn của SKU khớp tổng ngày",
                          "Amazon: the per-SKU order-line figures add up to the day totals",
                          f"{det.get('days_this_run')} ngày trong lượt này", f"{det.get('days_this_run')} days this run", lines2)
+        # audit-1.7 (2026-12-12): what Amazon charges to run a Deal, a Coupon or Vine is marketing (US GAAP, ASC 720); sync 2.11
+        # keeps it apart (promo_fees_deal / _coupon / _vine, memo parts of service_fees) and the P&L books it in Marketing.
+        # A file without the fields leaves those fees in OpEx (service fees); before 2.11 Coupon / Deal payments were not read at all.
+        ad = a.get("daily") if isinstance(a.get("daily"), dict) else {}
+        psince = ((a.get("meta") or {}).get("schema_info") or {}).get("promo_fees_since")
+        pf = ("promo_fees_deal", "promo_fees_coupon", "promo_fees_vine")
+        lines5 = "Marketing (phí Deal / Coupon / Vine của Amazon), phí dịch vụ Amazon (OpEx)"
+        if not psince:
+            self.add("B.amazon_promo_fees", "fail", "Amazon: file không tách phí Deal / Coupon / Vine",
+                     "Amazon: the file does not keep Deal / Coupon / Vine fees apart",
+                     "fetch_amazon_pnl.py cũ hơn 2.11: các phí này nằm trong phí dịch vụ (OpEx) thay vì Marketing; tiền Coupon / Deal trả qua sự kiện riêng không được đọc",
+                     "fetch_amazon_pnl.py older than 2.11: these fees sit in service fees (OpEx) instead of Marketing; Coupon / Deal payments are not read", lines5)
+        else:
+            want = [d for d in sorted(ad) if d >= str(psince)[:10]]
+            miss = [d for d in want if not isinstance(ad.get(d), dict) or any(f not in ad[d] for f in pf)]
+            tot = sum(sum(ad[d].get(f) or 0 for f in pf) for d in want if isinstance(ad.get(d), dict))
+            if miss:
+                self.add("B.amazon_promo_fees", "warn", f"Amazon: {len(miss)} ngày chưa tách phí Deal / Coupon / Vine",
+                         f"Amazon: {len(miss)} day(s) without Deal / Coupon / Vine fees kept apart",
+                         f"từ {psince}: {', '.join(miss[:5])}{' …' if len(miss) > 5 else ''} - các ngày này phí vẫn nằm trong phí dịch vụ (OpEx) tới khi đọc lại",
+                         f"since {psince}: {', '.join(miss[:5])}{' …' if len(miss) > 5 else ''} - on those days the fees stay in service fees (OpEx) until read again", lines5)
+            else:
+                self.add("B.amazon_promo_fees", "ok", "Amazon: phí Deal / Coupon / Vine tách riêng, ghi vào Marketing",
+                         "Amazon: Deal / Coupon / Vine fees kept apart and booked in Marketing",
+                         f"từ {psince}: {money(-tot)} trên {len(want)} ngày", f"since {psince}: {money(-tot)} over {len(want)} days", lines5)
         # audit-1.4: three figures the P&L did not book until the accountant's review of 2026-12-07 - tips, the units of
         # cancelled lines (Shopify sync 2.3) and the sale amounts chargebacks took back (payouts sync 1.2).
         s = self.load("shopify_pnl.json") or {}
@@ -679,6 +704,8 @@ def main():
 #                                                             stopped at 14/11 (the 15-30/11 invoice moved November by -$21k)
 #   E.amazon_ads_products, E.shipmonk_storage_sku  2026-12-12 new per-product sources of the Product filter (Sellerboard ad cost per
 #                                                             product; ShipMonk bins and pallets per SKU) - stale = back to the revenue share
+#   B.amazon_promo_fees                            2026-12-12 Amazon Deal / Coupon / Vine fees sat in service fees (OpEx); US GAAP puts
+#                                                             them in marketing; Coupon / Deal payment events were not read before sync 2.11
 # TUNING - false alarms that were corrected
 #   C.amazon_sales_vs_sellerboard  2026-11-30  audit-1.1: warned on a 0.82% gap two days after Black Friday (cancelled orders;
 #                                              Sellerboard's export lags) -> wider margin for the last 4 days only
