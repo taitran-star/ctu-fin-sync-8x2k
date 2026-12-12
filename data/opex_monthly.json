@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "currency": "USD",
- "updated_at": "2026-11-24",
+ "updated_at": "2026-12-12",
  "note": "Chi phi nhap tay theo thang (USD/thang), bang P&L tu rai deu theo ngay trong thang. Muc G&A (tren EBITDA): salary = luong & nhan su gian tiep (van hanh, quan ly) = luong VN (CP VN - 2026.xlsx) + nhan su thue ngoai qua Upwork (CSKH, fulfillment/logistics, copywriter; ghi theo tuan hoa don Upwork, da gom phi Upwork + VAT, phi dang tin) - xem Upwork_theo_hop_dong_2025-2026.xlsx; software = phan mem & cong cu: Shopify goi+app, phan mem/cong cu, AI, cong cu marketing, san xuat noi dung AI, tu sao ke the Mercury (2025-04/2026) + Slash (04/2026->) - xem Phan_mem_Mercury_Slash_2025-2026.xlsx (KHONG gom Snowball $350 va Klaviyo - da co san); office = van phong & van hanh; accounting = ke toan, thue & phap ly (GAAP: professional fees) = phi dich vu Numeral khai sales tax ($75/to khai + dang ky bang) ghi theo THANG LAM TO KHAI (phi tru cuoi thang / dau thang sau; lan tru bi tu choi khong tinh) - KHONG gom tien thue sales tax nop cho cac bang (thu ho, khong vao P&L); ke toan VN da nam trong chi phi VN; insurance = bao hiem; other = khac. Muc duoi EBITDA: depreciation = khau hao & phan bo (khuon, thiet bi, phan mem mua dut); interest = lai vay & chi phi tai chinh (am neu lai tien gui > lai vay); income_tax = thue TNDN theo thang (bo trong/null de bang uoc tinh theo tax_rate x loi nhuan truoc thue duong; 0 = khong co thue). salary_vn + upwork = tach cua salary (luong VN / nhan su Upwork), dung de tam tinh thang dang mo. Thang dang mo (\"status\": \"open\") hoac chua co dong: bang tu tam tinh - chi phi VN = trung binh 6 thang da chot gan nhat; software / upwork = actual_to_date (so thuc te toi nay {amount, from, to}, rai theo ngay); so ghi truc tiep trong thang dang mo luon duoc uu tien. mkt_agency / mkt_creator / mkt_dsp = Marketing nhap tay (duoi CM3 nhu quang cao, US GAAP ASC 720-35): agency creative (Goodo, Adcrate) theo thang dich vu; creator/UGC (Insense, Billo, MossCreator, tra creator truc tiep) theo ngay tra - KHONG gom Tremendous (nap vi de Snowball tra hoa hong referral; hoa hong da co tren P&L tu tag Shopify x1,04 phi Tremendous); Amazon DSP (nap qua SparkX, gom phi) theo ngay nap. software tu V11.8 ghi theo ky thanh toan: goi nam/6 thang/quy chia deu cho so thang cua goi. training = dao tao & cong dong (Daily Mentor, Skool, Whop, Disrupter School): GAAP chi phi khi nhan dich vu, khoa tra truoc chia deu theo thoi gian hoc (Daily Mentor 7 thang). accounting gom them phi luat su Morris Nichols ghi theo thang phat sinh dich vu (2025). Them thang moi = them mot dong \"YYYY-MM\": {...}. | V12.4 (21/10/2026) - khoan tren sao ke Mercury/Slash chua co tren P&L, ghi theo ngay thanh toan: ful_other (gia von) = fulfillment 3PL khac: Big Sky Fulfillment (Junebug Cache LLC, kho thu 2 nam 2025, 01-09/2025; lenh keo tien 24/12/2025 da duoc Mercury hoan 12/01/2026 nen khong ghi), Deliverr (01-04/2025), phi fulfillment SSWF tra Andejian (03-06/2026, gom mot it phi QA/cuoc lo chua tach), cuoc gui le; cogs_adj (gia von, so am = giam) = hoan thue nhap khau IEEPA (tariff) nhan 29/06/2026 tu Bo Tai chinh My (TCS TREAS, da co lenh thu $0 ngay 12/05/2026); mkt_other (marketing, kenh Shopify) = Microsoft Ads 2025 + branding Ten Ten Ten Collective; other_us (G&A) = cong tac, phi ngan hang/ngoai te, khoan nho; cashback (G&A, so am = giam chi phi) = hoan tien the Mercury IO Cashback; income_tax 2025 = IRS thue TNDN nam 2025 tra 17/03/2026 chia deu 12 thang. Khong ghi: Sondax (chu DN bo qua), WA DOR trich tien $8.169 (tien sales tax WA chua nop do lenh tru tien cua Numeral bi tra lai - thue thu ho, chua tach duoc tien phat), FASPECT/RELQIK. Chi tiet: Doi_chieu_Mercury_Slash_vs_PL_2025-2026.xlsx. | V12.5 (21/10/2026): ful_other + phí fulfillment đài nước SSWF từ hoá đơn 21/06→05/10/2026 theo kỳ dịch vụ (chia theo số ngày; trước đó theo ngày trả); other_us + phí ngân hàng Slash 13/07→20/10; cert (G&A) = chứng nhận & thử nghiệm sản phẩm OEKO-TEX (phí thử nghiệm ghi ngay; license + gói QA phân bổ 12 tháng qua assets.prepaid); tooling_exp (giá vốn) = khuôn dưới ngưỡng vốn hoá $2.500 ghi chi phí tháng trả (2024 nằm ngoài phạm vi dashboard); assets = danh mục tài sản cố định theo US GAAP: khấu hao (D&A) và phân bổ trả trước được dashboard tự tính theo tháng — KHÔNG nhập depreciation tay cho các tài sản này. | V12.22 (16/11/2026): TY GIA - moi khoan VND quy doi sang USD theo ty gia tham khao 26.000 d/USD (chu DN quyet dinh 16/11/2026; truoc do 22.000). Da quy doi lai salary_vn / office / other cua 01-09/2026 (USD moi = USD cu x 22.000 / 26.000) va salary = salary_vn + upwork. Thang moi nhap theo 26.000; finance_inputs.json fx.book_rate = fx.accountant_rate = 26000.",
  "tax_rate": 0,
  "months": {
@@ -517,10 +517,22 @@
     "ful_other": {
      "en": "Andejian fountain fulfilment: invoice to 05/10 $719.43 + accrual for 06-31/10 = 734 fountain-line units on Shopify x 0.90 orders per unit x $6.70 per order = $4,426.02 (no invoice entered yet)",
      "vi": "Fulfillment đài nước Andejian: hoá đơn tới 05/10 $719,43 + trích 06–31/10 = 734 sản phẩm dòng đài nước trên Shopify × 0,90 đơn/sản phẩm × $6,70/đơn = $4.426,02 (chưa nhập hoá đơn)"
+    },
+    "salary_vn": {
+     "en": "Actual from the accountant's 10/2026 statements (lines 5.2 payroll 625.607.352 + 5.3 social insurance 96.345.800 + 5.4 union fee 8.962.400 + 5.12 staff welfare 34.749.040 VND) at the 26,000 reference rate; checked against the HR payroll summary and the Base payment requests",
+     "vi": "Số thật theo BCTC tháng 10/2026 của kế toán (5.2 lương 625.607.352 + 5.3 BHXH 96.345.800 + 5.4 công đoàn 8.962.400 + 5.12 phúc lợi 34.749.040 đ) theo tỷ giá tham khảo 26.000; đã dò với bảng tổng hợp lương của HR và đề nghị thanh toán trên Base"
+    },
+    "office": {
+     "en": "Actual from the accountant's 10/2026 statements: rent, office prepaid allocation, office and studio costs = 174.473.833 VND at 26,000",
+     "vi": "Số thật theo BCTC tháng 10/2026: mặt bằng, phân bổ CPTT văn phòng, văn phòng, studio = 174.473.833 đ theo tỷ giá 26.000"
+    },
+    "other": {
+     "en": "Actual from the accountant's 10/2026 statements: cat food, vet, other, bank fees = 35.673.257 VND at 26,000",
+     "vi": "Số thật theo BCTC tháng 10/2026: thức ăn mèo, thú y, khác, phí ngân hàng = 35.673.257 đ theo tỷ giá 26.000"
     }
    },
    "income_tax": null,
-   "note": "T10/2026 DANG MO (chua chot so) - bang P&L tu tam tinh: luong VN, van phong, khac, ke toan = TB 6 thang da chot gan nhat (04-09/2026); software = Slash API: phan co dinh $11,999.99/thang (goi thang da/sap tru: Shopify, Adobe, Elevar, Replo... + phan bo goi nam/6 thang: Helium 10, Intelligems, AdsPower, Hostinger...) + phan theo muc dung (Higgsfield, OpenRouter, Anthropic, Grok, DigitalOcean) thuc te $8,805.81 tu 01-19/10 rai theo ngay; Upwork = 3 hoa don tuan $1,276.40 (28/09-18/10); mkt_agency = Adcrate cam ket toi thieu $10.000; mkt_creator = 0 (Insense/Billo/MossCreator/tra truc tiep chua co; Tremendous $4.100 la nap vi tra hoa hong Snowball - khong phai chi phi). training = Daily Mentor $1,457.57 (thang cuoi khoa 7 thang 04-10/2026; da dung Daily Mentor, khong gia han) + Skool $247 (07/10). Khi chot so: xoa \"status\": \"open\" va dien so that. | V12.5 (21/10/2026, đối chiếu Slash 13/07→20/10 + chính sách tài sản): ful_other + 719,43 phí fulfillment đài nước SSWF theo kỳ dịch vụ (hoá đơn 21/06→05/10/2026 chia theo số ngày); other_us + 67,77 phí ngân hàng Slash 13/07→20/10 (wire quốc tế, phí thuê bao, phí ngoại tệ/high decline); cert = 720,00 thử nghiệm STANDARD 100 $500 + cước gửi mẫu $220. | V12.17 (27/10/2026): mkt_creator bo nap Tremendous (= vi tra hoa hong Snowball, da co o dong Hoa hong Snowball x1,04 tren P&L; phan nap chua tra = tra truoc, khong vao P&L): bo actual_to_date.mkt_creator {'amount': 4100.0, 'from': '2026-10-01', 'to': '2026-10-19', 'source': 'Tremendous'} | 24/11/2026: Adcrate thang 10 = hoa don INV-1757 $10.000 (phat hanh 04/11, han 11/11, CHUA TRA) - thang cuoi; tu thang 11 khong con agency. Daily Mentor: thang 10 la thang cuoi cua khoa 7 thang. | 24/11/2026 (anh Tai: 'xu ly dashboard P&L, coi chi phi dung chua'): thay cac so tam tinh bang so THUC cua the Slash ca thang 10 (slash_pnl.json 24/11, theo thang dich vu): software = SHOP 7.128,47 + SW 1.059,14 + MC 15.187,89 + MT 2.430,53 = 25.806,03 (truoc: 12.000 + muc dung toi 19/10 nhan len = 26.367); upwork = 1.762,21 (truoc 1.884); accounting = Numeral 2.400 + phan bo goi nam 56,26 = 2.456,26 (truoc lay bang thang 9 = 2.400); training = 1.704,57 (khong doi); mkt_creator = MossCreator 239 ngay 30/10 (truoc 0). ful_other = 719,43 + trich 4.426,02 (xem basis_notes) - thay bang hoa don Andejian khi co. CON TAM TINH (lay bang thang 9): luong VN, van phong, khac - cho file CP VN T10 cua ke toan.",
+   "note": "T10/2026 DANG MO (chua chot so) - bang P&L tu tam tinh: luong VN, van phong, khac, ke toan = TB 6 thang da chot gan nhat (04-09/2026); software = Slash API: phan co dinh $11,999.99/thang (goi thang da/sap tru: Shopify, Adobe, Elevar, Replo... + phan bo goi nam/6 thang: Helium 10, Intelligems, AdsPower, Hostinger...) + phan theo muc dung (Higgsfield, OpenRouter, Anthropic, Grok, DigitalOcean) thuc te $8,805.81 tu 01-19/10 rai theo ngay; Upwork = 3 hoa don tuan $1,276.40 (28/09-18/10); mkt_agency = Adcrate cam ket toi thieu $10.000; mkt_creator = 0 (Insense/Billo/MossCreator/tra truc tiep chua co; Tremendous $4.100 la nap vi tra hoa hong Snowball - khong phai chi phi). training = Daily Mentor $1,457.57 (thang cuoi khoa 7 thang 04-10/2026; da dung Daily Mentor, khong gia han) + Skool $247 (07/10). Khi chot so: xoa \"status\": \"open\" va dien so that. | V12.5 (21/10/2026, đối chiếu Slash 13/07→20/10 + chính sách tài sản): ful_other + 719,43 phí fulfillment đài nước SSWF theo kỳ dịch vụ (hoá đơn 21/06→05/10/2026 chia theo số ngày); other_us + 67,77 phí ngân hàng Slash 13/07→20/10 (wire quốc tế, phí thuê bao, phí ngoại tệ/high decline); cert = 720,00 thử nghiệm STANDARD 100 $500 + cước gửi mẫu $220. | V12.17 (27/10/2026): mkt_creator bo nap Tremendous (= vi tra hoa hong Snowball, da co o dong Hoa hong Snowball x1,04 tren P&L; phan nap chua tra = tra truoc, khong vao P&L): bo actual_to_date.mkt_creator {'amount': 4100.0, 'from': '2026-10-01', 'to': '2026-10-19', 'source': 'Tremendous'} | 24/11/2026: Adcrate thang 10 = hoa don INV-1757 $10.000 (phat hanh 04/11, han 11/11, CHUA TRA) - thang cuoi; tu thang 11 khong con agency. Daily Mentor: thang 10 la thang cuoi cua khoa 7 thang. | 24/11/2026 (anh Tai: 'xu ly dashboard P&L, coi chi phi dung chua'): thay cac so tam tinh bang so THUC cua the Slash ca thang 10 (slash_pnl.json 24/11, theo thang dich vu): software = SHOP 7.128,47 + SW 1.059,14 + MC 15.187,89 + MT 2.430,53 = 25.806,03 (truoc: 12.000 + muc dung toi 19/10 nhan len = 26.367); upwork = 1.762,21 (truoc 1.884); accounting = Numeral 2.400 + phan bo goi nam 56,26 = 2.456,26 (truoc lay bang thang 9 = 2.400); training = 1.704,57 (khong doi); mkt_creator = MossCreator 239 ngay 30/10 (truoc 0). ful_other = 719,43 + trich 4.426,02 (xem basis_notes) - thay bang hoa don Andejian khi co. CON TAM TINH (lay bang thang 9): luong VN, van phong, khac - cho file CP VN T10 cua ke toan. | 12/12/2026 (anh Tai: 'lay tat ca roi do'): chi phi VN = so THUC thay cho so tam tinh (lay bang thang 9: luong VN 26.848, van phong 6.687, khac 1.178). Nguon: BCTC noi bo thang 11/2026 cua ke toan, sheet %CHIPHI-P&L cot 10.2026 VND, tong 975.811.682 d = $37.531,22 theo ty gia tham khao 26.000 (ke toan dung 22.000). salary_vn = 5.2+5.3+5.4+5.12 = 765.664.592 d -> 29449; office = 5.1+5.5+5.7+5.8+5.11 = 174.473.833 d -> 6711; other = 5.6+5.13+5.9+5.10 = 35.673.257 d -> 1372. Da do: luong 5.2 = bang tong hop HR (TH Chi phi Nhan su 2026.xlsx, task Base 10090697) 626.940.685 tru 1.333.333 (CTV-DV: HR ghi 13.333.333 gom thue TNCN 10%, ke toan ghi 12.000.000); thuc lanh HR 566.925.177 tru CTV 12.000.000 = 554.925.177 = so de nghi chi luong tren Base Request sau dieu chinh; BHXH doanh nghiep 21,5% = 96.345.800 (HR = BCTC; de nghi nop ca hai phan 143.410.961); cong doan 8.962.400 (HR = BCTC = Base Request).",
    "ful_other": 5145.45,
    "mkt_other": 0,
    "other_us": 67.77,
@@ -532,7 +544,10 @@
    "software": 25806.03,
    "upwork": 1762.21,
    "training": 1704.57,
-   "accounting": 2456.26
+   "accounting": 2456.26,
+   "salary_vn": 29449,
+   "office": 6711,
+   "other": 1372
   },
   "2026-11": {
    "status": "open",
@@ -550,44 +565,36 @@
     "ful_other": {
      "en": "Andejian fountain fulfilment accrued: 2,046 fountain-line units on Shopify 01-23/11 x 0.90 orders per unit x $6.70 per order (no invoice entered yet)",
      "vi": "Trích fulfillment đài nước Andejian: 2.046 sản phẩm dòng đài nước trên Shopify 01–23/11 × 0,90 đơn/sản phẩm × $6,70/đơn (chưa nhập hoá đơn)"
+    },
+    "salary_vn": {
+     "en": "Actual from the accountant's 11/2026 statements (lines 5.2 payroll 508.243.740 + 5.3 social insurance 94.744.050 + 5.4 union fee 8.813.400 + 5.12 staff welfare 1.830.000 VND) at the 26,000 reference rate; checked against the HR payroll summary and the Base payment requests",
+     "vi": "Số thật theo BCTC tháng 11/2026 của kế toán (5.2 lương 508.243.740 + 5.3 BHXH 94.744.050 + 5.4 công đoàn 8.813.400 + 5.12 phúc lợi 1.830.000 đ) theo tỷ giá tham khảo 26.000; đã dò với bảng tổng hợp lương của HR và đề nghị thanh toán trên Base"
+    },
+    "office": {
+     "en": "Actual from the accountant's 11/2026 statements: rent, office prepaid allocation, office and studio costs = 178.174.779 VND at 26,000",
+     "vi": "Số thật theo BCTC tháng 11/2026: mặt bằng, phân bổ CPTT văn phòng, văn phòng, studio = 178.174.779 đ theo tỷ giá 26.000"
+    },
+    "other": {
+     "en": "Actual from the accountant's 11/2026 statements: cat food, vet, other, bank fees = 23.093.667 VND at 26,000",
+     "vi": "Số thật theo BCTC tháng 11/2026: thức ăn mèo, thú y, khác, phí ngân hàng = 23.093.667 đ theo tỷ giá 26.000"
     }
    },
-   "note": "T11/2026 DANG MO (chua chot so). 24/11/2026 (anh Tai): mkt_agency = 0 vi da ngung dung Goodo va Adcrate (truoc do bang P&L tu lay bang thang 9 = $10.000); training = thuc te the Slash tu 01/11 = $0 (truoc do tu lay bang thang 9 = $1.604,24, trong do co $1.457,57 Daily Mentor da het ky). Cac khoan khac van tam tinh nhu thang chua co dong. LUU Y: Adcrate van phat hanh hoa don $10.000/thang (INV-1741 han 15/10, INV-1757 han 11/11, chua tra) va Goodo van phat hanh hoa don tu dong qua Anchor (ANC-00017, ANC-00025, ANC-00037) - neu phai tra thi nhap lai vao thang dich vu. | 24/11/2026 (lan 2): thay so 'lay bang thang 9' bang thuc te toi 23/11: software = goi thang/nam 13.100,30 + muc dung (Higgsfield 5.522, Anthropic, OpenRouter, Grok...) 6.473,85 toi 23/11 rai theo ngay (truoc 17.762/thang); upwork = 3 hoa don tuan 1.581,59 (26/10-15/11); accounting = Numeral 2.775 (02/11) + phan bo goi nam 56,26; mkt_creator = 0 (the Slash chua co khoan creator nao trong thang 11); ful_other = trich Andejian 12.337,38 toi 23/11 (truoc 7.345,51/thang) - ty le 0,90 don/san pham doi chieu voi 3 ky da biet (0,88 / 0,90 / 0,95). CON TAM TINH (lay bang thang 9): luong VN, van phong, khac, other_us.",
+   "note": "T11/2026 DANG MO (chua chot so). 24/11/2026 (anh Tai): mkt_agency = 0 vi da ngung dung Goodo va Adcrate (truoc do bang P&L tu lay bang thang 9 = $10.000); training = thuc te the Slash tu 01/11 = $0 (truoc do tu lay bang thang 9 = $1.604,24, trong do co $1.457,57 Daily Mentor da het ky). Cac khoan khac van tam tinh nhu thang chua co dong. LUU Y: Adcrate van phat hanh hoa don $10.000/thang (INV-1741 han 15/10, INV-1757 han 11/11, chua tra) va Goodo van phat hanh hoa don tu dong qua Anchor (ANC-00017, ANC-00025, ANC-00037) - neu phai tra thi nhap lai vao thang dich vu. | 24/11/2026 (lan 2): thay so 'lay bang thang 9' bang thuc te toi 23/11: software = goi thang/nam 13.100,30 + muc dung (Higgsfield 5.522, Anthropic, OpenRouter, Grok...) 6.473,85 toi 23/11 rai theo ngay (truoc 17.762/thang); upwork = 3 hoa don tuan 1.581,59 (26/10-15/11); accounting = Numeral 2.775 (02/11) + phan bo goi nam 56,26; mkt_creator = 0 (the Slash chua co khoan creator nao trong thang 11); ful_other = trich Andejian 12.337,38 toi 23/11 (truoc 7.345,51/thang) - ty le 0,90 don/san pham doi chieu voi 3 ky da biet (0,88 / 0,90 / 0,95). CON TAM TINH (lay bang thang 9): luong VN, van phong, khac, other_us. | 12/12/2026 (anh Tai: 'lay tat ca roi do'): chi phi VN = so THUC thay cho so tam tinh (lay bang thang 9: luong VN 26.848, van phong 6.687, khac 1.178). Nguon: BCTC noi bo thang 11/2026 cua ke toan, sheet %CHIPHI-P&L cot 11.2026 VND, tong 814.899.636 d = $31.342,29 theo ty gia tham khao 26.000 (ke toan dung 22.000). salary_vn = 5.2+5.3+5.4+5.12 = 613.631.190 d -> 23601; office = 5.1+5.5+5.7+5.8+5.11 = 178.174.779 d -> 6853; other = 5.6+5.13+5.9+5.10 = 23.093.667 d -> 888. Da do: luong 5.2 = bang tong hop HR 509.577.073 tru 1.333.333 (CTV-DV nhu thang 10); BHXH: de nghi nop tren Base Request 141.014.400 = 32% quy luong dong BH 440.670.000 -> phan doanh nghiep 21,5% = 94.744.050 = BCTC (cot thang 11 trong sheet BHXH cua HR bi loi #VALUE!); cong doan 2% = 8.813.400 (HR = BCTC). | 12/12/2026: thay so tam tinh toi 23/11 bang so THUC ca thang 11 cua the Slash (slash_pnl.json 12/12, theo thang dich vu, cung cach voi thang 10): software = SHOP 8.382,55 + SW 1.433,43 + MC 10.187,32 + MT 3.302,02 = 23.305,32 (truoc: 13.100,30 + 6.473,85 toi 23/11 nhan len = 21.544); upwork = 2.609,35 (truoc 1.581,59 cua 3 tuan nhan len = 2.259); accounting = Numeral 2.775 + phan bo goi nam 56,26 = 2.831,26 (khong doi); mkt_creator = 239,00 (truoc 0). CON TAM TINH: other_us (lay bang thang 9); ful_other = trich Andejian theo san pham ban moi ngay (V12.27) cho toi khi co hoa don.",
    "actual_to_date": {
-    "software": {
-     "amount": 6473.85,
-     "from": "2026-11-01",
-     "to": "2026-11-23",
-     "fixed": 13100.3,
-     "source": "Slash"
-    },
-    "upwork": {
-     "amount": 1581.59,
-     "from": "2026-10-26",
-     "to": "2026-11-15",
-     "source": "Upwork"
-    },
-    "accounting": {
-     "amount": 0.0,
-     "from": "2026-11-01",
-     "to": "2026-11-23",
-     "fixed": 2831.26,
-     "source": "Slash"
-    },
-    "mkt_creator": {
-     "amount": 0.0,
-     "from": "2026-11-01",
-     "to": "2026-11-23",
-     "fixed": 0,
-     "source": "Slash"
-    },
     "ful_other": {
      "amount": 12337.38,
      "from": "2026-11-01",
      "to": "2026-11-23",
      "source": "Shopify × $6,70"
     }
-   }
+   },
+   "salary_vn": 23601,
+   "office": 6853,
+   "other": 888,
+   "software": 23305.32,
+   "upwork": 2609.35,
+   "accounting": 2831.26,
+   "mkt_creator": 239.0
   },
   "2026-12": {
    "status": "open",
