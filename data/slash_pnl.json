@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T13:37:48Z",
+ "generated_at": "2026-12-14T04:38:39Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-13",
+  "to": "2026-12-14",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3633,
-  "charges": 912,
+  "transactions_read": 3641,
+  "charges": 914,
   "stats": {
-   "status:posted": 2761,
+   "status:posted": 2766,
    "rail:rtp": 13,
-   "rail:ach": 983,
-   "rail:fee": 111,
+   "rail:ach": 986,
+   "rail:fee": 113,
    "rail:wire": 37,
-   "status:failed": 855,
-   "rail:card": 2007,
-   "rail:other": 482,
-   "status:pending": 17
+   "status:failed": 856,
+   "rail:card": 2008,
+   "rail:other": 484,
+   "status:pending": 19
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -213,9 +213,9 @@
    "ADS_CARD": 894897.47,
    "AGENCY": 20000.0,
    "KLV": 2860.0,
-   "MC": 3205.98,
+   "MC": 3264.98,
    "MT": 1313.44,
-   "SHOP": 20059.03,
+   "SHOP": 20081.57,
    "SUP": 24541.96,
    "SW": 1182.58,
    "TAX": 2325.0,
@@ -330,9 +330,9 @@
   "2026-12": {
    "AGENCY": 20000.0,
    "KLV": 2860.0,
-   "MC": 3396.81,
+   "MC": 3455.81,
    "MT": 1626.2,
-   "SHOP": 20059.03,
+   "SHOP": 20081.57,
    "SUP": 24541.96,
    "SW": 1182.58,
    "TAX": 2381.26,
@@ -386,8 +386,7 @@
   }
  },
  "pending": {
-  "MC": 59.0,
-  "SHOP": 22.54
+  "SBW": 13000.0
  },
  "charges": [
   {
@@ -8345,6 +8344,14 @@
   },
   {
    "d": "2026-12-13",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 59.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-13",
    "v": "Shopify",
    "l": "SHOP",
    "a": 4.99,
@@ -8380,6 +8387,14 @@
    "v": "Shopify",
    "l": "SHOP",
    "a": 93.99,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-13",
+   "v": "Shopify",
+   "l": "SHOP",
+   "a": 22.54,
    "k": "card",
    "cy": "M"
   }
@@ -8497,6 +8512,12 @@
    "v": "LinkedIn Recruiter P314",
    "m": "2026-12",
    "a": 169.99,
+   "n": 1
+  },
+  {
+   "v": "GOOGLE*GOOGLE*ONE 21M",
+   "m": "2026-12",
+   "a": 95.77,
    "n": 1
   }
  ],
