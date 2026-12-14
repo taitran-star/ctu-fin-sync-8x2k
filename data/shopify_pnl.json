@@ -116,7 +116,7 @@
         "sales": 3872.36
       },
       "unknown": {
-        "orders": 135,
+        "orders": 136,
         "sales": 4999.44
       }
     }
@@ -392746,7 +392746,7 @@
       "net_sales": 101557.69,
       "orders": 937,
       "orders_cancelled": 7,
-      "orders_fulfilled": 476,
+      "orders_fulfilled": 478,
       "orders_paid": 936,
       "orders_partially_fulfilled": 18,
       "orders_placed": 937,
@@ -393787,6 +393787,10 @@
           "organic_search": {
             "orders": 1,
             "sales": 99.0
+          },
+          "unknown": {
+            "orders": 1,
+            "sales": 0.0
           }
         },
         "journeys": {
@@ -393805,6 +393809,10 @@
           "organic_search>organic_search": {
             "orders": 1,
             "sales": 99.0
+          },
+          "unknown>unknown": {
+            "orders": 1,
+            "sales": 0.0
           }
         },
         "last_touch": {
@@ -393828,11 +393836,18 @@
             "paid_first": 1,
             "returning": 0,
             "sales": 129.0
+          },
+          "unknown": {
+            "new": 1,
+            "orders": 1,
+            "paid_first": 0,
+            "returning": 0,
+            "sales": 0.0
           }
         },
         "no_journey": 0,
         "orders": 5,
-        "pending": 1
+        "pending": 0
       },
       "discounts": 578.7,
       "fees_missing_orders": 1,
@@ -393921,7 +393936,7 @@
       "total_sales": 586.77
     }
   },
-  "generated_at": "2026-12-14T09:07:17Z",
+  "generated_at": "2026-12-14T09:37:13Z",
   "meta": {
     "api_cost_actual": 111511,
     "api_cost_requested_max": 442,
@@ -393935,9 +393950,9 @@
       "journeys_deferred": 2144,
       "journeys_missing": 0,
       "journeys_moments_truncated": 2,
-      "journeys_no_session": 1173,
-      "journeys_pending": 1,
-      "journeys_ready": 26006,
+      "journeys_no_session": 1174,
+      "journeys_pending": 0,
+      "journeys_ready": 26007,
       "journeys_resolved_by_moments": 1903,
       "journeys_unresolved": 0,
       "late_orders_scanned": 5681,
@@ -394160,7 +394175,6 @@
     "script_version": "2.4",
     "throttled_waits": 0,
     "warnings": [
-      "1 orders not attributed by Shopify yet (customerJourneySummary.ready=false, normal for the newest orders) - counted as pending, refetched next run",
       "67 orders carry the __snowball attribute but no 'Referral - SS - *' tag (Snowball rejected/untracked them) - not counted as referrals",
       "no rate known for Snowball program 'asher_fitfeline_partner' - using SNOWBALL_DEFAULT_RATE=0",
       "rate for Snowball program '10 % Commision + 20% Dis' inferred from its name (10%) - set SNOWBALL_PROGRAM_RATES to pin it",
