@@ -18920,14 +18920,14 @@
     "2026-12-14": {
       "by_event_code": {
         "T0003": {
-          "amount": 369.08,
-          "count": 4,
-          "fee": -14.84
+          "amount": 429.5,
+          "count": 5,
+          "fee": -17.44
         },
         "T0006": {
-          "amount": 6478.95,
-          "count": 55,
-          "fee": -270.86
+          "amount": 6716.62,
+          "count": 57,
+          "fee": -283.7
         },
         "T0400": {
           "amount": -8387.39,
@@ -18940,42 +18940,54 @@
           "fee": 0.0
         }
       },
-      "fees": 285.7,
+      "fees": 301.14,
       "fees_credited": 0,
       "other": 0,
-      "payments": 6848.03,
-      "payments_count": 59,
+      "payments": 7146.12,
+      "payments_count": 62,
       "refunds": 126.88,
       "refunds_count": 1,
-      "transactions": 61,
+      "transactions": 64,
       "withdrawals": 8387.39
+    },
+    "2026-12-15": {
+      "by_event_code": {},
+      "fees": 0,
+      "fees_credited": 0,
+      "other": 0,
+      "payments": 0,
+      "payments_count": 0,
+      "refunds": 0,
+      "refunds_count": 0,
+      "transactions": 0,
+      "withdrawals": 0
     }
   },
-  "generated_at": "2026-12-15T07:37:19Z",
+  "generated_at": "2026-12-15T08:07:16Z",
   "meta": {
-    "api_requests": 7,
+    "api_requests": 6,
     "api_retries": 0,
     "counts": {
-      "transactions_counted": 2411,
+      "transactions_counted": 2385,
       "transactions_duplicate": 0,
       "transactions_not_success": 16,
-      "transactions_outside_window": 23,
-      "transactions_seen": 2450,
+      "transactions_outside_window": 29,
+      "transactions_seen": 2430,
       "transactions_without_date": 0
     },
     "currencies_seen": {
-      "CAD": 21,
-      "USD": 4685
+      "CAD": 18,
+      "USD": 4642
     },
     "event_codes_seen": {
       "T0000": 1,
       "T0001": 1,
       "T0003": 87,
-      "T0006": 2225,
+      "T0006": 2206,
       "T0114": 3,
       "T0200": 14,
       "T0300": 6,
-      "T0400": 40,
+      "T0400": 39,
       "T1106": 2,
       "T1107": 60,
       "T1110": 6,
@@ -18991,67 +19003,67 @@
           "start": "2025-01-01"
         }
       ],
-      "days": 713,
+      "days": 714,
       "fetched": {
-        "end": "2026-12-14",
-        "start": "2026-10-30"
+        "end": "2026-12-15",
+        "start": "2026-10-31"
       },
       "first_day": "2025-01-01",
-      "last_day": "2026-12-14",
+      "last_day": "2026-12-15",
       "missing_count": 0,
       "missing_days": [],
       "mode": "rolling",
       "start": "2025-01-01"
     },
     "note": "PayPal lists a transaction up to 3 hours after it happens; the trailing window is refetched every run so late rows are picked up",
-    "pages": 6,
+    "pages": 5,
     "schema": 1,
     "script_version": "1.0",
     "slices": 2,
     "warnings": [
-      "transactions in currencies other than USD were summed as-is: {'USD': 4685, 'CAD': 21}"
+      "transactions in currencies other than USD were summed as-is: {'USD': 4642, 'CAD': 18}"
     ]
   },
   "source": "paypal_transaction_search",
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "fees": 7885.09,
+      "fees": 7657.42,
       "fees_credited": 0,
       "other": -323.19,
-      "payments": 193734.11,
-      "payments_count": 1613,
-      "refunds": 4693.95,
-      "refunds_count": 44,
-      "transactions": 1692,
-      "withdrawals": 181966.26
+      "payments": 188058.51,
+      "payments_count": 1564,
+      "refunds": 4263.75,
+      "refunds_count": 42,
+      "transactions": 1640,
+      "withdrawals": 174232.78
     },
     "mtd": {
-      "fees": 3984.81,
+      "fees": 4000.25,
       "fees_credited": 0,
       "other": -136.0,
-      "payments": 97926.09,
-      "payments_count": 832,
+      "payments": 98224.18,
+      "payments_count": 835,
       "refunds": 1918.97,
       "refunds_count": 20,
-      "transactions": 868,
+      "transactions": 871,
       "withdrawals": 90697.94
     },
     "today": {
-      "fees": 285.7,
+      "fees": 0,
       "fees_credited": 0,
       "other": 0,
-      "payments": 6848.03,
-      "payments_count": 59,
-      "refunds": 126.88,
-      "refunds_count": 1,
-      "transactions": 61,
-      "withdrawals": 8387.39
+      "payments": 0,
+      "payments_count": 0,
+      "refunds": 0,
+      "refunds_count": 0,
+      "transactions": 0,
+      "withdrawals": 0
     }
   },
   "window": {
-    "end": "2026-12-14",
-    "start": "2026-10-30"
+    "end": "2026-12-15",
+    "start": "2026-10-31"
   },
   "window_days": 45
 }
