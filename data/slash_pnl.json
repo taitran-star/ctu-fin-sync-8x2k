@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T13:39:12Z",
+ "generated_at": "2026-12-15T11:00:47Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-14",
+  "to": "2026-12-15",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3648,
-  "charges": 917,
+  "transactions_read": 3667,
+  "charges": 924,
   "stats": {
-   "status:posted": 2785,
+   "status:posted": 2798,
    "rail:rtp": 13,
-   "rail:ach": 989,
+   "rail:ach": 999,
    "rail:fee": 113,
    "rail:wire": 37,
    "status:failed": 857,
-   "rail:card": 2012,
-   "rail:other": 484,
-   "status:pending": 6
+   "rail:card": 2019,
+   "rail:other": 486,
+   "status:pending": 12
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -213,13 +213,14 @@
    "ADS_CARD": 894897.47,
    "AGENCY": 20000.0,
    "KLV": 2860.0,
-   "MC": 3762.23,
+   "MC": 4522.23,
    "MT": 1313.44,
-   "SHOP": 20081.57,
+   "SBW": 2000.0,
+   "SHOP": 20076.62,
    "SUP": 24541.96,
-   "SW": 1182.58,
+   "SW": 1206.58,
    "TAX": 2325.0,
-   "UPW": 502.33
+   "UPW": 1021.74
   }
  },
  "accrual": {
@@ -330,13 +331,14 @@
   "2026-12": {
    "AGENCY": 20000.0,
    "KLV": 2860.0,
-   "MC": 3953.06,
+   "MC": 4713.06,
    "MT": 1626.2,
-   "SHOP": 20081.57,
+   "SBW": 2000.0,
+   "SHOP": 20076.62,
    "SUP": 24541.96,
-   "SW": 1182.58,
+   "SW": 1206.58,
    "TAX": 2381.26,
-   "UPW": 502.33
+   "UPW": 1021.74
   },
   "2027-01": {
    "MC": 190.83,
@@ -386,7 +388,9 @@
   }
  },
  "pending": {
-  "SBW": 13000.0
+  "SBW": 11000.0,
+  "SW": 57.0,
+  "SHOP": -292168.43
  },
  "charges": [
   {
@@ -8408,6 +8412,30 @@
   },
   {
    "d": "2026-12-14",
+   "v": "Grok / xAI",
+   "l": "MC",
+   "a": 20.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-14",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 240.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-14",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 500.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-14",
    "v": "Higgsfield",
    "l": "MC",
    "a": 240.0,
@@ -8421,6 +8449,41 @@
    "a": 158.25,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-14",
+   "v": "Shopify",
+   "l": "SHOP",
+   "a": -4.95,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-14",
+   "v": "Tremendous (Snowball wallet top-up)",
+   "l": "SBW",
+   "a": 2000.0,
+   "k": "ach",
+   "cy": "U",
+   "memo": "Account funding Invoice C9925E79-0017 Tremendous",
+   "desc": "Account funding Invoice C9925E79-0017 Tremendous",
+   "payee": "Tremendous, LLC"
+  },
+  {
+   "d": "2026-12-14",
+   "v": "Upwork",
+   "l": "UPW",
+   "a": 519.41,
+   "k": "card",
+   "cy": "W"
+  },
+  {
+   "d": "2026-12-14",
+   "v": "n8n Cloud",
+   "l": "SW",
+   "a": 24.0,
+   "k": "card",
+   "cy": "M"
   }
  ],
  "unclassified_card": [
@@ -8569,6 +8632,10 @@
   "2026-11": {
    "count": 2,
    "total": 77402.68
+  },
+  "2026-12": {
+   "count": 1,
+   "total": 3078.5
   }
  }
 }
