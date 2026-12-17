@@ -1,24 +1,23 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T21:56:45Z",
+ "generated_at": "2026-12-17T13:38:11Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-16",
+  "to": "2026-12-17",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3685,
-  "charges": 929,
+  "transactions_read": 3693,
+  "charges": 932,
   "stats": {
-   "status:posted": 2824,
+   "status:posted": 2836,
    "rail:rtp": 13,
-   "rail:ach": 1006,
+   "rail:ach": 1009,
    "rail:fee": 113,
    "rail:wire": 37,
    "status:failed": 857,
-   "rail:card": 2026,
-   "rail:other": 490,
-   "status:pending": 4
+   "rail:card": 2029,
+   "rail:other": 492
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -213,9 +212,9 @@
    "ADS_CARD": 894897.47,
    "AGENCY": 20000.0,
    "KLV": 3250.0,
-   "MC": 5002.23,
+   "MC": 5642.23,
    "MT": 1313.44,
-   "SBW": 2000.0,
+   "SBW": 13000.0,
    "SHOP": 20054.08,
    "SUP": 24541.96,
    "SW": 1263.58,
@@ -331,9 +330,9 @@
   "2026-12": {
    "AGENCY": 20000.0,
    "KLV": 3250.0,
-   "MC": 5193.06,
+   "MC": 5833.06,
    "MT": 1626.2,
-   "SBW": 2000.0,
+   "SBW": 13000.0,
    "SHOP": 20054.08,
    "SUP": 24541.96,
    "SW": 1263.58,
@@ -387,9 +386,7 @@
    "MC": 82.5
   }
  },
- "pending": {
-  "SBW": 11000.0
- },
+ "pending": {},
  "charges": [
   {
    "d": "2026-04-02",
@@ -8522,6 +8519,33 @@
    "a": 240.0,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-16",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 240.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-16",
+   "v": "Tremendous (Snowball wallet top-up)",
+   "l": "SBW",
+   "a": 11000.0,
+   "k": "ach",
+   "cy": "U",
+   "memo": "Cattasaurus pay Account funding Invoice C9925E79-0018",
+   "desc": "Cattasaurus pay Account funding Invoice C9925E79-0018",
+   "payee": "Tremendous, LLC"
+  },
+  {
+   "d": "2026-12-17",
+   "v": "Claude Team",
+   "l": "MC",
+   "a": 400.0,
+   "k": "card",
+   "cy": "M"
   }
  ],
  "unclassified_card": [
@@ -8649,6 +8673,12 @@
    "v": "MASTERCLASS.COM/CHARGE",
    "m": "2026-12",
    "a": 60.0,
+   "n": 1
+  },
+  {
+   "v": "VERCEL INC.",
+   "m": "2026-12",
+   "a": 20.0,
    "n": 1
   },
   {
