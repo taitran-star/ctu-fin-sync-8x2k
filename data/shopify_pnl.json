@@ -68,16 +68,16 @@
         "sales": 3633.94
       },
       "google_ads": {
-        "orders": 3276,
-        "sales": 371831.37
+        "orders": 3280,
+        "sales": 372217.37
       },
       "meta_organic": {
-        "orders": 678,
-        "sales": 76289.24
+        "orders": 679,
+        "sales": 76378.24
       },
       "meta_paid": {
-        "orders": 15529,
-        "sales": 1714347.91
+        "orders": 15539,
+        "sales": 1715407.91
       },
       "meta_shop": {
         "orders": 1,
@@ -96,12 +96,12 @@
         "sales": 2058.2
       },
       "other_utm": {
-        "orders": 57,
-        "sales": 7207.73
+        "orders": 58,
+        "sales": 7296.73
       },
       "referral": {
-        "orders": 294,
-        "sales": 32077.0
+        "orders": 295,
+        "sales": 32166.0
       },
       "shop_app": {
         "orders": 403,
@@ -365018,7 +365018,7 @@
       "orders_paid": 221,
       "orders_partially_fulfilled": 1,
       "orders_placed": 221,
-      "orders_refunded": 7,
+      "orders_refunded": 8,
       "payment_fee_types": {
         "amazon_pay_base": 6.31,
         "amex_card_not_present": 79.02,
@@ -396193,16 +396193,20 @@
             "sales": 244.2
           },
           "google_ads": {
-            "orders": 2,
-            "sales": 218.0
+            "orders": 5,
+            "sales": 515.0
           },
           "meta_organic": {
             "orders": 2,
             "sales": 197.0
           },
           "meta_paid": {
-            "orders": 19,
-            "sales": 2057.18
+            "orders": 32,
+            "sales": 3354.18
+          },
+          "referral": {
+            "orders": 1,
+            "sales": 119.0
           }
         },
         "journeys": {
@@ -396215,8 +396219,8 @@
             "sales": 115.2
           },
           "google_ads>google_ads": {
-            "orders": 1,
-            "sales": 129.0
+            "orders": 4,
+            "sales": 426.0
           },
           "google_ads>organic_search": {
             "orders": 1,
@@ -396226,13 +396230,29 @@
             "orders": 2,
             "sales": 197.0
           },
+          "meta_paid>google_ads": {
+            "orders": 1,
+            "sales": 89.0
+          },
+          "meta_paid>meta_organic": {
+            "orders": 1,
+            "sales": 89.0
+          },
           "meta_paid>meta_paid": {
-            "orders": 18,
-            "sales": 1896.98
+            "orders": 27,
+            "sales": 2837.98
+          },
+          "meta_paid>other_utm": {
+            "orders": 1,
+            "sales": 89.0
           },
           "meta_paid>referral": {
+            "orders": 2,
+            "sales": 249.2
+          },
+          "referral>meta_paid": {
             "orders": 1,
-            "sales": 160.2
+            "sales": 119.0
           }
         },
         "last_touch": {
@@ -396251,18 +396271,25 @@
             "sales": 115.2
           },
           "google_ads": {
+            "new": 5,
+            "orders": 5,
+            "paid_first": 5,
+            "returning": 0,
+            "sales": 515.0
+          },
+          "meta_organic": {
             "new": 1,
             "orders": 1,
             "paid_first": 1,
             "returning": 0,
-            "sales": 129.0
+            "sales": 89.0
           },
           "meta_paid": {
-            "new": 19,
-            "orders": 20,
-            "paid_first": 18,
-            "returning": 1,
-            "sales": 2093.98
+            "new": 28,
+            "orders": 30,
+            "paid_first": 27,
+            "returning": 2,
+            "sales": 3153.98
           },
           "organic_search": {
             "new": 1,
@@ -396271,38 +396298,45 @@
             "returning": 0,
             "sales": 89.0
           },
-          "referral": {
+          "other_utm": {
             "new": 1,
             "orders": 1,
             "paid_first": 1,
             "returning": 0,
-            "sales": 160.2
+            "sales": 89.0
+          },
+          "referral": {
+            "new": 2,
+            "orders": 2,
+            "paid_first": 2,
+            "returning": 0,
+            "sales": 249.2
           }
         },
         "no_journey": 0,
-        "orders": 35,
-        "pending": 10
+        "orders": 48,
+        "pending": 6
       },
-      "discounts": 3595.6,
-      "fees_missing_orders": 7,
+      "discounts": 4733.6,
+      "fees_missing_orders": 8,
       "gateways": {
         "paypal": {
-          "amount": 340.85,
-          "orders": 3
+          "amount": 453.42,
+          "orders": 4
         },
         "shopify_payments": {
-          "amount": 3779.58,
-          "orders": 32
+          "amount": 4991.07,
+          "orders": 44
         }
       },
-      "gross_sales": 7361.98,
+      "gross_sales": 9686.98,
       "markets": {
         "US": {
-          "discounts": 3595.6,
-          "gross_sales": 7361.98,
-          "orders": 35,
-          "refunded_total": 327.55,
-          "returns": 295.65,
+          "discounts": 4733.6,
+          "gross_sales": 9686.98,
+          "orders": 48,
+          "refunded_total": 415.21,
+          "returns": 383.31,
           "sku_refund_units": {
             "EMRCRD-1": 1,
             "PKCTCV-3L-RNW": 1,
@@ -396315,20 +396349,21 @@
             "(no sku) Cattasaurus Water Fountain 6-Layer Filters - 4-Pack - One Time Purchase": 29.0,
             "AP03": 27.0,
             "AP14": 15.0,
-            "NOF-PLYBX-BG": 29.0,
+            "NOF-PLYBX-BG": 58.0,
             "PKCTCV-JMB-BL": 476.0,
             "PKCTCV-JMB-BRWN": 387.0,
-            "PKCTCV-JMB-DGR": 258.0,
-            "PKCTCV-JMB-LGR": 1309.0,
+            "PKCTCV-JMB-DGR": 387.0,
+            "PKCTCV-JMB-LGR": 1666.0,
             "PKCTCV-JMB-PNK": 129.0,
             "PKCTCV-JMB-RNG": 129.0,
-            "PKCTCV-L-BL": 178.0,
+            "PKCTCV-L-BL": 445.0,
             "PKCTCV-L-BLCK": 198.0,
-            "PKCTCV-L-BRWN": 297.0,
-            "PKCTCV-L-DGR": 1424.0,
+            "PKCTCV-L-BRWN": 396.0,
+            "PKCTCV-L-DGR": 2314.0,
             "PKCTCV-L-GRN": 99.0,
-            "PKCTCV-L-LGR": 1602.0,
-            "PKCTCV-L-PNK": 99.0,
+            "PKCTCV-L-LGR": 1958.0,
+            "PKCTCV-L-PNK": 198.0,
+            "PKCTCV-L-RNW": 99.0,
             "PKCTCV-L-SG": 198.0,
             "PKCTCV-L-TN": 99.0,
             "PKCTCV2Z-L-DGR-2CVRS": 149.0,
@@ -396340,20 +396375,21 @@
             "(no sku) Cattasaurus Water Fountain 6-Layer Filters - 4-Pack - One Time Purchase": 1,
             "AP03": 3,
             "AP14": 1,
-            "NOF-PLYBX-BG": 1,
+            "NOF-PLYBX-BG": 2,
             "PKCTCV-JMB-BL": 4,
             "PKCTCV-JMB-BRWN": 3,
-            "PKCTCV-JMB-DGR": 2,
-            "PKCTCV-JMB-LGR": 11,
+            "PKCTCV-JMB-DGR": 3,
+            "PKCTCV-JMB-LGR": 14,
             "PKCTCV-JMB-PNK": 1,
             "PKCTCV-JMB-RNG": 1,
-            "PKCTCV-L-BL": 2,
+            "PKCTCV-L-BL": 5,
             "PKCTCV-L-BLCK": 2,
-            "PKCTCV-L-BRWN": 3,
-            "PKCTCV-L-DGR": 16,
+            "PKCTCV-L-BRWN": 4,
+            "PKCTCV-L-DGR": 26,
             "PKCTCV-L-GRN": 1,
-            "PKCTCV-L-LGR": 18,
-            "PKCTCV-L-PNK": 1,
+            "PKCTCV-L-LGR": 22,
+            "PKCTCV-L-PNK": 2,
+            "PKCTCV-L-RNW": 1,
             "PKCTCV-L-SG": 2,
             "PKCTCV-L-TN": 1,
             "PKCTCV2Z-L-DGR-2CVRS": 1,
@@ -396364,26 +396400,26 @@
           "sku_units_void": {}
         }
       },
-      "net_sales": 3766.38,
-      "orders": 35,
+      "net_sales": 4953.38,
+      "orders": 48,
       "orders_cancelled": 0,
       "orders_fulfilled": 0,
-      "orders_paid": 35,
+      "orders_paid": 48,
       "orders_partially_fulfilled": 1,
-      "orders_placed": 35,
+      "orders_placed": 48,
       "orders_refunded": 0,
       "payment_fee_types": {
         "amazon_pay_base": 3.81,
-        "amex_card_not_present": 8.36,
-        "domestic_card_not_present": 72.55
+        "amex_card_not_present": 11.62,
+        "domestic_card_not_present": 100.85
       },
-      "payment_fees": 84.72,
-      "payment_fees_orders": 28,
+      "payment_fees": 116.28,
+      "payment_fees_orders": 40,
       "refunded_shipping": 9.98,
       "refunded_tax": 21.92,
-      "refunded_total": 327.55,
-      "returns": 295.65,
-      "shipping": 124.78,
+      "refunded_total": 415.21,
+      "returns": 383.31,
+      "shipping": 184.67,
       "sku_refund_units": {
         "EMRCRD-1": 1,
         "PKCTCV-3L-RNW": 1,
@@ -396396,20 +396432,21 @@
         "(no sku) Cattasaurus Water Fountain 6-Layer Filters - 4-Pack - One Time Purchase": 29.0,
         "AP03": 27.0,
         "AP14": 15.0,
-        "NOF-PLYBX-BG": 29.0,
+        "NOF-PLYBX-BG": 58.0,
         "PKCTCV-JMB-BL": 476.0,
         "PKCTCV-JMB-BRWN": 387.0,
-        "PKCTCV-JMB-DGR": 258.0,
-        "PKCTCV-JMB-LGR": 1309.0,
+        "PKCTCV-JMB-DGR": 387.0,
+        "PKCTCV-JMB-LGR": 1666.0,
         "PKCTCV-JMB-PNK": 129.0,
         "PKCTCV-JMB-RNG": 129.0,
-        "PKCTCV-L-BL": 178.0,
+        "PKCTCV-L-BL": 445.0,
         "PKCTCV-L-BLCK": 198.0,
-        "PKCTCV-L-BRWN": 297.0,
-        "PKCTCV-L-DGR": 1424.0,
+        "PKCTCV-L-BRWN": 396.0,
+        "PKCTCV-L-DGR": 2314.0,
         "PKCTCV-L-GRN": 99.0,
-        "PKCTCV-L-LGR": 1602.0,
-        "PKCTCV-L-PNK": 99.0,
+        "PKCTCV-L-LGR": 1958.0,
+        "PKCTCV-L-PNK": 198.0,
+        "PKCTCV-L-RNW": 99.0,
         "PKCTCV-L-SG": 198.0,
         "PKCTCV-L-TN": 99.0,
         "PKCTCV2Z-L-DGR-2CVRS": 149.0,
@@ -396421,20 +396458,21 @@
         "(no sku) Cattasaurus Water Fountain 6-Layer Filters - 4-Pack - One Time Purchase": 1,
         "AP03": 3,
         "AP14": 1,
-        "NOF-PLYBX-BG": 1,
+        "NOF-PLYBX-BG": 2,
         "PKCTCV-JMB-BL": 4,
         "PKCTCV-JMB-BRWN": 3,
-        "PKCTCV-JMB-DGR": 2,
-        "PKCTCV-JMB-LGR": 11,
+        "PKCTCV-JMB-DGR": 3,
+        "PKCTCV-JMB-LGR": 14,
         "PKCTCV-JMB-PNK": 1,
         "PKCTCV-JMB-RNG": 1,
-        "PKCTCV-L-BL": 2,
+        "PKCTCV-L-BL": 5,
         "PKCTCV-L-BLCK": 2,
-        "PKCTCV-L-BRWN": 3,
-        "PKCTCV-L-DGR": 16,
+        "PKCTCV-L-BRWN": 4,
+        "PKCTCV-L-DGR": 26,
         "PKCTCV-L-GRN": 1,
-        "PKCTCV-L-LGR": 18,
-        "PKCTCV-L-PNK": 1,
+        "PKCTCV-L-LGR": 22,
+        "PKCTCV-L-PNK": 2,
+        "PKCTCV-L-RNW": 1,
         "PKCTCV-L-SG": 2,
         "PKCTCV-L-TN": 1,
         "PKCTCV2Z-L-DGR-2CVRS": 1,
@@ -396443,63 +396481,63 @@
         "SSWF-4L": 1
       },
       "sku_units_void": {},
-      "snowball_commission": 35.56,
-      "snowball_commission_net": 35.56,
-      "snowball_orders": 1,
-      "snowball_revenue": 177.82,
+      "snowball_commission": 79.23,
+      "snowball_commission_net": 79.23,
+      "snowball_orders": 3,
+      "snowball_revenue": 396.15,
       "snowball_reversals": 0,
-      "tax": 229.27,
-      "tips": 0.0,
+      "tax": 304.99,
+      "tips": 1.45,
       "tips_refunded": 0,
-      "total_sales": 3792.88
+      "total_sales": 5027.83
     }
   },
-  "generated_at": "2026-12-17T11:37:20Z",
+  "generated_at": "2026-12-17T12:07:16Z",
   "meta": {
-    "api_cost_actual": 116772,
+    "api_cost_actual": 116809,
     "api_cost_requested_max": 442,
     "api_requests": 977,
     "auth_mode": "client_credentials",
     "counts": {
       "edit_additions_moved": 2042,
       "edit_lists_truncated": 0,
-      "fee_transactions": 24125,
-      "fees_missing_orders": 4312,
+      "fee_transactions": 24137,
+      "fees_missing_orders": 4313,
       "journeys_deferred": 2282,
       "journeys_missing": 0,
       "journeys_moments_truncated": 1,
       "journeys_no_session": 1235,
-      "journeys_pending": 10,
-      "journeys_ready": 27604,
+      "journeys_pending": 6,
+      "journeys_ready": 27621,
       "journeys_resolved_by_moments": 2031,
       "journeys_unresolved": 0,
       "late_orders_scanned": 5369,
       "late_refund_orders": 151,
-      "line_items_counted": 60633,
+      "line_items_counted": 60658,
       "line_items_pages_failed": 0,
-      "line_items_tips": 1079,
+      "line_items_tips": 1080,
       "line_items_truncated": 0,
       "line_items_without_sku": 926,
       "line_items_zero_qty": 0,
       "line_units_void": 651,
-      "orders_counted": 27614,
+      "orders_counted": 27627,
       "orders_edited": 1783,
       "orders_outside_window": 605,
-      "orders_seen": 33590,
+      "orders_seen": 33603,
       "orders_skipped_test": 0,
       "orders_skipped_voided": 2,
       "orders_with_shipping_discount": 69,
       "refund_line_units": 848,
       "refund_lists_truncated": 0,
       "refund_tip_lines": 11,
-      "refunds_counted": 847,
+      "refunds_counted": 848,
       "refunds_edit_removals": 145,
       "refunds_outside_window": 148,
-      "refunds_with_adjustments": 361,
+      "refunds_with_adjustments": 362,
       "snowball_attr_without_tag": 62,
       "snowball_exact": 268,
       "snowball_export_without_tag": 0,
-      "snowball_tagged": 746,
+      "snowball_tagged": 748,
       "transactions_truncated": 9
     },
     "funnel_basis": "orders_* = orders created that day (test orders skipped), status as of this run; sku_units / sku_sales = Order.lineItems on the order day; sku_refund_units = refundLineItems on the refund day",
@@ -396515,9 +396553,9 @@
         "orders": 6
       },
       "paypal": {
-        "amount": 279225.64,
+        "amount": 279338.21,
         "fees": 0.0,
-        "orders": 2245
+        "orders": 2246
       },
       "shop_cash": {
         "amount": 12477.94,
@@ -396525,9 +396563,9 @@
         "orders": 382
       },
       "shopify_payments": {
-        "amount": 3026808.88,
-        "fees": 72281.6,
-        "orders": 25112
+        "amount": 3028020.37,
+        "fees": 72313.16,
+        "orders": 25124
       }
     },
     "granted_scope": "read_all_orders,read_analytics,read_customers,read_orders,read_reports,read_shopify_payments_accounts,read_shopify_payments_payouts,read_shopify_payments_disputes",
@@ -396643,7 +396681,7 @@
       "orders_by_source": {
         "billing": 19,
         "none": 0,
-        "shipping": 27767
+        "shipping": 27780
       },
       "unknown_market": "XX",
       "window_totals": {
@@ -396669,11 +396707,11 @@
           "returns": 0.0
         },
         "US": {
-          "discounts": 2794665.82,
-          "gross_sales": 5829811.76,
-          "orders": 27553,
-          "refunded_total": 67875.29,
-          "returns": 68601.66
+          "discounts": 2795803.82,
+          "gross_sales": 5832136.76,
+          "orders": 27566,
+          "refunded_total": 67962.95,
+          "returns": 68689.32
         }
       }
     },
@@ -396693,7 +396731,7 @@
     "script_version": "2.4",
     "throttled_waits": 0,
     "warnings": [
-      "10 orders not attributed by Shopify yet (customerJourneySummary.ready=false, normal for the newest orders) - counted as pending, refetched next run",
+      "6 orders not attributed by Shopify yet (customerJourneySummary.ready=false, normal for the newest orders) - counted as pending, refetched next run",
       "62 orders carry the __snowball attribute but no 'Referral - SS - *' tag (Snowball rejected/untracked them) - not counted as referrals",
       "no rate known for Snowball program 'asher_fitfeline_partner' - using SNOWBALL_DEFAULT_RATE=0",
       "rate for Snowball program '10 % Commision + 20% Dis' inferred from its name (10%) - set SNOWBALL_PROGRAM_RATES to pin it",
@@ -396818,11 +396856,11 @@
         "reversals": 0.0
       },
       "Cattasaurussave": {
-        "commission": 147.6,
-        "commission_net": 147.6,
-        "orders": 6,
+        "commission": 167.46,
+        "commission_net": 167.46,
+        "orders": 7,
         "program": "Peekaboo Affiliate 15",
-        "revenue": 737.99,
+        "revenue": 837.32,
         "reversals": 0.0
       },
       "DAILYCXT703408": {
@@ -396906,11 +396944,11 @@
         "reversals": 40.84
       },
       "MANDY75068": {
-        "commission": 813.14,
-        "commission_net": 807.49,
-        "orders": 33,
+        "commission": 836.94,
+        "commission_net": 831.29,
+        "orders": 34,
         "program": "Peekaboo Affiliate 15",
-        "revenue": 4065.71,
+        "revenue": 4184.71,
         "reversals": 5.65
       },
       "MYLOVE45": {
@@ -397145,11 +397183,11 @@
         "reversals": 0.0
       },
       "Peekaboo Affiliate 15": {
-        "commission": 7122.19,
-        "commission_net": 6894.2,
-        "orders": 285,
+        "commission": 7165.85,
+        "commission_net": 6937.86,
+        "orders": 287,
         "rate": 0.2000151411916118,
-        "revenue": 35632.75,
+        "revenue": 35851.08,
         "reversals": 227.99
       },
       "THANKYOU20_CAMP": {
@@ -397225,10 +397263,10 @@
     },
     "tag_prefix": "Referral - SS - ",
     "window_totals": {
-      "commission": 15974.53,
-      "commission_net": 15578.5,
-      "orders": 746,
-      "revenue": 92873.33,
+      "commission": 16018.19,
+      "commission_net": 15622.16,
+      "orders": 748,
+      "revenue": 93091.66,
       "reversals": 396.03
     }
   },
@@ -397236,73 +397274,73 @@
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "discounts": 2025770.34,
-      "fees_missing_orders": 3099,
+      "discounts": 2026908.34,
+      "fees_missing_orders": 3100,
       "gateways": {},
-      "gross_sales": 4183824.71,
-      "net_sales": 2158054.37,
-      "orders": 19584,
+      "gross_sales": 4186149.71,
+      "net_sales": 2159241.37,
+      "orders": 19597,
       "payment_fee_types": {},
-      "payment_fees": 51076.06,
-      "payment_fees_orders": 16368,
+      "payment_fees": 51107.62,
+      "payment_fees_orders": 16380,
       "refunded_shipping": 607.41,
       "refunded_tax": 2187.78,
-      "refunded_total": 51679.45,
-      "returns": 52109.8,
-      "shipping": 61126.26,
-      "snowball_commission": 9525.09,
-      "snowball_commission_net": 9223.71,
-      "snowball_orders": 390,
-      "snowball_revenue": 48913.87,
+      "refunded_total": 51767.11,
+      "returns": 52197.46,
+      "shipping": 61186.15,
+      "snowball_commission": 9568.76,
+      "snowball_commission_net": 9267.38,
+      "snowball_orders": 392,
+      "snowball_revenue": 49132.2,
       "snowball_reversals": 301.38,
-      "tax": 145093.43,
-      "total_sales": 2309369.07
+      "tax": 145169.15,
+      "total_sales": 2310604.02
     },
     "mtd": {
-      "discounts": 1249283.53,
-      "fees_missing_orders": 1959,
+      "discounts": 1250421.53,
+      "fees_missing_orders": 1960,
       "gateways": {},
-      "gross_sales": 2591026.74,
-      "net_sales": 1341743.21,
-      "orders": 12283,
+      "gross_sales": 2593351.74,
+      "net_sales": 1342930.21,
+      "orders": 12296,
       "payment_fee_types": {},
-      "payment_fees": 31670.75,
-      "payment_fees_orders": 10232,
+      "payment_fees": 31702.31,
+      "payment_fees_orders": 10244,
       "refunded_shipping": 329.92,
       "refunded_tax": 1349.74,
-      "refunded_total": 32603.6,
-      "returns": 33215.43,
-      "shipping": 39510.08,
-      "snowball_commission": 5909.82,
-      "snowball_commission_net": 5751.1,
-      "snowball_orders": 246,
-      "snowball_revenue": 30162.56,
+      "refunded_total": 32691.26,
+      "returns": 33303.09,
+      "shipping": 39569.97,
+      "snowball_commission": 5953.49,
+      "snowball_commission_net": 5794.77,
+      "snowball_orders": 248,
+      "snowball_revenue": 30380.89,
       "snowball_reversals": 158.72,
-      "tax": 90110.1,
-      "total_sales": 1436468.3
+      "tax": 90185.82,
+      "total_sales": 1437703.25
     },
     "today": {
-      "discounts": 3595.6,
-      "fees_missing_orders": 7,
+      "discounts": 4733.6,
+      "fees_missing_orders": 8,
       "gateways": {},
-      "gross_sales": 7361.98,
-      "net_sales": 3766.38,
-      "orders": 35,
+      "gross_sales": 9686.98,
+      "net_sales": 4953.38,
+      "orders": 48,
       "payment_fee_types": {},
-      "payment_fees": 84.72,
-      "payment_fees_orders": 28,
+      "payment_fees": 116.28,
+      "payment_fees_orders": 40,
       "refunded_shipping": 9.98,
       "refunded_tax": 21.92,
-      "refunded_total": 327.55,
-      "returns": 295.65,
-      "shipping": 124.78,
-      "snowball_commission": 35.56,
-      "snowball_commission_net": 35.56,
-      "snowball_orders": 1,
-      "snowball_revenue": 177.82,
+      "refunded_total": 415.21,
+      "returns": 383.31,
+      "shipping": 184.67,
+      "snowball_commission": 79.23,
+      "snowball_commission_net": 79.23,
+      "snowball_orders": 3,
+      "snowball_revenue": 396.15,
       "snowball_reversals": 0,
-      "tax": 229.27,
-      "total_sales": 3792.88
+      "tax": 304.99,
+      "total_sales": 5027.83
     }
   },
   "window": {
