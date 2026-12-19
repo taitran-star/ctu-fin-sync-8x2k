@@ -56,8 +56,8 @@
     ],
     "window_totals_last_touch": {
       "direct": {
-        "orders": 910,
-        "sales": 104585.0
+        "orders": 911,
+        "sales": 104714.0
       },
       "email": {
         "orders": 3997,
@@ -76,8 +76,8 @@
         "sales": 81357.12
       },
       "meta_paid": {
-        "orders": 16183,
-        "sales": 1779870.42
+        "orders": 16184,
+        "sales": 1779969.42
       },
       "meta_shop": {
         "orders": 1,
@@ -397583,7 +397583,7 @@
       "net_sales": 88752.94,
       "orders": 827,
       "orders_cancelled": 2,
-      "orders_fulfilled": 104,
+      "orders_fulfilled": 105,
       "orders_paid": 827,
       "orders_partially_fulfilled": 22,
       "orders_placed": 827,
@@ -397762,6 +397762,10 @@
       "attribution": {
         "email_detail": {},
         "first_touch": {
+          "direct": {
+            "orders": 1,
+            "sales": 129.0
+          },
           "google_ads": {
             "orders": 1,
             "sales": 201.65
@@ -397771,11 +397775,15 @@
             "sales": 89.0
           },
           "meta_paid": {
-            "orders": 1,
-            "sales": 114.0
+            "orders": 2,
+            "sales": 213.0
           }
         },
         "journeys": {
+          "direct>direct": {
+            "orders": 1,
+            "sales": 129.0
+          },
           "google_ads>referral": {
             "orders": 1,
             "sales": 201.65
@@ -397785,11 +397793,18 @@
             "sales": 89.0
           },
           "meta_paid>meta_paid": {
-            "orders": 1,
-            "sales": 114.0
+            "orders": 2,
+            "sales": 213.0
           }
         },
         "last_touch": {
+          "direct": {
+            "new": 1,
+            "orders": 1,
+            "paid_first": 0,
+            "returning": 0,
+            "sales": 129.0
+          },
           "meta_organic": {
             "new": 1,
             "orders": 1,
@@ -397798,11 +397813,11 @@
             "sales": 89.0
           },
           "meta_paid": {
-            "new": 1,
-            "orders": 1,
-            "paid_first": 1,
+            "new": 2,
+            "orders": 2,
+            "paid_first": 2,
             "returning": 0,
-            "sales": 114.0
+            "sales": 213.0
           },
           "referral": {
             "new": 1,
@@ -397814,7 +397829,7 @@
         },
         "no_journey": 0,
         "orders": 5,
-        "pending": 2
+        "pending": 0
       },
       "discounts": 402.35,
       "fees_missing_orders": 1,
@@ -397908,9 +397923,9 @@
       "total_sales": 555.47
     }
   },
-  "generated_at": "2026-12-19T09:07:20Z",
+  "generated_at": "2026-12-19T09:21:43Z",
   "meta": {
-    "api_cost_actual": 120671,
+    "api_cost_actual": 120728,
     "api_cost_requested_max": 442,
     "api_requests": 1004,
     "auth_mode": "client_credentials",
@@ -397919,12 +397934,12 @@
       "edit_lists_truncated": 0,
       "fee_transactions": 25001,
       "fees_missing_orders": 4497,
-      "journeys_deferred": 2353,
+      "journeys_deferred": 2354,
       "journeys_missing": 0,
       "journeys_moments_truncated": 1,
       "journeys_no_session": 1295,
-      "journeys_pending": 2,
-      "journeys_ready": 28668,
+      "journeys_pending": 0,
+      "journeys_ready": 28670,
       "journeys_resolved_by_moments": 2092,
       "journeys_unresolved": 0,
       "late_orders_scanned": 5528,
@@ -398147,7 +398162,6 @@
     "script_version": "2.4",
     "throttled_waits": 0,
     "warnings": [
-      "2 orders not attributed by Shopify yet (customerJourneySummary.ready=false, normal for the newest orders) - counted as pending, refetched next run",
       "61 orders carry the __snowball attribute but no 'Referral - SS - *' tag (Snowball rejected/untracked them) - not counted as referrals",
       "no rate known for Snowball program 'asher_fitfeline_partner' - using SNOWBALL_DEFAULT_RATE=0",
       "rate for Snowball program '10 % Commision + 20% Dis' inferred from its name (10%) - set SNOWBALL_PROGRAM_RATES to pin it",
