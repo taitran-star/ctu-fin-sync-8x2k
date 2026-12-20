@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T17:56:30Z",
+ "generated_at": "2026-12-20T13:37:54Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-19",
+  "to": "2026-12-20",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3715,
-  "charges": 938,
+  "transactions_read": 3722,
+  "charges": 940,
   "stats": {
-   "status:posted": 2855,
-   "rail:rtp": 13,
+   "status:posted": 2862,
+   "rail:rtp": 14,
    "rail:ach": 1015,
    "rail:fee": 116,
    "rail:wire": 37,
-   "status:failed": 858,
-   "rail:card": 2038,
-   "rail:other": 496,
-   "status:pending": 2
+   "status:failed": 859,
+   "rail:card": 2040,
+   "rail:other": 500,
+   "status:pending": 1
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -212,8 +212,8 @@
   "2026-12": {
    "ADS_CARD": 894897.47,
    "AGENCY": 20000.0,
-   "KLV": 3250.0,
-   "MC": 6322.23,
+   "KLV": 12105.0,
+   "MC": 6342.23,
    "MT": 1313.44,
    "SBW": 13000.0,
    "SHOP": 20054.08,
@@ -330,8 +330,8 @@
   },
   "2026-12": {
    "AGENCY": 20000.0,
-   "KLV": 3250.0,
-   "MC": 6513.06,
+   "KLV": 12105.0,
+   "MC": 6533.06,
    "MT": 1626.2,
    "SBW": 13000.0,
    "SHOP": 20054.08,
@@ -392,9 +392,7 @@
    "TAX": 12.5
   }
  },
- "pending": {
-  "MC": 20.0
- },
+ "pending": {},
  "charges": [
   {
    "d": "2026-04-02",
@@ -8644,6 +8642,22 @@
    "a": 240.0,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-19",
+   "v": "Grok / xAI",
+   "l": "MC",
+   "a": 20.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-19",
+   "v": "Klaviyo",
+   "l": "KLV",
+   "a": 8855.0,
+   "k": "card",
+   "cy": "M"
   },
   {
    "d": "2026-12-19",
