@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T01:53:23Z",
+ "generated_at": "2026-12-21T13:38:21Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2026-12-21",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3724,
-  "charges": 940,
+  "transactions_read": 3734,
+  "charges": 945,
   "stats": {
-   "status:posted": 2862,
+   "status:posted": 2874,
    "rail:rtp": 14,
-   "rail:ach": 1016,
+   "rail:ach": 1019,
    "rail:fee": 116,
    "rail:wire": 37,
    "status:failed": 859,
-   "rail:card": 2041,
-   "rail:other": 500,
-   "status:pending": 3
+   "rail:card": 2046,
+   "rail:other": 502,
+   "status:pending": 1
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -213,12 +213,12 @@
    "ADS_CARD": 894897.47,
    "AGENCY": 20000.0,
    "KLV": 12105.0,
-   "MC": 6342.23,
-   "MT": 1313.44,
+   "MC": 6700.48,
+   "MT": 2210.6,
    "SBW": 13000.0,
    "SHOP": 20054.08,
    "SUP": 24472.42,
-   "SW": 1335.58,
+   "SW": 1368.43,
    "TAX": 2475.0,
    "UPW": 1021.74
   }
@@ -331,12 +331,12 @@
   "2026-12": {
    "AGENCY": 20000.0,
    "KLV": 12105.0,
-   "MC": 6533.06,
-   "MT": 1626.2,
+   "MC": 6891.31,
+   "MT": 2523.36,
    "SBW": 13000.0,
    "SHOP": 20054.08,
    "SUP": 24472.42,
-   "SW": 1335.58,
+   "SW": 1368.43,
    "TAX": 2393.76,
    "UPW": 1021.74
   },
@@ -393,7 +393,7 @@
   }
  },
  "pending": {
-  "MC": 200.0
+  "SUP": 4529.94
  },
  "charges": [
   {
@@ -8668,6 +8668,47 @@
    "a": -69.54,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-20",
+   "v": "Anthropic / Claude",
+   "l": "MC",
+   "a": 200.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-20",
+   "v": "OpenRouter",
+   "l": "MC",
+   "a": 158.25,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-20",
+   "v": "Zoom",
+   "l": "SW",
+   "a": 14.44,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-21",
+   "v": "Elevar",
+   "l": "MT",
+   "a": 897.16,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-21",
+   "v": "Squarespace / Google Workspace",
+   "l": "SW",
+   "a": 18.41,
+   "k": "card",
+   "cy": "M",
+   "fx": "VND"
   }
  ],
  "unclassified_card": [
