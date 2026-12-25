@@ -1,6 +1,6 @@
 {
   "bom": {
-    "as_of": "2026-12-25T08:42:01Z",
+    "as_of": "2026-12-25T08:58:20Z",
     "bundles": {
       "\bCLMDNT-V1": {
         "\bCLMDNT-V1": 1
@@ -57109,48 +57109,49 @@
     "2026-12-25": {
       "by_carrier": {
         "ShipMonk": {
-          "orders": 2,
-          "shipping_cost": 25.46
+          "orders": 5,
+          "shipping_cost": 56.17
         }
       },
       "by_store": {
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 2,
+          "orders": 5,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 4.74,
-          "shipping_cost": 25.46,
-          "total_cost": 30.2,
-          "units": 3
+          "pick_pack_cost": 16.12,
+          "shipping_cost": 56.17,
+          "total_cost": 72.29,
+          "units": 12
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 2,
+          "orders": 5,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 4.74,
-          "shipping_cost": 25.46,
-          "total_cost": 30.2,
-          "units": 3
+          "pick_pack_cost": 16.12,
+          "shipping_cost": 56.17,
+          "total_cost": 72.29,
+          "units": 12
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {},
-      "orders": 2,
-      "orders_onhold": 2,
+      "orders": 5,
+      "orders_onhold": 4,
       "orders_shipped": 0,
-      "orders_unshipped": 2,
+      "orders_unshipped": 5,
       "packages": 0,
       "packaging_cost": 0.0,
       "packaging_items": {
-        "PKCTCVBX-SNGL-J": 1
+        "NEW-PKCTCVBX-SNGL-L": 1,
+        "PKCTCVBX-SNGL-J": 6
       },
-      "packaging_orders_est": 1,
-      "packaging_units": 1,
-      "packaging_units_est": 1,
-      "pick_pack_cost": 4.74,
-      "shipping_cost": 25.46,
-      "total_cost": 30.2,
-      "units": 3
+      "packaging_orders_est": 2,
+      "packaging_units": 7,
+      "packaging_units_est": 6,
+      "pick_pack_cost": 16.12,
+      "shipping_cost": 56.17,
+      "total_cost": 72.29,
+      "units": 12
     }
   },
   "daily_shipped": {
@@ -105149,8 +105150,8 @@
           "shipping_cost": 220.87
         },
         "OnTrac": {
-          "orders": 285,
-          "shipping_cost": 5251.65
+          "orders": 284,
+          "shipping_cost": 5237.31
         },
         "SpeedX": {
           "orders": 1,
@@ -105191,45 +105192,45 @@
           "units": 3
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 478,
+          "orders": 477,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 1046.11,
-          "shipping_cost": 8815.44,
-          "total_cost": 9861.55,
-          "units": 936
+          "pick_pack_cost": 1043.89,
+          "shipping_cost": 8801.1,
+          "total_cost": 9844.99,
+          "units": 934
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 517,
+          "orders": 516,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 1123.09,
-          "shipping_cost": 9552.18,
-          "total_cost": 10675.27,
-          "units": 975
+          "pick_pack_cost": 1120.87,
+          "shipping_cost": 9537.84,
+          "total_cost": 10658.71,
+          "units": 973
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {},
-      "orders": 517,
+      "orders": 516,
       "orders_onhold": 0,
-      "orders_shipped": 517,
+      "orders_shipped": 516,
       "orders_unshipped": 0,
-      "packages": 520,
+      "packages": 519,
       "packaging_cost": 0.0,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 320,
+        "NEW-PKCTCVBX-SNGL-L": 319,
         "PKCTCVBX-SNGL-J": 172,
         "PKCTCVBX-SNGL-L": 13,
         "PKCTCVBX-TRIO-L": 4
       },
       "packaging_orders_est": 171,
-      "packaging_units": 509,
+      "packaging_units": 508,
       "packaging_units_est": 171,
-      "pick_pack_cost": 1123.09,
-      "shipping_cost": 9552.18,
-      "total_cost": 10675.27,
-      "units": 975
+      "pick_pack_cost": 1120.87,
+      "shipping_cost": 9537.84,
+      "total_cost": 10658.71,
+      "units": 973
     },
     "2026-11-15": {
       "by_carrier": {
@@ -108904,9 +108905,9 @@
       "units": 285
     }
   },
-  "generated_at": "2026-12-25T08:37:21Z",
+  "generated_at": "2026-12-25T08:53:36Z",
   "inventory": {
-    "as_of": "2026-12-25T08:42:01Z",
+    "as_of": "2026-12-25T08:58:20Z",
     "fields": {
       "allocated": "derived: on_hand - available - quarantined - unavailable (reserved for open orders)",
       "available": "quantity_total_available - units ShipMonk can allocate to new orders (use as 'available to sell')",
@@ -120367,7 +120368,7 @@
         "src": "sync"
       },
       "2026-12-25": {
-        "as_of": "2026-12-25T08:42:01Z",
+        "as_of": "2026-12-25T08:58:20Z",
         "at_dock": {
           "NV3": 3546
         },
@@ -120390,7 +120391,7 @@
           "TO1": 1937
         },
         "packaging_on_hand": 25112,
-        "samples": 3,
+        "samples": 4,
         "src": "sync"
       }
     },
@@ -120420,23 +120421,23 @@
       "cost_missing_orders": 15,
       "fx_converted_charges": 105,
       "fx_unknown_currency_charges": 0,
-      "orders_counted": 32908,
-      "orders_duplicate": 1,
+      "orders_counted": 32911,
+      "orders_duplicate": 0,
       "orders_fulfilled_outside": 224,
-      "orders_onhold_counted": 683,
-      "orders_outside_window": 19,
+      "orders_onhold_counted": 685,
+      "orders_outside_window": 18,
       "orders_seen": 35700,
-      "orders_shipped_series_only": 574,
+      "orders_shipped_series_only": 573,
       "orders_skipped_cancelled": 1971,
       "orders_skipped_store": 0,
       "orders_skipped_type": 3,
       "orders_skipped_unshipped": 0,
-      "orders_unshipped_counted": 1556,
+      "orders_unshipped_counted": 1559,
       "shipping_from_shipment_estimate": 0
     },
     "currencies_seen": {
       "CAD": 105,
-      "USD": 98735
+      "USD": 98738
     },
     "fx": {
       "native_converted_this_run": {
@@ -120475,7 +120476,7 @@
     "inventory": {
       "api_requests": 4,
       "api_retries": 0,
-      "as_of": "2026-12-25T08:42:01Z",
+      "as_of": "2026-12-25T08:58:20Z",
       "bundles": 637,
       "carried_over": false,
       "counts": {
@@ -120489,7 +120490,7 @@
         "products_seen": 138,
         "skus": 113
       },
-      "elapsed_s": 1.5,
+      "elapsed_s": 1.1,
       "error": null,
       "fetched": true,
       "incoming": {
@@ -120536,10 +120537,10 @@
     ],
     "oldest_order_day_seen": "2026-09-06",
     "order_currencies_seen": {
-      "USD": 33482
+      "USD": 33484
     },
     "order_types_seen": {
-      "direct_to_consumer": 35666,
+      "direct_to_consumer": 35667,
       "disposal": 1,
       "removal_liquidation": 1,
       "unknown": 29,
@@ -120552,27 +120553,27 @@
     ],
     "packaging_inference": {
       "bom_bundles_used": 637,
-      "boxes_estimated": 8992,
+      "boxes_estimated": 8997,
       "by_basis": {
-        "fallback": 173,
+        "fallback": 174,
         "rule_any": 124,
         "rule_warehouse": 8373
       },
       "by_warehouse": {
         "NV3": {
-          "boxes_estimated": 8566,
-          "orders_estimated": 8518,
-          "orders_without_line": 8700
+          "boxes_estimated": 8571,
+          "orders_estimated": 8519,
+          "orders_without_line": 8701
         },
         "PA2": {
           "boxes_estimated": 426,
           "orders_estimated": 152,
-          "orders_without_line": 740
+          "orders_without_line": 741
         }
       },
       "note": "orders with no packaging line in the API get the box inferred from orders of the same composition (warehouse first, then any), else one box per cave/donut; counted in packaging_units_est / packaging_orders_est",
-      "orders_estimated": 8670,
-      "orders_no_box": 770,
+      "orders_estimated": 8671,
+      "orders_no_box": 771,
       "orders_with_lines": 24042,
       "rules_learned_this_run": 452,
       "rules_prior": 400
@@ -120612,19 +120613,19 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1194
       },
       "*|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1345541
+        "PKCTCVBX-SNGL-Jx1": 1346143
       },
       "*|J\u00d71|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 24477
+        "PKCTCVBX-SNGL-Jx1": 24487
       },
       "*|J\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3465
+        "PKCTCVBX-SNGL-Jx1": 3466
       },
       "*|J\u00d71|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4526
       },
       "*|J\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5801
+        "PKCTCVBX-SNGL-Jx1": 5802
       },
       "*|J\u00d71|O:AP03\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1194
@@ -120636,46 +120637,46 @@
         "PKCTCVBX-SNGL-Jx1": 1246
       },
       "*|J\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7973
+        "PKCTCVBX-SNGL-Jx1": 7976
       },
       "*|J\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2667
+        "PKCTCVBX-SNGL-Jx1": 2668
       },
       "*|J\u00d71|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 89
       },
       "*|J\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 6662
+        "PKCTCVBX-SNGL-Jx1": 6666
       },
       "*|J\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 86
       },
       "*|J\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9586
+        "PKCTCVBX-SNGL-Jx1": 9591
       },
       "*|J\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1703
       },
       "*|J\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4527
+        "PKCTCVBX-SNGL-Jx1": 4531
       },
       "*|J\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1353
       },
       "*|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 9518547
+        "PKCTCVBX-SNGL-Jx1": 9524882
       },
       "*|J\u00d72|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 467949
+        "PKCTCVBX-SNGL-Jx1": 468251
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 41178
+        "PKCTCVBX-SNGL-Jx1": 41205
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 48938
+        "PKCTCVBX-SNGL-Jx1": 48975
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 33401
+        "PKCTCVBX-SNGL-Jx1": 33416
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1561
@@ -120687,28 +120688,28 @@
         "PKCTCVBX-SNGL-Jx1": 3430
       },
       "*|J\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 934
+        "PKCTCVBX-SNGL-Jx1": 935
       },
       "*|J\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 50559
+        "PKCTCVBX-SNGL-Jx1": 50591
       },
       "*|J\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2202
+        "PKCTCVBX-SNGL-Jx1": 2204
       },
       "*|J\u00d72|O:AP03\u00d71|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 631
       },
       "*|J\u00d72|O:AP03\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 70164
+        "PKCTCVBX-SNGL-Jx1": 70208
       },
       "*|J\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7408
+        "PKCTCVBX-SNGL-Jx1": 7413
       },
       "*|J\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4133
+        "PKCTCVBX-SNGL-Jx1": 4135
       },
       "*|J\u00d72|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 20737
+        "PKCTCVBX-SNGL-Jx1": 20747
       },
       "*|J\u00d72|O:AP03\u00d73|O:AP14\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 1338
@@ -120717,13 +120718,13 @@
         "PKCTCVBX-SNGL-Jx1": 1644
       },
       "*|J\u00d72|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 107234
+        "PKCTCVBX-SNGL-Jx1": 107296
       },
       "*|J\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16248
+        "PKCTCVBX-SNGL-Jx1": 16256
       },
       "*|J\u00d72|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 6154
+        "PKCTCVBX-SNGL-Jx1": 6158
       },
       "*|J\u00d72|O:AP14\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 11
@@ -120738,13 +120739,13 @@
         "PKCTCVBX-SNGL-Jx1": 170
       },
       "*|J\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 50846
+        "PKCTCVBX-SNGL-Jx1": 50873
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1123
+        "PKCTCVBX-SNGL-Jx1": 1124
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16766
+        "PKCTCVBX-SNGL-Jx1": 16775
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 82
@@ -120753,22 +120754,22 @@
         "PKCTCVBX-SNGL-Jx1": 59
       },
       "*|J\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 129735
+        "PKCTCVBX-SNGL-Jx1": 129813
       },
       "*|J\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 10831
+        "PKCTCVBX-SNGL-Jx1": 10837
       },
       "*|J\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 58684
+        "PKCTCVBX-SNGL-Jx1": 58719
       },
       "*|J\u00d72|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 441
       },
       "*|J\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 275809
+        "PKCTCVBX-SNGL-Jx1": 276007
       },
       "*|J\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 18833
+        "PKCTCVBX-SNGL-Jx1": 18846
       },
       "*|J\u00d73|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 78
@@ -120786,25 +120787,25 @@
         "PKCTCVBX-SNGL-Jx1": 1161
       },
       "*|J\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 2259
+        "PKCTCVBX-SNGL-Jx1": 2261
       },
       "*|J\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10569
+        "PKCTCVBX-SNGL-Jx1": 10570
       },
       "*|J\u00d73|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4123
       },
       "*|J\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10597
+        "PKCTCVBX-SNGL-Jx1": 10606
       },
       "*|J\u00d73|O:FCNT01\u00d72|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 64
       },
       "*|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3359600
+        "NEW-PKCTCVBX-SNGL-Lx1": 3361577
       },
       "*|L\u00d71|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 54046
+        "NEW-PKCTCVBX-SNGL-Lx1": 54062
       },
       "*|L\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 341
@@ -120834,7 +120835,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 98
       },
       "*|L\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13965
+        "NEW-PKCTCVBX-SNGL-Lx1": 13966
       },
       "*|L\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 471
@@ -120844,56 +120845,56 @@
       },
       "*|L\u00d71|O:CLMDNT\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2367,
-        "PKCTCVBX-SNGL-Lx1": 1089469
+        "PKCTCVBX-SNGL-Lx1": 1090191
       },
       "*|L\u00d71|O:CLMDNT\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 5829
+        "PKCTCVBX-SNGL-Lx1": 5830
       },
       "*|L\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 8291
+        "NEW-PKCTCVBX-SNGL-Lx1": 8294
       },
       "*|L\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 21829
+        "NEW-PKCTCVBX-SNGL-Lx1": 21834
       },
       "*|L\u00d71|O:PT07C\u00d73": {
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "*|L\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13591
+        "NEW-PKCTCVBX-SNGL-Lx1": 13592
       },
       "*|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 15552938
+        "NEW-PKCTCVBX-SNGL-Lx1": 15563503
       },
       "*|L\u00d72|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 679315
+        "NEW-PKCTCVBX-SNGL-Lx1": 679739
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 43136
+        "NEW-PKCTCVBX-SNGL-Lx1": 43169
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 60497
+        "NEW-PKCTCVBX-SNGL-Lx1": 60541
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 69924
+        "NEW-PKCTCVBX-SNGL-Lx1": 69958
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 8
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2803
+        "NEW-PKCTCVBX-SNGL-Lx1": 2805
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 20
       },
       "*|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1126,
-        "PKCTCVBX-SNGL-Lx1": 48534
+        "NEW-PKCTCVBX-SNGL-Lx1": 1127,
+        "PKCTCVBX-SNGL-Lx1": 48567
       },
       "*|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 17181
+        "PKCTCVBX-SNGL-Lx1": 17187
       },
       "*|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13785
+        "NEW-PKCTCVBX-SNGL-Lx1": 13795
       },
       "*|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 3067
@@ -120902,55 +120903,55 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 78
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 143645
+        "NEW-PKCTCVBX-SNGL-Lx1": 143727
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 12942
+        "NEW-PKCTCVBX-SNGL-Lx1": 12949
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4592
+        "NEW-PKCTCVBX-SNGL-Lx1": 4599
       },
       "*|L\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 25531
+        "NEW-PKCTCVBX-SNGL-Lx1": 25545
       },
       "*|L\u00d72|O:AP03\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 107074
+        "NEW-PKCTCVBX-SNGL-Lx1": 107142
       },
       "*|L\u00d72|O:AP03\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2735
+        "NEW-PKCTCVBX-SNGL-Lx1": 2737
       },
       "*|L\u00d72|O:AP03\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 6109
+        "PKCTCVBX-SNGL-Lx1": 6112
       },
       "*|L\u00d72|O:AP03\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5119
+        "NEW-PKCTCVBX-SNGL-Lx1": 5120
       },
       "*|L\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26228
+        "NEW-PKCTCVBX-SNGL-Lx1": 26238
       },
       "*|L\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 9586
+        "NEW-PKCTCVBX-SNGL-Lx1": 9594
       },
       "*|L\u00d72|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 8988
+        "NEW-PKCTCVBX-SNGL-Lx1": 8991
       },
       "*|L\u00d72|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 136481
+        "NEW-PKCTCVBX-SNGL-Lx1": 136559
       },
       "*|L\u00d72|O:AP14\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 69
       },
       "*|L\u00d72|O:AP14\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 15356
+        "PKCTCVBX-SNGL-Lx1": 15363
       },
       "*|L\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 38904
+        "NEW-PKCTCVBX-SNGL-Lx1": 38922
       },
       "*|L\u00d72|O:AP14\u00d71|O:PT07C\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4814
+        "NEW-PKCTCVBX-SNGL-Lx1": 4815
       },
       "*|L\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5091
+        "NEW-PKCTCVBX-SNGL-Lx1": 5093
       },
       "*|L\u00d72|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2510
@@ -120965,60 +120966,60 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "*|L\u00d72|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3068,
-        "PKCTCVBX-SNGL-Lx1": 810414
+        "NEW-PKCTCVBX-SNGL-Lx1": 3070,
+        "PKCTCVBX-SNGL-Lx1": 810975
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 11786
+        "PKCTCVBX-SNGL-Lx1": 11794
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 294,
-        "PKCTCVBX-SNGL-Lx1": 17143
+        "PKCTCVBX-SNGL-Lx1": 17151
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 5231
+        "PKCTCVBX-SNGL-Lx1": 5234
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 805
       },
       "*|L\u00d72|O:EMRCRD\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5940
+        "NEW-PKCTCVBX-SNGL-Lx1": 5952
       },
       "*|L\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 110905
+        "NEW-PKCTCVBX-SNGL-Lx1": 110964
       },
       "*|L\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1159
+        "NEW-PKCTCVBX-SNGL-Lx1": 1161
       },
       "*|L\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26016
+        "NEW-PKCTCVBX-SNGL-Lx1": 26033
       },
       "*|L\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 251433
+        "NEW-PKCTCVBX-SNGL-Lx1": 251570
       },
       "*|L\u00d72|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7023
+        "NEW-PKCTCVBX-SNGL-Lx1": 7025
       },
       "*|L\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 33410
+        "NEW-PKCTCVBX-SNGL-Lx1": 33427
       },
       "*|L\u00d72|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 116865
+        "NEW-PKCTCVBX-SNGL-Lx1": 116937
       },
       "*|L\u00d72|O:SSWF\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2920
+        "NEW-PKCTCVBX-SNGL-Lx1": 2921
       },
       "*|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 944458
+        "PKCTCVBX-TRIO-Lx1": 945237
       },
       "*|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 33688
+        "PKCTCVBX-TRIO-Lx1": 33716
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 341
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 5584
+        "PKCTCVBX-TRIO-Lx1": 5586
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP15\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 86
@@ -121036,28 +121037,28 @@
         "PKCTCVBX-TRIO-Lx1": 41
       },
       "*|L\u00d73|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 3922
+        "PKCTCVBX-TRIO-Lx1": 3925
       },
       "*|L\u00d73|O:AP03\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1507
       },
       "*|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 7834
+        "PKCTCVBX-TRIO-Lx1": 7841
       },
       "*|L\u00d73|O:AP03\u00d72|O:AP14\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-TRIO-Lx1": 970
       },
       "*|L\u00d73|O:AP03\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1545
+        "PKCTCVBX-TRIO-Lx1": 1546
       },
       "*|L\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 8078
+        "PKCTCVBX-TRIO-Lx1": 8084
       },
       "*|L\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 6406
+        "PKCTCVBX-TRIO-Lx1": 6409
       },
       "*|L\u00d73|O:AP14\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1829
+        "PKCTCVBX-TRIO-Lx1": 1830
       },
       "*|L\u00d73|O:AP15\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 237
@@ -121066,26 +121067,26 @@
         "PKCTCVBX-TRIO-Lx1": 223
       },
       "*|L\u00d73|O:CLMDNT\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 11401
+        "PKCTCVBX-TRIO-Lx1": 11410
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1827
+        "PKCTCVBX-TRIO-Lx1": 1828
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:PT07C\u00d72|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 55
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 20503
+        "PKCTCVBX-TRIO-Lx1": 20513
       },
       "*|L\u00d73|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4543
+        "PKCTCVBX-TRIO-Lx1": 4546
       },
       "*|L\u00d73|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1960
+        "PKCTCVBX-TRIO-Lx1": 1962
       },
       "*|O:SSWF\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1207,
-        "PKCTCVBX-SNGL-Jx1": 1584
+        "NEW-PKCTCVBX-SNGL-Lx1": 1209,
+        "PKCTCVBX-SNGL-Jx1": 1588
       },
       "NV3|J\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 6767
@@ -121199,7 +121200,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 86
       },
       "NV3|L\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 234698
+        "PKCTCVBX-SNGL-Lx1": 234897
       },
       "NV3|L\u00d71|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 559
@@ -121220,7 +121221,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1002
       },
       "NV3|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 4393
+        "PKCTCVBX-SNGL-Lx1": 4401
       },
       "NV3|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 98
@@ -121253,7 +121254,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 78
       },
       "NV3|L\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 127041
+        "PKCTCVBX-SNGL-Lx1": 127161
       },
       "NV3|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Lx1": 30
@@ -121277,10 +121278,10 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 492
       },
       "NV3|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 313094
+        "PKCTCVBX-TRIO-Lx1": 313318
       },
       "NV3|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 8794
+        "PKCTCVBX-TRIO-Lx1": 8803
       },
       "NV3|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 341
@@ -121301,7 +121302,7 @@
         "PKCTCVBX-TRIO-Lx1": 1507
       },
       "NV3|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 3088
+        "PKCTCVBX-TRIO-Lx1": 3090
       },
       "NV3|L\u00d73|O:AP03\u00d72|O:AP14\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-TRIO-Lx1": 970
@@ -121310,7 +121311,7 @@
         "PKCTCVBX-TRIO-Lx1": 995
       },
       "NV3|L\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 4231
+        "PKCTCVBX-TRIO-Lx1": 4233
       },
       "NV3|L\u00d73|O:AP14\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1650
@@ -121328,10 +121329,10 @@
         "PKCTCVBX-TRIO-Lx1": 55
       },
       "NV3|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4567
+        "PKCTCVBX-TRIO-Lx1": 4569
       },
       "NV3|L\u00d73|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4543
+        "PKCTCVBX-TRIO-Lx1": 4546
       },
       "NV3|L\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 19
@@ -121370,19 +121371,19 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1194
       },
       "PA2|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1318635
+        "PKCTCVBX-SNGL-Jx1": 1319231
       },
       "PA2|J\u00d71|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 23974
+        "PKCTCVBX-SNGL-Jx1": 23984
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3465
+        "PKCTCVBX-SNGL-Jx1": 3466
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4526
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5751
+        "PKCTCVBX-SNGL-Jx1": 5752
       },
       "PA2|J\u00d71|O:AP03\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1194
@@ -121394,43 +121395,43 @@
         "PKCTCVBX-SNGL-Jx1": 1246
       },
       "PA2|J\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7887
+        "PKCTCVBX-SNGL-Jx1": 7890
       },
       "PA2|J\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2667
+        "PKCTCVBX-SNGL-Jx1": 2668
       },
       "PA2|J\u00d71|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 17
       },
       "PA2|J\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 6612
+        "PKCTCVBX-SNGL-Jx1": 6616
       },
       "PA2|J\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9585
+        "PKCTCVBX-SNGL-Jx1": 9590
       },
       "PA2|J\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1703
       },
       "PA2|J\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4186
+        "PKCTCVBX-SNGL-Jx1": 4190
       },
       "PA2|J\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1353
       },
       "PA2|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 9443439
+        "PKCTCVBX-SNGL-Jx1": 9449762
       },
       "PA2|J\u00d72|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 466931
+        "PKCTCVBX-SNGL-Jx1": 467233
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 41096
+        "PKCTCVBX-SNGL-Jx1": 41123
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 48246
+        "PKCTCVBX-SNGL-Jx1": 48283
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 33060
+        "PKCTCVBX-SNGL-Jx1": 33075
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1561
@@ -121442,28 +121443,28 @@
         "PKCTCVBX-SNGL-Jx1": 3430
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 934
+        "PKCTCVBX-SNGL-Jx1": 935
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 50234
+        "PKCTCVBX-SNGL-Jx1": 50266
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2202
+        "PKCTCVBX-SNGL-Jx1": 2204
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 631
       },
       "PA2|J\u00d72|O:AP03\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 70114
+        "PKCTCVBX-SNGL-Jx1": 70158
       },
       "PA2|J\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7408
+        "PKCTCVBX-SNGL-Jx1": 7413
       },
       "PA2|J\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4074
+        "PKCTCVBX-SNGL-Jx1": 4076
       },
       "PA2|J\u00d72|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 20565
+        "PKCTCVBX-SNGL-Jx1": 20575
       },
       "PA2|J\u00d72|O:AP03\u00d73|O:AP14\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 1338
@@ -121472,13 +121473,13 @@
         "PKCTCVBX-SNGL-Jx1": 1644
       },
       "PA2|J\u00d72|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 107088
+        "PKCTCVBX-SNGL-Jx1": 107150
       },
       "PA2|J\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16248
+        "PKCTCVBX-SNGL-Jx1": 16256
       },
       "PA2|J\u00d72|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 6154
+        "PKCTCVBX-SNGL-Jx1": 6158
       },
       "PA2|J\u00d72|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 964
@@ -121490,31 +121491,31 @@
         "PKCTCVBX-SNGL-Jx1": 170
       },
       "PA2|J\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 50574
+        "PKCTCVBX-SNGL-Jx1": 50601
       },
       "PA2|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16524
+        "PKCTCVBX-SNGL-Jx1": 16533
       },
       "PA2|J\u00d72|O:FCNT01\u00d72|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 59
       },
       "PA2|J\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 129370
+        "PKCTCVBX-SNGL-Jx1": 129448
       },
       "PA2|J\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 10830
+        "PKCTCVBX-SNGL-Jx1": 10836
       },
       "PA2|J\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 58684
+        "PKCTCVBX-SNGL-Jx1": 58719
       },
       "PA2|J\u00d72|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 441
       },
       "PA2|J\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 275173
+        "PKCTCVBX-SNGL-Jx1": 275371
       },
       "PA2|J\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 18833
+        "PKCTCVBX-SNGL-Jx1": 18846
       },
       "PA2|J\u00d73|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 78
@@ -121532,22 +121533,22 @@
         "PKCTCVBX-SNGL-Jx1": 1055
       },
       "PA2|J\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 2259
+        "PKCTCVBX-SNGL-Jx1": 2261
       },
       "PA2|J\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10569
+        "PKCTCVBX-SNGL-Jx1": 10570
       },
       "PA2|J\u00d73|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4134
       },
       "PA2|J\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9973
+        "PKCTCVBX-SNGL-Jx1": 9982
       },
       "PA2|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3308011
+        "NEW-PKCTCVBX-SNGL-Lx1": 3309978
       },
       "PA2|L\u00d71|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 53296
+        "NEW-PKCTCVBX-SNGL-Lx1": 53312
       },
       "PA2|L\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 341
@@ -121574,7 +121575,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 4477
       },
       "PA2|L\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13749
+        "NEW-PKCTCVBX-SNGL-Lx1": 13750
       },
       "PA2|L\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 471
@@ -121584,101 +121585,101 @@
       },
       "PA2|L\u00d71|O:CLMDNT\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2367,
-        "PKCTCVBX-SNGL-Lx1": 849709
+        "PKCTCVBX-SNGL-Lx1": 850228
       },
       "PA2|L\u00d71|O:CLMDNT\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 5829
+        "PKCTCVBX-SNGL-Lx1": 5830
       },
       "PA2|L\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7732
+        "NEW-PKCTCVBX-SNGL-Lx1": 7735
       },
       "PA2|L\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 21659
+        "NEW-PKCTCVBX-SNGL-Lx1": 21664
       },
       "PA2|L\u00d71|O:PT07C\u00d73": {
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "PA2|L\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13446
+        "NEW-PKCTCVBX-SNGL-Lx1": 13447
       },
       "PA2|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 15420159
+        "NEW-PKCTCVBX-SNGL-Lx1": 15430704
       },
       "PA2|L\u00d72|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 677010
+        "NEW-PKCTCVBX-SNGL-Lx1": 677434
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 43136
+        "NEW-PKCTCVBX-SNGL-Lx1": 43169
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 59495
+        "NEW-PKCTCVBX-SNGL-Lx1": 59539
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 69924
+        "NEW-PKCTCVBX-SNGL-Lx1": 69958
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2803
+        "NEW-PKCTCVBX-SNGL-Lx1": 2805
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 20
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1126,
-        "PKCTCVBX-SNGL-Lx1": 44141
+        "NEW-PKCTCVBX-SNGL-Lx1": 1127,
+        "PKCTCVBX-SNGL-Lx1": 44166
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 15580
+        "PKCTCVBX-SNGL-Lx1": 15585
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13687
+        "NEW-PKCTCVBX-SNGL-Lx1": 13697
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 3067
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 142857
+        "NEW-PKCTCVBX-SNGL-Lx1": 142939
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 12942
+        "NEW-PKCTCVBX-SNGL-Lx1": 12949
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4592
+        "NEW-PKCTCVBX-SNGL-Lx1": 4599
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 25417
+        "NEW-PKCTCVBX-SNGL-Lx1": 25431
       },
       "PA2|L\u00d72|O:AP03\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 106656
+        "NEW-PKCTCVBX-SNGL-Lx1": 106724
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2735
+        "NEW-PKCTCVBX-SNGL-Lx1": 2737
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 4790
+        "PKCTCVBX-SNGL-Lx1": 4792
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5119
+        "NEW-PKCTCVBX-SNGL-Lx1": 5120
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26228
+        "NEW-PKCTCVBX-SNGL-Lx1": 26238
       },
       "PA2|L\u00d72|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 8988
+        "NEW-PKCTCVBX-SNGL-Lx1": 8991
       },
       "PA2|L\u00d72|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 135574
+        "NEW-PKCTCVBX-SNGL-Lx1": 135652
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 14093
+        "PKCTCVBX-SNGL-Lx1": 14098
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 38904
+        "NEW-PKCTCVBX-SNGL-Lx1": 38922
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:PT07C\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4814
+        "NEW-PKCTCVBX-SNGL-Lx1": 4815
       },
       "PA2|L\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5091
+        "NEW-PKCTCVBX-SNGL-Lx1": 5093
       },
       "PA2|L\u00d72|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1355
@@ -121693,51 +121694,51 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3068,
-        "PKCTCVBX-SNGL-Lx1": 683336
+        "NEW-PKCTCVBX-SNGL-Lx1": 3070,
+        "PKCTCVBX-SNGL-Lx1": 683777
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 13413
+        "PKCTCVBX-SNGL-Lx1": 13420
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 294,
-        "PKCTCVBX-SNGL-Lx1": 13046
+        "PKCTCVBX-SNGL-Lx1": 13051
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 805
       },
       "PA2|L\u00d72|O:EMRCRD\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2689
+        "NEW-PKCTCVBX-SNGL-Lx1": 2701
       },
       "PA2|L\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 108680
+        "NEW-PKCTCVBX-SNGL-Lx1": 108739
       },
       "PA2|L\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 25859
+        "NEW-PKCTCVBX-SNGL-Lx1": 25876
       },
       "PA2|L\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 250527
+        "NEW-PKCTCVBX-SNGL-Lx1": 250664
       },
       "PA2|L\u00d72|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7023
+        "NEW-PKCTCVBX-SNGL-Lx1": 7025
       },
       "PA2|L\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 33410
+        "NEW-PKCTCVBX-SNGL-Lx1": 33427
       },
       "PA2|L\u00d72|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 116373
+        "NEW-PKCTCVBX-SNGL-Lx1": 116445
       },
       "PA2|L\u00d72|O:SSWF\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2917
+        "NEW-PKCTCVBX-SNGL-Lx1": 2918
       },
       "PA2|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 629945
+        "PKCTCVBX-TRIO-Lx1": 630499
       },
       "PA2|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 24894
+        "PKCTCVBX-TRIO-Lx1": 24913
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2254
+        "PKCTCVBX-TRIO-Lx1": 2256
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:AP15\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 86
@@ -121746,13 +121747,13 @@
         "PKCTCVBX-TRIO-Lx1": 30
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 3922
+        "PKCTCVBX-TRIO-Lx1": 3925
       },
       "PA2|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 4746
+        "PKCTCVBX-TRIO-Lx1": 4751
       },
       "PA2|L\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4756
+        "PKCTCVBX-TRIO-Lx1": 4759
       },
       "PA2|L\u00d73|O:AP15\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 59
@@ -121761,29 +121762,29 @@
         "PKCTCVBX-TRIO-Lx1": 64
       },
       "PA2|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 15936
+        "PKCTCVBX-TRIO-Lx1": 15944
       },
       "PA2|L\u00d73|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1941
+        "PKCTCVBX-TRIO-Lx1": 1943
       },
       "PA2|O:SSWF\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1207,
-        "PKCTCVBX-SNGL-Jx1": 1584
+        "NEW-PKCTCVBX-SNGL-Lx1": 1209,
+        "PKCTCVBX-SNGL-Jx1": 1588
       },
       "TO1|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 20139
+        "PKCTCVBX-SNGL-Jx1": 20145
       },
       "TO1|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 52271
+        "PKCTCVBX-SNGL-Jx1": 52283
       },
       "TO1|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 28299
+        "NEW-PKCTCVBX-SNGL-Lx1": 28309
       },
       "TO1|L\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 5062
+        "PKCTCVBX-SNGL-Lx1": 5066
       },
       "TO1|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 79239
+        "NEW-PKCTCVBX-SNGL-Lx1": 79259
       },
       "TO1|L\u00d72|O:CLMDNT\u00d72": {
         "PKCTCVBX-SNGL-Lx1": 37
@@ -121814,7 +121815,7 @@
     "warnings": [
       "15 orders had no cost estimate from ShipMonk yet - their cost is $0 until ShipMonk fills it in (re-fetched every run)",
       "29 orders came back with no order_type (counted as D2C); samples: [{'order_number': '112-4673245-5121842', 'store': 'Cattasaurus - Amazon USA', 'status': 'cancelled', 'shipped': False}, {'order_number': '291140', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'fulfilled', 'shipped': False}, {'order_number': '287777', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'fulfilled', 'shipped': False}, {'order_number': '276403', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'cancelled', 'shipped': False}, {'order_number': '284130', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'cancelled', 'shipped': False}]",
-      "8670 orders had no packaging line in the API - their box (8992 boxes) was inferred from the orders that list it (NV3 8518/8700, PA2 152/740)",
+      "8671 orders had no packaging line in the API - their box (8997 boxes) was inferred from the orders that list it (NV3 8519/8701, PA2 152/741)",
       "charges stated in CAD (163.35 CAD this run) converted to USD at 0.73 - set SHIPMONK_FX_TO_USD to the rate on ShipMonk's invoice if it differs"
     ]
   },
@@ -122012,51 +122013,51 @@
   "totals": {
     "last_30d": {
       "cost_missing_orders": 15,
-      "orders": 25323,
-      "orders_onhold": 683,
+      "orders": 25326,
+      "orders_onhold": 685,
       "orders_shipped": 23770,
-      "orders_unshipped": 1553,
+      "orders_unshipped": 1556,
       "packages": 24116,
       "packaging_cost": 334.9,
-      "packaging_orders_est": 5573,
-      "packaging_units": 25118,
-      "packaging_units_est": 5882,
-      "pick_pack_cost": 58711.85,
-      "shipping_cost": 512750.55,
-      "total_cost": 571797.3,
-      "units": 49923
+      "packaging_orders_est": 5574,
+      "packaging_units": 25124,
+      "packaging_units_est": 5887,
+      "pick_pack_cost": 58723.23,
+      "shipping_cost": 512781.26,
+      "total_cost": 571839.39,
+      "units": 49932
     },
     "mtd": {
       "cost_missing_orders": 15,
-      "orders": 19952,
-      "orders_onhold": 683,
+      "orders": 19955,
+      "orders_onhold": 685,
       "orders_shipped": 18401,
-      "orders_unshipped": 1551,
+      "orders_unshipped": 1554,
       "packages": 18678,
       "packaging_cost": 265.0,
-      "packaging_orders_est": 4194,
-      "packaging_units": 19863,
-      "packaging_units_est": 4497,
-      "pick_pack_cost": 46927.35,
-      "shipping_cost": 405666.02,
-      "total_cost": 452858.37,
-      "units": 40068
+      "packaging_orders_est": 4195,
+      "packaging_units": 19869,
+      "packaging_units_est": 4502,
+      "pick_pack_cost": 46938.73,
+      "shipping_cost": 405696.73,
+      "total_cost": 452900.46,
+      "units": 40077
     },
     "today": {
       "cost_missing_orders": 0,
-      "orders": 2,
-      "orders_onhold": 2,
+      "orders": 5,
+      "orders_onhold": 4,
       "orders_shipped": 0,
-      "orders_unshipped": 2,
+      "orders_unshipped": 5,
       "packages": 0,
       "packaging_cost": 0.0,
-      "packaging_orders_est": 1,
-      "packaging_units": 1,
-      "packaging_units_est": 1,
-      "pick_pack_cost": 4.74,
-      "shipping_cost": 25.46,
-      "total_cost": 30.2,
-      "units": 3
+      "packaging_orders_est": 2,
+      "packaging_units": 7,
+      "packaging_units_est": 6,
+      "pick_pack_cost": 16.12,
+      "shipping_cost": 56.17,
+      "total_cost": 72.29,
+      "units": 12
     }
   },
   "window": {
