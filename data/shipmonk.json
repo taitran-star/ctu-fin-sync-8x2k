@@ -1,6 +1,6 @@
 {
   "bom": {
-    "as_of": "2026-12-26T08:12:30Z",
+    "as_of": "2026-12-26T08:42:00Z",
     "bundles": {
       "\bCLMDNT-V1": {
         "\bCLMDNT-V1": 1
@@ -57148,7 +57148,7 @@
       "cost_missing_orders": 17,
       "foreign_cost": {},
       "orders": 647,
-      "orders_onhold": 66,
+      "orders_onhold": 65,
       "orders_shipped": 0,
       "orders_unshipped": 647,
       "packages": 0,
@@ -108952,9 +108952,9 @@
       "units": 285
     }
   },
-  "generated_at": "2026-12-26T08:07:23Z",
+  "generated_at": "2026-12-26T08:37:31Z",
   "inventory": {
-    "as_of": "2026-12-26T08:12:30Z",
+    "as_of": "2026-12-26T08:42:00Z",
     "fields": {
       "allocated": "derived: on_hand - available - quarantined - unavailable (reserved for open orders)",
       "available": "quantity_total_available - units ShipMonk can allocate to new orders (use as 'available to sell')",
@@ -113671,8 +113671,8 @@
       },
       "PKCTCV-JMB-LGR": {
         "active": true,
-        "allocated": 177,
-        "available": 655,
+        "allocated": 178,
+        "available": 654,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -113696,10 +113696,10 @@
             "unavailable": 0
           },
           "NV3": {
-            "allocated": 103,
-            "available": 637,
+            "allocated": 104,
+            "available": 636,
             "backordered": 0,
-            "final": 636,
+            "final": 635,
             "incoming": 1704,
             "on_hand": 740,
             "quarantined": 0,
@@ -113746,7 +113746,7 @@
             "unavailable": 0
           }
         },
-        "final": 654,
+        "final": 653,
         "incoming": 3784,
         "name": "Peekaboo Cat Cave - Jumbo - Light Grey",
         "on_hand": 832,
@@ -114106,8 +114106,8 @@
       },
       "PKCTCV-JMB-SG": {
         "active": true,
-        "allocated": 69,
-        "available": 65,
+        "allocated": 70,
+        "available": 64,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -114131,10 +114131,10 @@
             "unavailable": 0
           },
           "NV3": {
-            "allocated": 22,
-            "available": 56,
+            "allocated": 23,
+            "available": 55,
             "backordered": 0,
-            "final": 56,
+            "final": 55,
             "incoming": 198,
             "on_hand": 78,
             "quarantined": 0,
@@ -114181,7 +114181,7 @@
             "unavailable": 0
           }
         },
-        "final": 64,
+        "final": 63,
         "incoming": 366,
         "name": "Peekaboo, Jumbo, Sage Mist",
         "on_hand": 134,
@@ -118892,8 +118892,8 @@
     },
     "source_endpoint": "POST /v1/integrations/products/search + GET /v1/integrations/products/search/paginate",
     "totals": {
-      "allocated": 3237,
-      "available": 29336,
+      "allocated": 3239,
+      "available": 29334,
       "backordered": 556,
       "by_warehouse": {
         "CA1": {
@@ -118917,10 +118917,10 @@
           "unavailable": 0
         },
         "NV3": {
-          "allocated": 1219,
-          "available": 12207,
+          "allocated": 1221,
+          "available": 12205,
           "backordered": 40,
-          "final": 12157,
+          "final": 12155,
           "incoming": 19727,
           "on_hand": 13430,
           "quarantined": 0,
@@ -118967,7 +118967,7 @@
           "unavailable": 0
         }
       },
-      "final": 28563,
+      "final": 28561,
       "incoming": 38637,
       "on_hand": 32577,
       "quarantined": 6,
@@ -120442,7 +120442,7 @@
         "src": "sync"
       },
       "2026-12-26": {
-        "as_of": "2026-12-26T08:12:30Z",
+        "as_of": "2026-12-26T08:42:00Z",
         "at_dock": {
           "NV3": 3546
         },
@@ -120465,7 +120465,7 @@
           "TO1": 1937
         },
         "packaging_on_hand": 25112,
-        "samples": 1,
+        "samples": 2,
         "src": "sync"
       }
     },
@@ -120498,7 +120498,7 @@
       "orders_counted": 33004,
       "orders_duplicate": 0,
       "orders_fulfilled_outside": 210,
-      "orders_onhold_counted": 498,
+      "orders_onhold_counted": 497,
       "orders_outside_window": 11,
       "orders_seen": 35800,
       "orders_shipped_series_only": 557,
@@ -120550,7 +120550,7 @@
     "inventory": {
       "api_requests": 4,
       "api_retries": 0,
-      "as_of": "2026-12-26T08:12:30Z",
+      "as_of": "2026-12-26T08:42:00Z",
       "bundles": 637,
       "carried_over": false,
       "counts": {
@@ -120564,7 +120564,7 @@
         "products_seen": 138,
         "skus": 113
       },
-      "elapsed_s": 1.4,
+      "elapsed_s": 1.2,
       "error": null,
       "fetched": true,
       "incoming": {
@@ -120687,19 +120687,19 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1194
       },
       "*|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1379487
+        "PKCTCVBX-SNGL-Jx1": 1380074
       },
       "*|J\u00d71|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 25075
+        "PKCTCVBX-SNGL-Jx1": 25086
       },
       "*|J\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3521
+        "PKCTCVBX-SNGL-Jx1": 3522
       },
       "*|J\u00d71|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4526
       },
       "*|J\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5857
+        "PKCTCVBX-SNGL-Jx1": 5858
       },
       "*|J\u00d71|O:AP03\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1194
@@ -120711,46 +120711,46 @@
         "PKCTCVBX-SNGL-Jx1": 1246
       },
       "*|J\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 8141
+        "PKCTCVBX-SNGL-Jx1": 8144
       },
       "*|J\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2723
+        "PKCTCVBX-SNGL-Jx1": 2724
       },
       "*|J\u00d71|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 89
       },
       "*|J\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 6886
+        "PKCTCVBX-SNGL-Jx1": 6890
       },
       "*|J\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 86
       },
       "*|J\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9866
+        "PKCTCVBX-SNGL-Jx1": 9871
       },
       "*|J\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1703
       },
       "*|J\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4751
+        "PKCTCVBX-SNGL-Jx1": 4755
       },
       "*|J\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1353
       },
       "*|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 9872409
+        "PKCTCVBX-SNGL-Jx1": 9878460
       },
       "*|J\u00d72|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 484721
+        "PKCTCVBX-SNGL-Jx1": 485004
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 42692
+        "PKCTCVBX-SNGL-Jx1": 42716
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 50986
+        "PKCTCVBX-SNGL-Jx1": 51021
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 34254
+        "PKCTCVBX-SNGL-Jx1": 34269
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1561
@@ -120762,28 +120762,28 @@
         "PKCTCVBX-SNGL-Jx1": 3430
       },
       "*|J\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 990
+        "PKCTCVBX-SNGL-Jx1": 991
       },
       "*|J\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 52303
+        "PKCTCVBX-SNGL-Jx1": 52331
       },
       "*|J\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2338
+        "PKCTCVBX-SNGL-Jx1": 2341
       },
       "*|J\u00d72|O:AP03\u00d71|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 631
       },
       "*|J\u00d72|O:AP03\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 72679
+        "PKCTCVBX-SNGL-Jx1": 72722
       },
       "*|J\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7688
+        "PKCTCVBX-SNGL-Jx1": 7693
       },
       "*|J\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4245
+        "PKCTCVBX-SNGL-Jx1": 4247
       },
       "*|J\u00d72|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 21297
+        "PKCTCVBX-SNGL-Jx1": 21307
       },
       "*|J\u00d72|O:AP03\u00d73|O:AP14\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 1338
@@ -120792,13 +120792,13 @@
         "PKCTCVBX-SNGL-Jx1": 1644
       },
       "*|J\u00d72|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 110685
+        "PKCTCVBX-SNGL-Jx1": 110743
       },
       "*|J\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16696
+        "PKCTCVBX-SNGL-Jx1": 16704
       },
       "*|J\u00d72|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 6378
+        "PKCTCVBX-SNGL-Jx1": 6382
       },
       "*|J\u00d72|O:AP14\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 11
@@ -120813,13 +120813,13 @@
         "PKCTCVBX-SNGL-Jx1": 170
       },
       "*|J\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 52392
+        "PKCTCVBX-SNGL-Jx1": 52420
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1179
+        "PKCTCVBX-SNGL-Jx1": 1180
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 17270
+        "PKCTCVBX-SNGL-Jx1": 17279
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 82
@@ -120828,22 +120828,22 @@
         "PKCTCVBX-SNGL-Jx1": 59
       },
       "*|J\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 134117
+        "PKCTCVBX-SNGL-Jx1": 134190
       },
       "*|J\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 11143
+        "PKCTCVBX-SNGL-Jx1": 11147
       },
       "*|J\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 60632
+        "PKCTCVBX-SNGL-Jx1": 60666
       },
       "*|J\u00d72|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 441
       },
       "*|J\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 286921
+        "PKCTCVBX-SNGL-Jx1": 287118
       },
       "*|J\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 19561
+        "PKCTCVBX-SNGL-Jx1": 19574
       },
       "*|J\u00d73|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 78
@@ -120861,25 +120861,25 @@
         "PKCTCVBX-SNGL-Jx1": 1161
       },
       "*|J\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 2371
+        "PKCTCVBX-SNGL-Jx1": 2373
       },
       "*|J\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10625
+        "PKCTCVBX-SNGL-Jx1": 10626
       },
       "*|J\u00d73|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4123
       },
       "*|J\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 11101
+        "PKCTCVBX-SNGL-Jx1": 11110
       },
       "*|J\u00d73|O:FCNT01\u00d72|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 64
       },
       "*|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3470506
+        "NEW-PKCTCVBX-SNGL-Lx1": 3472468
       },
       "*|L\u00d71|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 54942
+        "NEW-PKCTCVBX-SNGL-Lx1": 54958
       },
       "*|L\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 341
@@ -120909,7 +120909,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 98
       },
       "*|L\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 14021
+        "NEW-PKCTCVBX-SNGL-Lx1": 14022
       },
       "*|L\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 471
@@ -120919,53 +120919,53 @@
       },
       "*|L\u00d71|O:CLMDNT\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2367,
-        "PKCTCVBX-SNGL-Lx1": 1130378
+        "PKCTCVBX-SNGL-Lx1": 1131112
       },
       "*|L\u00d71|O:CLMDNT\u00d71|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 5884
       },
       "*|L\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 8459
+        "NEW-PKCTCVBX-SNGL-Lx1": 8462
       },
       "*|L\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 22108
+        "NEW-PKCTCVBX-SNGL-Lx1": 22112
       },
       "*|L\u00d71|O:PT07C\u00d73": {
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "*|L\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13647
+        "NEW-PKCTCVBX-SNGL-Lx1": 13648
       },
       "*|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 16148620
+        "NEW-PKCTCVBX-SNGL-Lx1": 16159113
       },
       "*|L\u00d72|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 703291
+        "NEW-PKCTCVBX-SNGL-Lx1": 703717
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 45099
+        "NEW-PKCTCVBX-SNGL-Lx1": 45134
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 62984
+        "NEW-PKCTCVBX-SNGL-Lx1": 63028
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 71828
+        "NEW-PKCTCVBX-SNGL-Lx1": 71862
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2915
+        "NEW-PKCTCVBX-SNGL-Lx1": 2917
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 20
       },
       "*|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1182,
-        "PKCTCVBX-SNGL-Lx1": 50404
+        "NEW-PKCTCVBX-SNGL-Lx1": 1183,
+        "PKCTCVBX-SNGL-Lx1": 50438
       },
       "*|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 17516
+        "PKCTCVBX-SNGL-Lx1": 17521
       },
       "*|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 14345
+        "NEW-PKCTCVBX-SNGL-Lx1": 14355
       },
       "*|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 3067
@@ -120974,55 +120974,55 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 78
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 148261
+        "NEW-PKCTCVBX-SNGL-Lx1": 148344
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13334
+        "NEW-PKCTCVBX-SNGL-Lx1": 13341
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4983
+        "NEW-PKCTCVBX-SNGL-Lx1": 4989
       },
       "*|L\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26313
+        "NEW-PKCTCVBX-SNGL-Lx1": 26327
       },
       "*|L\u00d72|O:AP03\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 110915
+        "NEW-PKCTCVBX-SNGL-Lx1": 110983
       },
       "*|L\u00d72|O:AP03\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2847
+        "NEW-PKCTCVBX-SNGL-Lx1": 2849
       },
       "*|L\u00d72|O:AP03\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 6277
+        "PKCTCVBX-SNGL-Lx1": 6280
       },
       "*|L\u00d72|O:AP03\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5175
+        "NEW-PKCTCVBX-SNGL-Lx1": 5176
       },
       "*|L\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26788
+        "NEW-PKCTCVBX-SNGL-Lx1": 26798
       },
       "*|L\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 10059
+        "NEW-PKCTCVBX-SNGL-Lx1": 10068
       },
       "*|L\u00d72|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 9156
+        "NEW-PKCTCVBX-SNGL-Lx1": 9159
       },
       "*|L\u00d72|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 140846
+        "NEW-PKCTCVBX-SNGL-Lx1": 140921
       },
       "*|L\u00d72|O:AP14\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 69
       },
       "*|L\u00d72|O:AP14\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 15748
+        "PKCTCVBX-SNGL-Lx1": 15755
       },
       "*|L\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 39912
+        "NEW-PKCTCVBX-SNGL-Lx1": 39930
       },
       "*|L\u00d72|O:AP14\u00d71|O:PT07C\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4870
+        "NEW-PKCTCVBX-SNGL-Lx1": 4871
       },
       "*|L\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5203
+        "NEW-PKCTCVBX-SNGL-Lx1": 5205
       },
       "*|L\u00d72|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2510
@@ -121037,60 +121037,60 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "*|L\u00d72|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3156,
-        "PKCTCVBX-SNGL-Lx1": 842323
+        "NEW-PKCTCVBX-SNGL-Lx1": 3157,
+        "PKCTCVBX-SNGL-Lx1": 842894
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 12234
+        "PKCTCVBX-SNGL-Lx1": 12242
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 294,
-        "PKCTCVBX-SNGL-Lx1": 17618
+        "PKCTCVBX-SNGL-Lx1": 17627
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 5399
+        "PKCTCVBX-SNGL-Lx1": 5402
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 805
       },
       "*|L\u00d72|O:EMRCRD\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 6686
+        "NEW-PKCTCVBX-SNGL-Lx1": 6700
       },
       "*|L\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 114282
+        "NEW-PKCTCVBX-SNGL-Lx1": 114343
       },
       "*|L\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1271
+        "NEW-PKCTCVBX-SNGL-Lx1": 1273
       },
       "*|L\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26967
+        "NEW-PKCTCVBX-SNGL-Lx1": 26983
       },
       "*|L\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 259174
+        "NEW-PKCTCVBX-SNGL-Lx1": 259310
       },
       "*|L\u00d72|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7135
+        "NEW-PKCTCVBX-SNGL-Lx1": 7137
       },
       "*|L\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 34356
+        "NEW-PKCTCVBX-SNGL-Lx1": 34372
       },
       "*|L\u00d72|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 120897
+        "NEW-PKCTCVBX-SNGL-Lx1": 120969
       },
       "*|L\u00d72|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2954
       },
       "*|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 989259
+        "PKCTCVBX-TRIO-Lx1": 990072
       },
       "*|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 35256
+        "PKCTCVBX-TRIO-Lx1": 35284
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 341
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 5696
+        "PKCTCVBX-TRIO-Lx1": 5698
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP15\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 86
@@ -121108,28 +121108,28 @@
         "PKCTCVBX-TRIO-Lx1": 41
       },
       "*|L\u00d73|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4090
+        "PKCTCVBX-TRIO-Lx1": 4093
       },
       "*|L\u00d73|O:AP03\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1507
       },
       "*|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 8226
+        "PKCTCVBX-TRIO-Lx1": 8233
       },
       "*|L\u00d73|O:AP03\u00d72|O:AP14\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-TRIO-Lx1": 970
       },
       "*|L\u00d73|O:AP03\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1601
+        "PKCTCVBX-TRIO-Lx1": 1602
       },
       "*|L\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 8414
+        "PKCTCVBX-TRIO-Lx1": 8420
       },
       "*|L\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 6574
+        "PKCTCVBX-TRIO-Lx1": 6577
       },
       "*|L\u00d73|O:AP14\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1885
+        "PKCTCVBX-TRIO-Lx1": 1886
       },
       "*|L\u00d73|O:AP15\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 237
@@ -121138,26 +121138,26 @@
         "PKCTCVBX-TRIO-Lx1": 223
       },
       "*|L\u00d73|O:CLMDNT\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 11905
+        "PKCTCVBX-TRIO-Lx1": 11914
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1883
+        "PKCTCVBX-TRIO-Lx1": 1884
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:PT07C\u00d72|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 55
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 21063
+        "PKCTCVBX-TRIO-Lx1": 21073
       },
       "*|L\u00d73|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4730
+        "PKCTCVBX-TRIO-Lx1": 4734
       },
       "*|L\u00d73|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2072
+        "PKCTCVBX-TRIO-Lx1": 2074
       },
       "*|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1275,
-        "PKCTCVBX-SNGL-Jx1": 1786
+        "PKCTCVBX-SNGL-Jx1": 1789
       },
       "NV3|J\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 6767
@@ -121271,7 +121271,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 86
       },
       "NV3|L\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 245953
+        "PKCTCVBX-SNGL-Lx1": 246156
       },
       "NV3|L\u00d71|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 559
@@ -121292,7 +121292,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1002
       },
       "NV3|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 4863
+        "PKCTCVBX-SNGL-Lx1": 4872
       },
       "NV3|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 98
@@ -121325,7 +121325,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 78
       },
       "NV3|L\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 133783
+        "PKCTCVBX-SNGL-Lx1": 133905
       },
       "NV3|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Lx1": 30
@@ -121349,10 +121349,10 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 492
       },
       "NV3|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 326309
+        "PKCTCVBX-TRIO-Lx1": 326566
       },
       "NV3|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 9298
+        "PKCTCVBX-TRIO-Lx1": 9307
       },
       "NV3|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 341
@@ -121373,7 +121373,7 @@
         "PKCTCVBX-TRIO-Lx1": 1507
       },
       "NV3|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 3200
+        "PKCTCVBX-TRIO-Lx1": 3202
       },
       "NV3|L\u00d73|O:AP03\u00d72|O:AP14\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-TRIO-Lx1": 970
@@ -121382,7 +121382,7 @@
         "PKCTCVBX-TRIO-Lx1": 995
       },
       "NV3|L\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 4343
+        "PKCTCVBX-TRIO-Lx1": 4345
       },
       "NV3|L\u00d73|O:AP14\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1650
@@ -121400,13 +121400,13 @@
         "PKCTCVBX-TRIO-Lx1": 55
       },
       "NV3|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4679
+        "PKCTCVBX-TRIO-Lx1": 4681
       },
       "NV3|L\u00d73|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4682
+        "PKCTCVBX-TRIO-Lx1": 4684
       },
       "NV3|L\u00d73|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 31
+        "PKCTCVBX-TRIO-Lx1": 32
       },
       "PA2|B\u00d71|L\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 2083
@@ -121442,19 +121442,19 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1194
       },
       "PA2|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1352245
+        "PKCTCVBX-SNGL-Jx1": 1352826
       },
       "PA2|J\u00d71|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 24572
+        "PKCTCVBX-SNGL-Jx1": 24583
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3521
+        "PKCTCVBX-SNGL-Jx1": 3522
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4526
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5807
+        "PKCTCVBX-SNGL-Jx1": 5808
       },
       "PA2|J\u00d71|O:AP03\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1194
@@ -121466,43 +121466,43 @@
         "PKCTCVBX-SNGL-Jx1": 1246
       },
       "PA2|J\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 8055
+        "PKCTCVBX-SNGL-Jx1": 8058
       },
       "PA2|J\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2723
+        "PKCTCVBX-SNGL-Jx1": 2724
       },
       "PA2|J\u00d71|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 17
       },
       "PA2|J\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 6836
+        "PKCTCVBX-SNGL-Jx1": 6840
       },
       "PA2|J\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9865
+        "PKCTCVBX-SNGL-Jx1": 9870
       },
       "PA2|J\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1703
       },
       "PA2|J\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4410
+        "PKCTCVBX-SNGL-Jx1": 4414
       },
       "PA2|J\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1353
       },
       "PA2|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 9796629
+        "PKCTCVBX-SNGL-Jx1": 9802668
       },
       "PA2|J\u00d72|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 483703
+        "PKCTCVBX-SNGL-Jx1": 483986
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 42610
+        "PKCTCVBX-SNGL-Jx1": 42634
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 50294
+        "PKCTCVBX-SNGL-Jx1": 50329
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 33913
+        "PKCTCVBX-SNGL-Jx1": 33928
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1561
@@ -121514,28 +121514,28 @@
         "PKCTCVBX-SNGL-Jx1": 3430
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 990
+        "PKCTCVBX-SNGL-Jx1": 991
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 51978
+        "PKCTCVBX-SNGL-Jx1": 52006
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2338
+        "PKCTCVBX-SNGL-Jx1": 2341
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 631
       },
       "PA2|J\u00d72|O:AP03\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 72629
+        "PKCTCVBX-SNGL-Jx1": 72672
       },
       "PA2|J\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7688
+        "PKCTCVBX-SNGL-Jx1": 7693
       },
       "PA2|J\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4186
+        "PKCTCVBX-SNGL-Jx1": 4188
       },
       "PA2|J\u00d72|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 21125
+        "PKCTCVBX-SNGL-Jx1": 21135
       },
       "PA2|J\u00d72|O:AP03\u00d73|O:AP14\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 1338
@@ -121544,13 +121544,13 @@
         "PKCTCVBX-SNGL-Jx1": 1644
       },
       "PA2|J\u00d72|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 110539
+        "PKCTCVBX-SNGL-Jx1": 110597
       },
       "PA2|J\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16696
+        "PKCTCVBX-SNGL-Jx1": 16704
       },
       "PA2|J\u00d72|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 6378
+        "PKCTCVBX-SNGL-Jx1": 6382
       },
       "PA2|J\u00d72|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 964
@@ -121562,31 +121562,31 @@
         "PKCTCVBX-SNGL-Jx1": 170
       },
       "PA2|J\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 52120
+        "PKCTCVBX-SNGL-Jx1": 52148
       },
       "PA2|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 17028
+        "PKCTCVBX-SNGL-Jx1": 17037
       },
       "PA2|J\u00d72|O:FCNT01\u00d72|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 59
       },
       "PA2|J\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 133752
+        "PKCTCVBX-SNGL-Jx1": 133825
       },
       "PA2|J\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 11142
+        "PKCTCVBX-SNGL-Jx1": 11146
       },
       "PA2|J\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 60632
+        "PKCTCVBX-SNGL-Jx1": 60666
       },
       "PA2|J\u00d72|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 441
       },
       "PA2|J\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 286285
+        "PKCTCVBX-SNGL-Jx1": 286482
       },
       "PA2|J\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 19561
+        "PKCTCVBX-SNGL-Jx1": 19574
       },
       "PA2|J\u00d73|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 78
@@ -121604,22 +121604,22 @@
         "PKCTCVBX-SNGL-Jx1": 1055
       },
       "PA2|J\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 2371
+        "PKCTCVBX-SNGL-Jx1": 2373
       },
       "PA2|J\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10625
+        "PKCTCVBX-SNGL-Jx1": 10626
       },
       "PA2|J\u00d73|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4134
       },
       "PA2|J\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10477
+        "PKCTCVBX-SNGL-Jx1": 10486
       },
       "PA2|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3418357
+        "NEW-PKCTCVBX-SNGL-Lx1": 3420309
       },
       "PA2|L\u00d71|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 54192
+        "NEW-PKCTCVBX-SNGL-Lx1": 54208
       },
       "PA2|L\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 341
@@ -121646,7 +121646,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 4477
       },
       "PA2|L\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13805
+        "NEW-PKCTCVBX-SNGL-Lx1": 13806
       },
       "PA2|L\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 471
@@ -121656,104 +121656,104 @@
       },
       "PA2|L\u00d71|O:CLMDNT\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2367,
-        "PKCTCVBX-SNGL-Lx1": 879139
+        "PKCTCVBX-SNGL-Lx1": 879666
       },
       "PA2|L\u00d71|O:CLMDNT\u00d71|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 5884
       },
       "PA2|L\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7900
+        "NEW-PKCTCVBX-SNGL-Lx1": 7903
       },
       "PA2|L\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 21938
+        "NEW-PKCTCVBX-SNGL-Lx1": 21942
       },
       "PA2|L\u00d71|O:PT07C\u00d73": {
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "PA2|L\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13502
+        "NEW-PKCTCVBX-SNGL-Lx1": 13503
       },
       "PA2|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 16014721
+        "NEW-PKCTCVBX-SNGL-Lx1": 16025194
       },
       "PA2|L\u00d72|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 700985
+        "NEW-PKCTCVBX-SNGL-Lx1": 701411
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 45099
+        "NEW-PKCTCVBX-SNGL-Lx1": 45134
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 61982
+        "NEW-PKCTCVBX-SNGL-Lx1": 62026
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 71828
+        "NEW-PKCTCVBX-SNGL-Lx1": 71862
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2915
+        "NEW-PKCTCVBX-SNGL-Lx1": 2917
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 20
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1182,
-        "PKCTCVBX-SNGL-Lx1": 45541
+        "NEW-PKCTCVBX-SNGL-Lx1": 1183,
+        "PKCTCVBX-SNGL-Lx1": 45566
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 15859
+        "PKCTCVBX-SNGL-Lx1": 15863
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 14247
+        "NEW-PKCTCVBX-SNGL-Lx1": 14257
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 3067
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 147473
+        "NEW-PKCTCVBX-SNGL-Lx1": 147556
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13334
+        "NEW-PKCTCVBX-SNGL-Lx1": 13341
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4983
+        "NEW-PKCTCVBX-SNGL-Lx1": 4989
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26199
+        "NEW-PKCTCVBX-SNGL-Lx1": 26213
       },
       "PA2|L\u00d72|O:AP03\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 110497
+        "NEW-PKCTCVBX-SNGL-Lx1": 110565
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2847
+        "NEW-PKCTCVBX-SNGL-Lx1": 2849
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 4902
+        "PKCTCVBX-SNGL-Lx1": 4904
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5175
+        "NEW-PKCTCVBX-SNGL-Lx1": 5176
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26788
+        "NEW-PKCTCVBX-SNGL-Lx1": 26798
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 225
+        "NEW-PKCTCVBX-SNGL-Lx1": 234
       },
       "PA2|L\u00d72|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 9156
+        "NEW-PKCTCVBX-SNGL-Lx1": 9159
       },
       "PA2|L\u00d72|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 139939
+        "NEW-PKCTCVBX-SNGL-Lx1": 140014
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 14373
+        "PKCTCVBX-SNGL-Lx1": 14378
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 39912
+        "NEW-PKCTCVBX-SNGL-Lx1": 39930
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:PT07C\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4870
+        "NEW-PKCTCVBX-SNGL-Lx1": 4871
       },
       "PA2|L\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5203
+        "NEW-PKCTCVBX-SNGL-Lx1": 5205
       },
       "PA2|L\u00d72|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1355
@@ -121768,51 +121768,51 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3156,
-        "PKCTCVBX-SNGL-Lx1": 708503
+        "NEW-PKCTCVBX-SNGL-Lx1": 3157,
+        "PKCTCVBX-SNGL-Lx1": 708952
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 13805
+        "PKCTCVBX-SNGL-Lx1": 13812
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 294,
-        "PKCTCVBX-SNGL-Lx1": 13353
+        "PKCTCVBX-SNGL-Lx1": 13359
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 805
       },
       "PA2|L\u00d72|O:EMRCRD\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3435
+        "NEW-PKCTCVBX-SNGL-Lx1": 3449
       },
       "PA2|L\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 112057
+        "NEW-PKCTCVBX-SNGL-Lx1": 112118
       },
       "PA2|L\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26810
+        "NEW-PKCTCVBX-SNGL-Lx1": 26826
       },
       "PA2|L\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 258268
+        "NEW-PKCTCVBX-SNGL-Lx1": 258404
       },
       "PA2|L\u00d72|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7135
+        "NEW-PKCTCVBX-SNGL-Lx1": 7137
       },
       "PA2|L\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 34356
+        "NEW-PKCTCVBX-SNGL-Lx1": 34372
       },
       "PA2|L\u00d72|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 120405
+        "NEW-PKCTCVBX-SNGL-Lx1": 120477
       },
       "PA2|L\u00d72|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2951
       },
       "PA2|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 661475
+        "PKCTCVBX-TRIO-Lx1": 662030
       },
       "PA2|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 25958
+        "PKCTCVBX-TRIO-Lx1": 25977
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2366
+        "PKCTCVBX-TRIO-Lx1": 2368
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:AP15\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 86
@@ -121821,13 +121821,13 @@
         "PKCTCVBX-TRIO-Lx1": 30
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4090
+        "PKCTCVBX-TRIO-Lx1": 4093
       },
       "PA2|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 5026
+        "PKCTCVBX-TRIO-Lx1": 5031
       },
       "PA2|L\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4924
+        "PKCTCVBX-TRIO-Lx1": 4927
       },
       "PA2|L\u00d73|O:AP15\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 59
@@ -121836,29 +121836,29 @@
         "PKCTCVBX-TRIO-Lx1": 64
       },
       "PA2|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 16384
+        "PKCTCVBX-TRIO-Lx1": 16392
       },
       "PA2|L\u00d73|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2041
+        "PKCTCVBX-TRIO-Lx1": 2042
       },
       "PA2|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1275,
-        "PKCTCVBX-SNGL-Jx1": 1786
+        "PKCTCVBX-SNGL-Jx1": 1789
       },
       "TO1|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 20475
+        "PKCTCVBX-SNGL-Jx1": 20481
       },
       "TO1|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 52943
+        "PKCTCVBX-SNGL-Jx1": 52955
       },
       "TO1|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 28859
+        "NEW-PKCTCVBX-SNGL-Lx1": 28869
       },
       "TO1|L\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 5286
+        "PKCTCVBX-SNGL-Lx1": 5290
       },
       "TO1|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 80359
+        "NEW-PKCTCVBX-SNGL-Lx1": 80379
       },
       "TO1|L\u00d72|O:CLMDNT\u00d72": {
         "PKCTCVBX-SNGL-Lx1": 37
@@ -122093,7 +122093,7 @@
     "last_30d": {
       "cost_missing_orders": 20,
       "orders": 25311,
-      "orders_onhold": 498,
+      "orders_onhold": 497,
       "orders_shipped": 23086,
       "orders_unshipped": 2225,
       "packages": 23545,
@@ -122109,7 +122109,7 @@
     "mtd": {
       "cost_missing_orders": 20,
       "orders": 20624,
-      "orders_onhold": 498,
+      "orders_onhold": 497,
       "orders_shipped": 18401,
       "orders_unshipped": 2223,
       "packages": 18799,
