@@ -1,6 +1,6 @@
 {
   "bom": {
-    "as_of": "2026-12-26T15:15:08Z",
+    "as_of": "2026-12-26T15:44:01Z",
     "bundles": {
       "\bCLMDNT-V1": {
         "\bCLMDNT-V1": 1
@@ -55961,7 +55961,7 @@
       "cost_missing_orders": 0,
       "foreign_cost": {},
       "orders": 1081,
-      "orders_onhold": 1,
+      "orders_onhold": 2,
       "orders_shipped": 1079,
       "orders_unshipped": 2,
       "packages": 1122,
@@ -56733,24 +56733,24 @@
     "2026-12-21": {
       "by_carrier": {
         "DHL eCommerce": {
-          "orders": 2,
-          "shipping_cost": 25.17
+          "orders": 3,
+          "shipping_cost": 35.01
         },
         "FedEx": {
           "orders": 66,
           "shipping_cost": 1457.49
         },
         "OnTrac": {
-          "orders": 339,
-          "shipping_cost": 7034.87
+          "orders": 340,
+          "shipping_cost": 7043.79
         },
         "ShipMonk": {
-          "orders": 100,
-          "shipping_cost": 2289.86
+          "orders": 97,
+          "shipping_cost": 2241.26
         },
         "UPS": {
-          "orders": 164,
-          "shipping_cost": 3331.69
+          "orders": 165,
+          "shipping_cost": 3361.53
         }
       },
       "by_store": {
@@ -56801,9 +56801,9 @@
       "foreign_cost": {},
       "orders": 671,
       "orders_onhold": 20,
-      "orders_shipped": 571,
-      "orders_unshipped": 100,
-      "packages": 590,
+      "orders_shipped": 574,
+      "orders_unshipped": 97,
+      "packages": 591,
       "packaging_cost": 0.6,
       "packaging_items": {
         "NEW-PKCTCVBX-SNGL-L": 395,
@@ -56822,8 +56822,8 @@
     "2026-12-22": {
       "by_carrier": {
         "DHL eCommerce": {
-          "orders": 1,
-          "shipping_cost": 17.14
+          "orders": 4,
+          "shipping_cost": 45.45
         },
         "FedEx": {
           "orders": 55,
@@ -56834,8 +56834,8 @@
           "shipping_cost": 5516.96
         },
         "ShipMonk": {
-          "orders": 81,
-          "shipping_cost": 1656.38
+          "orders": 78,
+          "shipping_cost": 1628.07
         },
         "UPS": {
           "orders": 124,
@@ -56894,8 +56894,8 @@
       "foreign_cost": {},
       "orders": 538,
       "orders_onhold": 35,
-      "orders_shipped": 454,
-      "orders_unshipped": 84,
+      "orders_shipped": 457,
+      "orders_unshipped": 81,
       "packages": 465,
       "packaging_cost": 0.5,
       "packaging_items": {
@@ -56914,21 +56914,25 @@
     },
     "2026-12-23": {
       "by_carrier": {
+        "DHL eCommerce": {
+          "orders": 1,
+          "shipping_cost": 8.94
+        },
         "FedEx": {
-          "orders": 24,
-          "shipping_cost": 538.45
+          "orders": 26,
+          "shipping_cost": 583.7
         },
         "OnTrac": {
-          "orders": 128,
-          "shipping_cost": 2566.19
+          "orders": 146,
+          "shipping_cost": 2929.58
         },
         "ShipMonk": {
-          "orders": 315,
-          "shipping_cost": 5929.73
+          "orders": 286,
+          "shipping_cost": 5354.59
         },
         "UPS": {
-          "orders": 63,
-          "shipping_cost": 1333.89
+          "orders": 71,
+          "shipping_cost": 1491.45
         },
         "USPS": {
           "orders": 1,
@@ -56958,20 +56962,20 @@
         },
         "Cattasaurus - shoproxstore - Shopify": {
           "orders": 513,
-          "packaging_cost": 0.5,
-          "pick_pack_cost": 1535.24,
+          "packaging_cost": 1.1,
+          "pick_pack_cost": 1512.72,
           "shipping_cost": 10021.45,
-          "total_cost": 11557.19,
+          "total_cost": 11535.27,
           "units": 1136
         }
       },
       "by_type": {
         "direct_to_consumer": {
           "orders": 532,
-          "packaging_cost": 0.5,
-          "pick_pack_cost": 1574.22,
+          "packaging_cost": 1.1,
+          "pick_pack_cost": 1551.7,
           "shipping_cost": 10388.33,
-          "total_cost": 11963.05,
+          "total_cost": 11941.13,
           "units": 1155
         }
       },
@@ -56979,10 +56983,10 @@
       "foreign_cost": {},
       "orders": 532,
       "orders_onhold": 78,
-      "orders_shipped": 216,
-      "orders_unshipped": 316,
-      "packages": 304,
-      "packaging_cost": 0.5,
+      "orders_shipped": 245,
+      "orders_unshipped": 287,
+      "packages": 332,
+      "packaging_cost": 1.1,
       "packaging_items": {
         "NEW-PKCTCVBX-SNGL-L": 326,
         "PKCTCVBX-SNGL-J": 213,
@@ -56992,9 +56996,9 @@
       "packaging_orders_est": 122,
       "packaging_units": 586,
       "packaging_units_est": 182,
-      "pick_pack_cost": 1574.22,
+      "pick_pack_cost": 1551.7,
       "shipping_cost": 10388.33,
-      "total_cost": 11963.05,
+      "total_cost": 11941.13,
       "units": 1155
     },
     "2026-12-24": {
@@ -57008,16 +57012,16 @@
           "shipping_cost": 199.12
         },
         "OnTrac": {
-          "orders": 26,
-          "shipping_cost": 478.86
+          "orders": 32,
+          "shipping_cost": 599.55
         },
         "ShipMonk": {
-          "orders": 618,
-          "shipping_cost": 12111.91
+          "orders": 610,
+          "shipping_cost": 11953.88
         },
         "UPS": {
-          "orders": 21,
-          "shipping_cost": 408.79
+          "orders": 23,
+          "shipping_cost": 446.13
         },
         "USPS": {
           "orders": 1,
@@ -57056,9 +57060,9 @@
         "Cattasaurus - shoproxstore - Shopify": {
           "orders": 633,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 2152.38,
+          "pick_pack_cost": 2146.12,
           "shipping_cost": 12312.29,
-          "total_cost": 14464.67,
+          "total_cost": 14458.41,
           "units": 1363
         }
       },
@@ -57066,9 +57070,9 @@
         "direct_to_consumer": {
           "orders": 684,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 2255.62,
+          "pick_pack_cost": 2249.36,
           "shipping_cost": 13293.31,
-          "total_cost": 15548.93,
+          "total_cost": 15542.67,
           "units": 1415
         }
       },
@@ -57076,9 +57080,9 @@
       "foreign_cost": {},
       "orders": 684,
       "orders_onhold": 74,
-      "orders_shipped": 61,
-      "orders_unshipped": 623,
-      "packages": 162,
+      "orders_shipped": 69,
+      "orders_unshipped": 615,
+      "packages": 171,
       "packaging_cost": 0.0,
       "packaging_items": {
         "NEW-PKCTCVBX-SNGL-L": 383,
@@ -57089,9 +57093,9 @@
       "packaging_orders_est": 193,
       "packaging_units": 732,
       "packaging_units_est": 253,
-      "pick_pack_cost": 2255.62,
+      "pick_pack_cost": 2249.36,
       "shipping_cost": 13293.31,
-      "total_cost": 15548.93,
+      "total_cost": 15542.67,
       "units": 1415
     },
     "2026-12-25": {
@@ -57186,11 +57190,11 @@
     "2026-12-26": {
       "by_carrier": {
         "ShipMonk": {
-          "orders": 107,
-          "shipping_cost": 2316.84
+          "orders": 120,
+          "shipping_cost": 2580.63
         },
         "unknown": {
-          "orders": 9,
+          "orders": 10,
           "shipping_cost": 0.0
         }
       },
@@ -57220,45 +57224,45 @@
           "units": 2
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 109,
+          "orders": 123,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 346.72,
-          "shipping_cost": 2173.7,
-          "total_cost": 2520.42,
-          "units": 249
+          "pick_pack_cost": 389.38,
+          "shipping_cost": 2437.49,
+          "total_cost": 2826.87,
+          "units": 282
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 116,
+          "orders": 130,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 359.7,
-          "shipping_cost": 2316.84,
-          "total_cost": 2676.54,
-          "units": 256
+          "pick_pack_cost": 402.36,
+          "shipping_cost": 2580.63,
+          "total_cost": 2982.99,
+          "units": 289
         }
       },
-      "cost_missing_orders": 8,
+      "cost_missing_orders": 9,
       "foreign_cost": {},
-      "orders": 116,
-      "orders_onhold": 37,
+      "orders": 130,
+      "orders_onhold": 39,
       "orders_shipped": 0,
-      "orders_unshipped": 116,
+      "orders_unshipped": 130,
       "packages": 0,
       "packaging_cost": 0.0,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 72,
-        "PKCTCVBX-SNGL-J": 45,
-        "PKCTCVBX-SNGL-L": 4,
-        "PKCTCVBX-TRIO-L": 6
+        "NEW-PKCTCVBX-SNGL-L": 84,
+        "PKCTCVBX-SNGL-J": 46,
+        "PKCTCVBX-SNGL-L": 5,
+        "PKCTCVBX-TRIO-L": 7
       },
-      "packaging_orders_est": 59,
-      "packaging_units": 127,
-      "packaging_units_est": 76,
-      "pick_pack_cost": 359.7,
-      "shipping_cost": 2316.84,
-      "total_cost": 2676.54,
-      "units": 256
+      "packaging_orders_est": 63,
+      "packaging_units": 142,
+      "packaging_units_est": 81,
+      "pick_pack_cost": 402.36,
+      "shipping_cost": 2580.63,
+      "total_cost": 2982.99,
+      "units": 289
     }
   },
   "daily_shipped": {
@@ -104991,16 +104995,16 @@
           "shipping_cost": 41.34
         },
         "OnTrac": {
-          "orders": 27,
-          "shipping_cost": 487.01
+          "orders": 31,
+          "shipping_cost": 565.74
         },
         "UPS": {
-          "orders": 12,
-          "shipping_cost": 274.84
+          "orders": 18,
+          "shipping_cost": 388.06
         },
         "gofoexpress": {
-          "orders": 6,
-          "shipping_cost": 72.45
+          "orders": 7,
+          "shipping_cost": 87.7
         }
       },
       "by_store": {
@@ -105013,52 +105017,60 @@
           "units": 6
         },
         "Cattasaurus - Manual Store": {
+          "orders": 3,
+          "packaging_cost": 0.0,
+          "pick_pack_cost": 5.7,
+          "shipping_cost": 56.29,
+          "total_cost": 61.99,
+          "units": 3
+        },
+        "Cattasaurus - Walmart": {
           "orders": 2,
           "packaging_cost": 0.0,
           "pick_pack_cost": 3.8,
-          "shipping_cost": 36.75,
-          "total_cost": 40.55,
+          "shipping_cost": 38.71,
+          "total_cost": 42.51,
           "units": 2
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 40,
+          "orders": 48,
           "packaging_cost": 0.3,
-          "pick_pack_cost": 89.76,
-          "shipping_cost": 686.88,
-          "total_cost": 776.94,
-          "units": 80
+          "pick_pack_cost": 107.52,
+          "shipping_cost": 835.83,
+          "total_cost": 943.65,
+          "units": 98
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 48,
+          "orders": 59,
           "packaging_cost": 0.3,
-          "pick_pack_cost": 108.46,
-          "shipping_cost": 888.42,
-          "total_cost": 997.18,
-          "units": 88
+          "pick_pack_cost": 131.92,
+          "shipping_cost": 1095.62,
+          "total_cost": 1227.84,
+          "units": 109
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {},
-      "orders": 48,
+      "orders": 59,
       "orders_onhold": 0,
-      "orders_shipped": 48,
+      "orders_shipped": 59,
       "orders_unshipped": 0,
-      "packages": 49,
+      "packages": 60,
       "packaging_cost": 0.3,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 30,
-        "PKCTCVBX-SNGL-J": 7,
+        "NEW-PKCTCVBX-SNGL-L": 40,
+        "PKCTCVBX-SNGL-J": 8,
         "PKCTCVBX-SNGL-L": 4
       },
-      "packaging_orders_est": 32,
-      "packaging_units": 41,
-      "packaging_units_est": 32,
-      "pick_pack_cost": 108.46,
-      "shipping_cost": 888.42,
-      "total_cost": 997.18,
-      "units": 88
+      "packaging_orders_est": 40,
+      "packaging_units": 52,
+      "packaging_units_est": 40,
+      "pick_pack_cost": 131.92,
+      "shipping_cost": 1095.62,
+      "total_cost": 1227.84,
+      "units": 109
     },
     "2026-11-12": {
       "by_carrier": {
@@ -105071,8 +105083,8 @@
           "shipping_cost": 149.71
         },
         "OnTrac": {
-          "orders": 119,
-          "shipping_cost": 2145.19
+          "orders": 120,
+          "shipping_cost": 2172.59
         },
         "UPS": {
           "orders": 55,
@@ -105109,61 +105121,61 @@
           "units": 1
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 179,
+          "orders": 180,
           "packaging_cost": 0.7,
-          "pick_pack_cost": 402.32,
-          "shipping_cost": 3273.46,
-          "total_cost": 3676.48,
-          "units": 347
+          "pick_pack_cost": 404.54,
+          "shipping_cost": 3300.86,
+          "total_cost": 3706.1,
+          "units": 349
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 196,
+          "orders": 197,
           "packaging_cost": 1.0,
-          "pick_pack_cost": 436.22,
-          "shipping_cost": 3630.01,
-          "total_cost": 4067.23,
-          "units": 364
+          "pick_pack_cost": 438.44,
+          "shipping_cost": 3657.41,
+          "total_cost": 4096.85,
+          "units": 366
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {
         "CAD": 3.17
       },
-      "orders": 196,
+      "orders": 197,
       "orders_onhold": 0,
-      "orders_shipped": 196,
+      "orders_shipped": 197,
       "orders_unshipped": 0,
-      "packages": 199,
+      "packages": 200,
       "packaging_cost": 1.0,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 117,
+        "NEW-PKCTCVBX-SNGL-L": 118,
         "PKCTCVBX-SNGL-J": 65,
         "PKCTCVBX-SNGL-L": 6,
         "PKCTCVBX-TRIO-L": 2
       },
       "packaging_orders_est": 10,
-      "packaging_units": 190,
+      "packaging_units": 191,
       "packaging_units_est": 10,
-      "pick_pack_cost": 436.22,
-      "shipping_cost": 3630.01,
-      "total_cost": 4067.23,
-      "units": 364
+      "pick_pack_cost": 438.44,
+      "shipping_cost": 3657.41,
+      "total_cost": 4096.85,
+      "units": 366
     },
     "2026-11-13": {
       "by_carrier": {
         "FedEx": {
-          "orders": 5,
-          "shipping_cost": 130.24
+          "orders": 6,
+          "shipping_cost": 150.91
         },
         "OnTrac": {
-          "orders": 96,
-          "shipping_cost": 1851.3
+          "orders": 106,
+          "shipping_cost": 2047.29
         },
         "UPS": {
-          "orders": 45,
-          "shipping_cost": 880.8
+          "orders": 47,
+          "shipping_cost": 933.18
         },
         "gofoexpress": {
           "orders": 7,
@@ -105196,68 +105208,68 @@
           "units": 2
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 125,
+          "orders": 138,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 280.9,
-          "shipping_cost": 2381.92,
-          "total_cost": 2662.82,
-          "units": 254
+          "pick_pack_cost": 309.76,
+          "shipping_cost": 2650.96,
+          "total_cost": 2960.72,
+          "units": 279
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 153,
+          "orders": 166,
           "packaging_cost": 6.5,
-          "pick_pack_cost": 336.66,
-          "shipping_cost": 2945.07,
-          "total_cost": 3288.23,
-          "units": 284
+          "pick_pack_cost": 365.52,
+          "shipping_cost": 3214.11,
+          "total_cost": 3586.13,
+          "units": 309
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {
         "CAD": 3.17
       },
-      "orders": 153,
+      "orders": 166,
       "orders_onhold": 0,
-      "orders_shipped": 153,
+      "orders_shipped": 166,
       "orders_unshipped": 0,
-      "packages": 153,
+      "packages": 166,
       "packaging_cost": 6.5,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 87,
-        "PKCTCVBX-SNGL-J": 57,
+        "NEW-PKCTCVBX-SNGL-L": 95,
+        "PKCTCVBX-SNGL-J": 62,
         "PKCTCVBX-SNGL-L": 8
       },
       "packaging_orders_est": 72,
-      "packaging_units": 152,
+      "packaging_units": 165,
       "packaging_units_est": 72,
-      "pick_pack_cost": 336.66,
-      "shipping_cost": 2945.07,
-      "total_cost": 3288.23,
-      "units": 284
+      "pick_pack_cost": 365.52,
+      "shipping_cost": 3214.11,
+      "total_cost": 3586.13,
+      "units": 309
     },
     "2026-11-14": {
       "by_carrier": {
         "FedEx": {
-          "orders": 7,
-          "shipping_cost": 144.42
+          "orders": 8,
+          "shipping_cost": 163.74
         },
         "OnTrac": {
-          "orders": 192,
-          "shipping_cost": 3474.32
+          "orders": 201,
+          "shipping_cost": 3667.4
         },
         "SpeedX": {
           "orders": 1,
           "shipping_cost": 11.99
         },
         "UPS": {
-          "orders": 117,
-          "shipping_cost": 2330.18
+          "orders": 124,
+          "shipping_cost": 2454.05
         },
         "gofoexpress": {
-          "orders": 27,
-          "shipping_cost": 361.28
+          "orders": 29,
+          "shipping_cost": 385.36
         }
       },
       "by_store": {
@@ -105286,45 +105298,45 @@
           "units": 3
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 305,
+          "orders": 324,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 649.67,
-          "shipping_cost": 5585.45,
-          "total_cost": 6235.12,
-          "units": 591
+          "pick_pack_cost": 698.53,
+          "shipping_cost": 5945.8,
+          "total_cost": 6644.33,
+          "units": 627
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 344,
+          "orders": 363,
           "packaging_cost": 0.0,
-          "pick_pack_cost": 726.65,
-          "shipping_cost": 6322.19,
-          "total_cost": 7048.84,
-          "units": 630
+          "pick_pack_cost": 775.51,
+          "shipping_cost": 6682.54,
+          "total_cost": 7458.05,
+          "units": 666
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {},
-      "orders": 344,
+      "orders": 363,
       "orders_onhold": 0,
-      "orders_shipped": 344,
+      "orders_shipped": 363,
       "orders_unshipped": 0,
-      "packages": 347,
+      "packages": 366,
       "packaging_cost": 0.0,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 214,
-        "PKCTCVBX-SNGL-J": 108,
+        "NEW-PKCTCVBX-SNGL-L": 224,
+        "PKCTCVBX-SNGL-J": 117,
         "PKCTCVBX-SNGL-L": 10,
         "PKCTCVBX-TRIO-L": 4
       },
-      "packaging_orders_est": 144,
-      "packaging_units": 336,
-      "packaging_units_est": 144,
-      "pick_pack_cost": 726.65,
-      "shipping_cost": 6322.19,
-      "total_cost": 7048.84,
-      "units": 630
+      "packaging_orders_est": 149,
+      "packaging_units": 355,
+      "packaging_units_est": 149,
+      "pick_pack_cost": 775.51,
+      "shipping_cost": 6682.54,
+      "total_cost": 7458.05,
+      "units": 666
     },
     "2026-11-15": {
       "by_carrier": {
@@ -105333,16 +105345,16 @@
           "shipping_cost": 192.26
         },
         "OnTrac": {
-          "orders": 365,
-          "shipping_cost": 6631.26
+          "orders": 374,
+          "shipping_cost": 6775.29
         },
         "SpeedX": {
           "orders": 4,
           "shipping_cost": 30.56
         },
         "UPS": {
-          "orders": 221,
-          "shipping_cost": 4504.95
+          "orders": 227,
+          "shipping_cost": 4640.52
         },
         "gofoexpress": {
           "orders": 58,
@@ -105375,45 +105387,45 @@
           "units": 2
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 614,
+          "orders": 629,
           "packaging_cost": 1.9,
-          "pick_pack_cost": 1363.94,
-          "shipping_cost": 11196.44,
-          "total_cost": 12562.28,
-          "units": 1272
+          "pick_pack_cost": 1400.76,
+          "shipping_cost": 11476.04,
+          "total_cost": 12878.7,
+          "units": 1311
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 657,
+          "orders": 672,
           "packaging_cost": 1.9,
-          "pick_pack_cost": 1447.56,
-          "shipping_cost": 12115.3,
-          "total_cost": 13564.76,
-          "units": 1316
+          "pick_pack_cost": 1484.38,
+          "shipping_cost": 12394.9,
+          "total_cost": 13881.18,
+          "units": 1355
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {},
-      "orders": 657,
+      "orders": 672,
       "orders_onhold": 0,
-      "orders_shipped": 657,
+      "orders_shipped": 672,
       "orders_unshipped": 0,
-      "packages": 662,
+      "packages": 677,
       "packaging_cost": 1.9,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 415,
-        "PKCTCVBX-SNGL-J": 175,
-        "PKCTCVBX-SNGL-L": 37,
-        "PKCTCVBX-TRIO-L": 4
+        "NEW-PKCTCVBX-SNGL-L": 423,
+        "PKCTCVBX-SNGL-J": 180,
+        "PKCTCVBX-SNGL-L": 38,
+        "PKCTCVBX-TRIO-L": 5
       },
-      "packaging_orders_est": 210,
-      "packaging_units": 631,
-      "packaging_units_est": 210,
-      "pick_pack_cost": 1447.56,
-      "shipping_cost": 12115.3,
-      "total_cost": 13564.76,
-      "units": 1316
+      "packaging_orders_est": 215,
+      "packaging_units": 646,
+      "packaging_units_est": 215,
+      "pick_pack_cost": 1484.38,
+      "shipping_cost": 12394.9,
+      "total_cost": 13881.18,
+      "units": 1355
     },
     "2026-11-16": {
       "by_carrier": {
@@ -105426,16 +105438,16 @@
           "shipping_cost": 226.02
         },
         "OnTrac": {
-          "orders": 415,
-          "shipping_cost": 7377.61
+          "orders": 422,
+          "shipping_cost": 7512.44
         },
         "SpeedX": {
           "orders": 4,
           "shipping_cost": 47.69
         },
         "UPS": {
-          "orders": 296,
-          "shipping_cost": 6314.51
+          "orders": 300,
+          "shipping_cost": 6463.66
         },
         "gofoexpress": {
           "orders": 65,
@@ -105468,47 +105480,47 @@
           "units": 8
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 750,
+          "orders": 761,
           "packaging_cost": 0.7,
-          "pick_pack_cost": 1679.11,
-          "shipping_cost": 14120.04,
-          "total_cost": 15799.85,
-          "units": 1526
+          "pick_pack_cost": 1708.29,
+          "shipping_cost": 14404.02,
+          "total_cost": 16113.01,
+          "units": 1550
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 792,
+          "orders": 803,
           "packaging_cost": 0.7,
-          "pick_pack_cost": 1760.51,
-          "shipping_cost": 14818.66,
-          "total_cost": 16579.87,
-          "units": 1570
+          "pick_pack_cost": 1789.69,
+          "shipping_cost": 15102.64,
+          "total_cost": 16893.03,
+          "units": 1594
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {
         "CAD": 3.17
       },
-      "orders": 792,
+      "orders": 803,
       "orders_onhold": 0,
-      "orders_shipped": 792,
+      "orders_shipped": 803,
       "orders_unshipped": 0,
-      "packages": 811,
+      "packages": 824,
       "packaging_cost": 0.7,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 587,
-        "PKCTCVBX-SNGL-J": 150,
-        "PKCTCVBX-SNGL-L": 21,
-        "PKCTCVBX-TRIO-L": 18
+        "NEW-PKCTCVBX-SNGL-L": 591,
+        "PKCTCVBX-SNGL-J": 155,
+        "PKCTCVBX-SNGL-L": 22,
+        "PKCTCVBX-TRIO-L": 19
       },
-      "packaging_orders_est": 297,
-      "packaging_units": 776,
-      "packaging_units_est": 299,
-      "pick_pack_cost": 1760.51,
-      "shipping_cost": 14818.66,
-      "total_cost": 16579.87,
-      "units": 1570
+      "packaging_orders_est": 300,
+      "packaging_units": 787,
+      "packaging_units_est": 302,
+      "pick_pack_cost": 1789.69,
+      "shipping_cost": 15102.64,
+      "total_cost": 16893.03,
+      "units": 1594
     },
     "2026-11-17": {
       "by_carrier": {
@@ -108141,8 +108153,8 @@
           "shipping_cost": 1413.02
         },
         "OnTrac": {
-          "orders": 849,
-          "shipping_cost": 16010.71
+          "orders": 850,
+          "shipping_cost": 16029.02
         },
         "UPS": {
           "orders": 507,
@@ -108179,45 +108191,45 @@
           "units": 11
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 1340,
+          "orders": 1341,
           "packaging_cost": 0.3,
-          "pick_pack_cost": 3037.3,
-          "shipping_cost": 27055.69,
-          "total_cost": 30093.29,
-          "units": 2772
+          "pick_pack_cost": 3040.48,
+          "shipping_cost": 27074.0,
+          "total_cost": 30114.78,
+          "units": 2777
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 1414,
+          "orders": 1415,
           "packaging_cost": 7.3,
-          "pick_pack_cost": 3176.3,
-          "shipping_cost": 28450.0,
-          "total_cost": 31633.6,
-          "units": 2849
+          "pick_pack_cost": 3179.48,
+          "shipping_cost": 28468.31,
+          "total_cost": 31655.09,
+          "units": 2854
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {},
-      "orders": 1414,
+      "orders": 1415,
       "orders_onhold": 0,
-      "orders_shipped": 1414,
+      "orders_shipped": 1415,
       "orders_unshipped": 0,
-      "packages": 1440,
+      "packages": 1441,
       "packaging_cost": 7.3,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 799,
+        "NEW-PKCTCVBX-SNGL-L": 800,
         "PKCTCVBX-SNGL-J": 490,
         "PKCTCVBX-SNGL-L": 33,
         "PKCTCVBX-TRIO-L": 62
       },
       "packaging_orders_est": 296,
-      "packaging_units": 1384,
+      "packaging_units": 1385,
       "packaging_units_est": 303,
-      "pick_pack_cost": 3176.3,
-      "shipping_cost": 28450.0,
-      "total_cost": 31633.6,
-      "units": 2849
+      "pick_pack_cost": 3179.48,
+      "shipping_cost": 28468.31,
+      "total_cost": 31655.09,
+      "units": 2854
     },
     "2026-12-16": {
       "by_carrier": {
@@ -108230,8 +108242,8 @@
           "shipping_cost": 388.16
         },
         "OnTrac": {
-          "orders": 640,
-          "shipping_cost": 12942.14
+          "orders": 641,
+          "shipping_cost": 12958.48
         },
         "UPS": {
           "orders": 387,
@@ -108268,45 +108280,45 @@
           "units": 8
         },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 948,
+          "orders": 949,
           "packaging_cost": 8.1,
-          "pick_pack_cost": 2145.62,
-          "shipping_cost": 19775.25,
-          "total_cost": 21928.97,
-          "units": 1976
+          "pick_pack_cost": 2148.48,
+          "shipping_cost": 19791.59,
+          "total_cost": 21948.17,
+          "units": 1979
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 1047,
+          "orders": 1048,
           "packaging_cost": 8.1,
-          "pick_pack_cost": 2334.04,
-          "shipping_cost": 21776.62,
-          "total_cost": 24118.76,
-          "units": 2075
+          "pick_pack_cost": 2336.9,
+          "shipping_cost": 21792.96,
+          "total_cost": 24137.96,
+          "units": 2078
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {},
-      "orders": 1047,
+      "orders": 1048,
       "orders_onhold": 0,
-      "orders_shipped": 1047,
+      "orders_shipped": 1048,
       "orders_unshipped": 0,
-      "packages": 1055,
+      "packages": 1056,
       "packaging_cost": 8.1,
       "packaging_items": {
         "NEW-PKCTCVBX-SNGL-L": 650,
-        "PKCTCVBX-SNGL-J": 312,
+        "PKCTCVBX-SNGL-J": 313,
         "PKCTCVBX-SNGL-L": 30,
         "PKCTCVBX-TRIO-L": 54
       },
       "packaging_orders_est": 281,
-      "packaging_units": 1046,
+      "packaging_units": 1047,
       "packaging_units_est": 287,
-      "pick_pack_cost": 2334.04,
-      "shipping_cost": 21776.62,
-      "total_cost": 24118.76,
-      "units": 2075
+      "pick_pack_cost": 2336.9,
+      "shipping_cost": 21792.96,
+      "total_cost": 24137.96,
+      "units": 2078
     },
     "2026-12-17": {
       "by_carrier": {
@@ -109001,20 +109013,20 @@
     "2026-12-26": {
       "by_carrier": {
         "DHL eCommerce": {
-          "orders": 3,
-          "shipping_cost": 40.29
+          "orders": 8,
+          "shipping_cost": 87.38
         },
         "FedEx": {
-          "orders": 13,
-          "shipping_cost": 272.78
+          "orders": 15,
+          "shipping_cost": 318.03
         },
         "OnTrac": {
-          "orders": 51,
-          "shipping_cost": 1015.51
+          "orders": 76,
+          "shipping_cost": 1508.51
         },
         "UPS": {
-          "orders": 30,
-          "shipping_cost": 600.08
+          "orders": 41,
+          "shipping_cost": 824.82
         }
       },
       "by_store": {
@@ -109026,51 +109038,59 @@
           "total_cost": 840.76,
           "units": 38
         },
+        "Cattasaurus - Manual Store": {
+          "orders": 1,
+          "packaging_cost": 0.0,
+          "pick_pack_cost": 1.9,
+          "shipping_cost": 16.21,
+          "total_cost": 18.11,
+          "units": 1
+        },
         "Cattasaurus - shoproxstore - Shopify": {
-          "orders": 60,
-          "packaging_cost": 0.5,
-          "pick_pack_cost": 134.48,
-          "shipping_cost": 1167.48,
-          "total_cost": 1302.46,
-          "units": 127
+          "orders": 102,
+          "packaging_cost": 1.1,
+          "pick_pack_cost": 226.12,
+          "shipping_cost": 1961.35,
+          "total_cost": 2188.57,
+          "units": 209
         }
       },
       "by_type": {
         "direct_to_consumer": {
-          "orders": 97,
-          "packaging_cost": 0.5,
-          "pick_pack_cost": 214.06,
-          "shipping_cost": 1928.66,
-          "total_cost": 2143.22,
-          "units": 165
+          "orders": 140,
+          "packaging_cost": 1.1,
+          "pick_pack_cost": 307.6,
+          "shipping_cost": 2738.74,
+          "total_cost": 3047.44,
+          "units": 248
         }
       },
       "cost_missing_orders": 0,
       "foreign_cost": {},
-      "orders": 97,
+      "orders": 140,
       "orders_onhold": 0,
-      "orders_shipped": 97,
+      "orders_shipped": 140,
       "orders_unshipped": 0,
-      "packages": 97,
-      "packaging_cost": 0.5,
+      "packages": 140,
+      "packaging_cost": 1.1,
       "packaging_items": {
-        "NEW-PKCTCVBX-SNGL-L": 48,
-        "PKCTCVBX-SNGL-J": 13,
+        "NEW-PKCTCVBX-SNGL-L": 77,
+        "PKCTCVBX-SNGL-J": 20,
         "PKCTCVBX-SNGL-L": 29,
         "PKCTCVBX-TRIO-L": 1
       },
-      "packaging_orders_est": 2,
-      "packaging_units": 91,
-      "packaging_units_est": 2,
-      "pick_pack_cost": 214.06,
-      "shipping_cost": 1928.66,
-      "total_cost": 2143.22,
-      "units": 165
+      "packaging_orders_est": 3,
+      "packaging_units": 127,
+      "packaging_units_est": 3,
+      "pick_pack_cost": 307.6,
+      "shipping_cost": 2738.74,
+      "total_cost": 3047.44,
+      "units": 248
     }
   },
-  "generated_at": "2026-12-26T15:07:24Z",
+  "generated_at": "2026-12-26T15:37:18Z",
   "inventory": {
-    "as_of": "2026-12-26T15:15:08Z",
+    "as_of": "2026-12-26T15:44:01Z",
     "fields": {
       "allocated": "derived: on_hand - available - quarantined - unavailable (reserved for open orders)",
       "available": "quantity_total_available - units ShipMonk can allocate to new orders (use as 'available to sell')",
@@ -109082,7 +109102,7 @@
     "incoming_by_status": {
       "NV3": {
         "awaiting": 16901,
-        "in_progress": 3196
+        "in_progress": 2980
       },
       "PA2": {
         "awaiting": 21490
@@ -109091,9 +109111,9 @@
     "packaging": {
       "NEW-PKCTCVBX-SNGL-L": {
         "active": true,
-        "available": 13184,
+        "available": 13173,
         "name": "Peekaboo's Box Single Large (23)",
-        "on_hand": 13765
+        "on_hand": 13741
       },
       "PKCTCVBX-DUO-J": {
         "active": false,
@@ -109109,9 +109129,9 @@
       },
       "PKCTCVBX-SNGL-J": {
         "active": true,
-        "available": 4419,
+        "available": 4415,
         "name": "Peekaboo's Box Single Jumbo",
-        "on_hand": 4704
+        "on_hand": 4698
       },
       "PKCTCVBX-SNGL-L": {
         "active": true,
@@ -109171,7 +109191,7 @@
     "receiving_statuses": {
       "awaiting": 13,
       "in_progress": 3,
-      "received": 67
+      "received": 66
     },
     "skus": {
       "\bCLMDNT-V1-2L": {
@@ -111612,7 +111632,7 @@
       },
       "NOF-PLYBX-BG": {
         "active": true,
-        "allocated": 8,
+        "allocated": 3,
         "available": 87,
         "backordered": 0,
         "by_warehouse": {
@@ -111657,12 +111677,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 8,
+            "allocated": 3,
             "available": 87,
             "backordered": 0,
             "final": 87,
             "incoming": 0,
-            "on_hand": 95,
+            "on_hand": 90,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -111690,8 +111710,8 @@
         "final": 87,
         "incoming": 0,
         "name": "Nails on Felt Play Box, Beige",
-        "on_hand": 95,
-        "on_hand_updated_at": "2026-12-26T10:14:29-05:00",
+        "on_hand": 90,
+        "on_hand_updated_at": "2026-12-26T10:34:30-05:00",
         "quarantined": 0,
         "stock_out_days": 35,
         "type": "pick_and_pack",
@@ -113178,8 +113198,8 @@
       },
       "PKCTCV-JMB-BL": {
         "active": true,
-        "allocated": 407,
-        "available": 850,
+        "allocated": 406,
+        "available": 849,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -113203,10 +113223,10 @@
             "unavailable": 0
           },
           "NV3": {
-            "allocated": 199,
-            "available": 478,
+            "allocated": 200,
+            "available": 477,
             "backordered": 0,
-            "final": 478,
+            "final": 477,
             "incoming": 824,
             "on_hand": 677,
             "quarantined": 0,
@@ -113223,12 +113243,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 208,
+            "allocated": 206,
             "available": 359,
             "backordered": 0,
             "final": 357,
             "incoming": 692,
-            "on_hand": 567,
+            "on_hand": 565,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -113253,11 +113273,11 @@
             "unavailable": 0
           }
         },
-        "final": 848,
+        "final": 847,
         "incoming": 1516,
         "name": "Peekaboo Cat Cave - Jumbo - Blue",
-        "on_hand": 1257,
-        "on_hand_updated_at": "2026-12-26T10:15:01-05:00",
+        "on_hand": 1255,
+        "on_hand_updated_at": "2026-12-26T10:42:53-05:00",
         "quarantined": 0,
         "stock_out_days": 8,
         "type": "pick_and_pack",
@@ -113265,8 +113285,8 @@
       },
       "PKCTCV-JMB-BLCK": {
         "active": true,
-        "allocated": 87,
-        "available": 33,
+        "allocated": 89,
+        "available": 31,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -113310,10 +113330,10 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 22,
-            "available": 14,
+            "allocated": 24,
+            "available": 12,
             "backordered": 0,
-            "final": 13,
+            "final": 11,
             "incoming": 168,
             "on_hand": 36,
             "quarantined": 0,
@@ -113340,7 +113360,7 @@
             "unavailable": 0
           }
         },
-        "final": 32,
+        "final": 30,
         "incoming": 360,
         "name": "Peekaboo, Jumbo, Black",
         "on_hand": 120,
@@ -113352,7 +113372,7 @@
       },
       "PKCTCV-JMB-BOO": {
         "active": true,
-        "allocated": 23,
+        "allocated": 21,
         "available": 91,
         "backordered": 0,
         "by_warehouse": {
@@ -113397,12 +113417,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 10,
+            "allocated": 8,
             "available": 67,
             "backordered": 0,
             "final": 67,
             "incoming": 0,
-            "on_hand": 77,
+            "on_hand": 75,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -113430,8 +113450,8 @@
         "final": 91,
         "incoming": 0,
         "name": "Peekaboo Cat Cave, Jumbo, BOO",
-        "on_hand": 114,
-        "on_hand_updated_at": "2026-12-26T10:08:44-05:00",
+        "on_hand": 112,
+        "on_hand_updated_at": "2026-12-26T10:19:46-05:00",
         "quarantined": 0,
         "stock_out_days": 34,
         "type": "pick_and_pack",
@@ -113527,7 +113547,7 @@
       "PKCTCV-JMB-DGR": {
         "active": true,
         "allocated": 248,
-        "available": 527,
+        "available": 526,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -113552,11 +113572,11 @@
           },
           "NV3": {
             "allocated": 134,
-            "available": 524,
+            "available": 523,
             "backordered": 0,
-            "final": 524,
+            "final": 523,
             "incoming": 1502,
-            "on_hand": 658,
+            "on_hand": 657,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -113601,11 +113621,11 @@
             "unavailable": 0
           }
         },
-        "final": 523,
+        "final": 522,
         "incoming": 3204,
         "name": "Peekaboo Cat Cave - Jumbo - Dark Grey",
-        "on_hand": 775,
-        "on_hand_updated_at": "2026-12-26T10:10:32-05:00",
+        "on_hand": 774,
+        "on_hand_updated_at": "2026-12-26T10:43:00-05:00",
         "quarantined": 0,
         "stock_out_days": 5,
         "type": "pick_and_pack",
@@ -113787,8 +113807,8 @@
       },
       "PKCTCV-JMB-LGR": {
         "active": true,
-        "allocated": 186,
-        "available": 652,
+        "allocated": 184,
+        "available": 651,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -113832,12 +113852,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 81,
-            "available": 9,
+            "allocated": 79,
+            "available": 8,
             "backordered": 0,
-            "final": 9,
+            "final": 8,
             "incoming": 2080,
-            "on_hand": 90,
+            "on_hand": 87,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -113862,11 +113882,11 @@
             "unavailable": 0
           }
         },
-        "final": 651,
+        "final": 650,
         "incoming": 3776,
         "name": "Peekaboo Cat Cave - Jumbo - Light Grey",
-        "on_hand": 838,
-        "on_hand_updated_at": "2026-12-26T10:09:09-05:00",
+        "on_hand": 835,
+        "on_hand_updated_at": "2026-12-26T10:34:46-05:00",
         "quarantined": 0,
         "stock_out_days": 4,
         "type": "pick_and_pack",
@@ -113874,8 +113894,8 @@
       },
       "PKCTCV-JMB-PNK": {
         "active": true,
-        "allocated": 91,
-        "available": 1501,
+        "allocated": 90,
+        "available": 1676,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -113899,14 +113919,14 @@
             "unavailable": 0
           },
           "NV3": {
-            "allocated": 62,
-            "available": 604,
+            "allocated": 60,
+            "available": 780,
             "backordered": 0,
-            "final": 603,
-            "incoming": 318,
-            "on_hand": 690,
+            "final": 779,
+            "incoming": 168,
+            "on_hand": 840,
             "quarantined": 0,
-            "unavailable": 24
+            "unavailable": 0
           },
           "PA1": {
             "allocated": 0,
@@ -113919,10 +113939,10 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 29,
-            "available": 781,
+            "allocated": 30,
+            "available": 780,
             "backordered": 0,
-            "final": 780,
+            "final": 779,
             "incoming": 336,
             "on_hand": 810,
             "quarantined": 0,
@@ -113949,15 +113969,15 @@
             "unavailable": 0
           }
         },
-        "final": 1499,
-        "incoming": 654,
+        "final": 1674,
+        "incoming": 504,
         "name": "Peekaboo Cat Cave - Jumbo - Pink",
-        "on_hand": 1616,
-        "on_hand_updated_at": "2026-12-26T10:14:59-05:00",
+        "on_hand": 1766,
+        "on_hand_updated_at": "2026-12-26T10:40:32-05:00",
         "quarantined": 0,
-        "stock_out_days": 69,
+        "stock_out_days": 82,
         "type": "pick_and_pack",
-        "unavailable": 24
+        "unavailable": 0
       },
       "PKCTCV-JMB-RD": {
         "active": false,
@@ -114048,8 +114068,8 @@
       },
       "PKCTCV-JMB-RNG": {
         "active": true,
-        "allocated": 79,
-        "available": 46,
+        "allocated": 81,
+        "available": 66,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -114074,11 +114094,11 @@
           },
           "NV3": {
             "allocated": 55,
-            "available": 21,
+            "available": 43,
             "backordered": 0,
-            "final": 19,
-            "incoming": 206,
-            "on_hand": 76,
+            "final": 41,
+            "incoming": 184,
+            "on_hand": 98,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -114093,10 +114113,10 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 24,
-            "available": 25,
+            "allocated": 26,
+            "available": 23,
             "backordered": 0,
-            "final": 25,
+            "final": 23,
             "incoming": 168,
             "on_hand": 49,
             "quarantined": 0,
@@ -114123,13 +114143,13 @@
             "unavailable": 0
           }
         },
-        "final": 44,
-        "incoming": 374,
+        "final": 64,
+        "incoming": 352,
         "name": "Peekaboo, Jumbo, Orange",
-        "on_hand": 125,
-        "on_hand_updated_at": "2026-12-26T09:57:22-05:00",
+        "on_hand": 147,
+        "on_hand_updated_at": "2026-12-26T10:29:03-05:00",
         "quarantined": 0,
-        "stock_out_days": 4,
+        "stock_out_days": 6,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -114223,7 +114243,7 @@
       "PKCTCV-JMB-SG": {
         "active": true,
         "allocated": 73,
-        "available": 60,
+        "available": 66,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -114248,11 +114268,11 @@
           },
           "NV3": {
             "allocated": 25,
-            "available": 53,
+            "available": 59,
             "backordered": 0,
-            "final": 53,
-            "incoming": 198,
-            "on_hand": 78,
+            "final": 59,
+            "incoming": 192,
+            "on_hand": 84,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -114297,13 +114317,13 @@
             "unavailable": 0
           }
         },
-        "final": 60,
-        "incoming": 366,
+        "final": 66,
+        "incoming": 360,
         "name": "Peekaboo, Jumbo, Sage Mist",
-        "on_hand": 133,
-        "on_hand_updated_at": "2026-12-26T09:40:13-05:00",
+        "on_hand": 139,
+        "on_hand_updated_at": "2026-12-26T10:43:19-05:00",
         "quarantined": 0,
-        "stock_out_days": 9,
+        "stock_out_days": 10,
         "type": "pick_and_pack",
         "unavailable": 0
       },
@@ -114570,8 +114590,8 @@
       },
       "PKCTCV-L-BL": {
         "active": true,
-        "allocated": 607,
-        "available": 2511,
+        "allocated": 605,
+        "available": 2508,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -114595,10 +114615,10 @@
             "unavailable": 0
           },
           "NV3": {
-            "allocated": 199,
-            "available": 1145,
+            "allocated": 201,
+            "available": 1143,
             "backordered": 0,
-            "final": 1145,
+            "final": 1143,
             "incoming": 1854,
             "on_hand": 1345,
             "quarantined": 0,
@@ -114615,12 +114635,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 408,
-            "available": 1187,
+            "allocated": 404,
+            "available": 1186,
             "backordered": 0,
-            "final": 1184,
+            "final": 1183,
             "incoming": 1232,
-            "on_hand": 1595,
+            "on_hand": 1590,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -114645,11 +114665,11 @@
             "unavailable": 0
           }
         },
-        "final": 2508,
+        "final": 2505,
         "incoming": 3086,
         "name": "Peekaboo Cat Cave - Large - Blue",
-        "on_hand": 3119,
-        "on_hand_updated_at": "2026-12-26T10:14:10-05:00",
+        "on_hand": 3114,
+        "on_hand_updated_at": "2026-12-26T10:42:52-05:00",
         "quarantined": 0,
         "stock_out_days": 17,
         "type": "pick_and_pack",
@@ -114657,7 +114677,7 @@
       },
       "PKCTCV-L-BLCK": {
         "active": true,
-        "allocated": 103,
+        "allocated": 99,
         "available": 1441,
         "backordered": 0,
         "by_warehouse": {
@@ -114702,12 +114722,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 74,
+            "allocated": 70,
             "available": 1038,
             "backordered": 0,
             "final": 1034,
             "incoming": 400,
-            "on_hand": 1112,
+            "on_hand": 1108,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -114735,8 +114755,8 @@
         "final": 1436,
         "incoming": 950,
         "name": "Peekaboo, Large, Black",
-        "on_hand": 1544,
-        "on_hand_updated_at": "2026-12-26T10:11:57-05:00",
+        "on_hand": 1540,
+        "on_hand_updated_at": "2026-12-26T10:39:57-05:00",
         "quarantined": 0,
         "stock_out_days": 129,
         "type": "pick_and_pack",
@@ -114744,8 +114764,8 @@
       },
       "PKCTCV-L-BRWN": {
         "active": true,
-        "allocated": 115,
-        "available": 1400,
+        "allocated": 110,
+        "available": 1410,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -114770,13 +114790,13 @@
           },
           "NV3": {
             "allocated": 33,
-            "available": 773,
+            "available": 785,
             "backordered": 0,
-            "final": 773,
-            "incoming": 394,
-            "on_hand": 806,
+            "final": 785,
+            "incoming": 368,
+            "on_hand": 832,
             "quarantined": 0,
-            "unavailable": 0
+            "unavailable": 14
           },
           "PA1": {
             "allocated": 0,
@@ -114789,12 +114809,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 82,
-            "available": 557,
+            "allocated": 77,
+            "available": 555,
             "backordered": 0,
-            "final": 553,
+            "final": 551,
             "incoming": 400,
-            "on_hand": 639,
+            "on_hand": 632,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -114819,20 +114839,20 @@
             "unavailable": 0
           }
         },
-        "final": 1396,
-        "incoming": 794,
+        "final": 1406,
+        "incoming": 768,
         "name": "Peekaboo Cat Cave - Large - Brown",
-        "on_hand": 1515,
-        "on_hand_updated_at": "2026-12-26T10:09:31-05:00",
+        "on_hand": 1534,
+        "on_hand_updated_at": "2026-12-26T10:43:38-05:00",
         "quarantined": 0,
-        "stock_out_days": 95,
+        "stock_out_days": 96,
         "type": "pick_and_pack",
-        "unavailable": 0
+        "unavailable": 14
       },
       "PKCTCV-L-DGR": {
         "active": true,
-        "allocated": 349,
-        "available": 757,
+        "allocated": 346,
+        "available": 750,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -114876,12 +114896,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 252,
-            "available": 244,
+            "allocated": 249,
+            "available": 237,
             "backordered": 0,
-            "final": 242,
+            "final": 235,
             "incoming": 3792,
-            "on_hand": 496,
+            "on_hand": 486,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -114906,11 +114926,11 @@
             "unavailable": 0
           }
         },
-        "final": 754,
+        "final": 747,
         "incoming": 7878,
         "name": "Peekaboo Cat Cave - Large - Dark Grey",
-        "on_hand": 1108,
-        "on_hand_updated_at": "2026-12-26T10:12:42-05:00",
+        "on_hand": 1098,
+        "on_hand_updated_at": "2026-12-26T10:42:48-05:00",
         "quarantined": 0,
         "stock_out_days": 2,
         "type": "pick_and_pack",
@@ -114918,8 +114938,8 @@
       },
       "PKCTCV-L-GRN": {
         "active": true,
-        "allocated": 72,
-        "available": 1629,
+        "allocated": 67,
+        "available": 1626,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -114963,12 +114983,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 56,
-            "available": 804,
+            "allocated": 51,
+            "available": 801,
             "backordered": 0,
-            "final": 802,
+            "final": 799,
             "incoming": 400,
-            "on_hand": 860,
+            "on_hand": 852,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -114993,11 +115013,11 @@
             "unavailable": 0
           }
         },
-        "final": 1627,
+        "final": 1624,
         "incoming": 774,
         "name": "Peekaboo Cat Cave - Large - Green",
-        "on_hand": 1701,
-        "on_hand_updated_at": "2026-12-26T10:14:50-05:00",
+        "on_hand": 1693,
+        "on_hand_updated_at": "2026-12-26T10:43:38-05:00",
         "quarantined": 0,
         "stock_out_days": 69,
         "type": "pick_and_pack",
@@ -115092,8 +115112,8 @@
       },
       "PKCTCV-L-LGR": {
         "active": true,
-        "allocated": 338,
-        "available": 194,
+        "allocated": 339,
+        "available": 193,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -115137,10 +115157,10 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 181,
-            "available": 1,
-            "backordered": 4,
-            "final": -4,
+            "allocated": 182,
+            "available": 0,
+            "backordered": 6,
+            "final": -6,
             "incoming": 4634,
             "on_hand": 182,
             "quarantined": 0,
@@ -115167,11 +115187,11 @@
             "unavailable": 0
           }
         },
-        "final": 186,
+        "final": 184,
         "incoming": 9234,
         "name": "Peekaboo Cat Cave - Large - Light Grey",
         "on_hand": 533,
-        "on_hand_updated_at": "2026-12-26T10:10:14-05:00",
+        "on_hand_updated_at": "2026-12-26T10:43:22-05:00",
         "quarantined": 0,
         "stock_out_days": 1,
         "type": "pick_and_pack",
@@ -115179,8 +115199,8 @@
       },
       "PKCTCV-L-PNK": {
         "active": true,
-        "allocated": 63,
-        "available": 3114,
+        "allocated": 62,
+        "available": 3111,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -115224,12 +115244,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 44,
-            "available": 1705,
+            "allocated": 43,
+            "available": 1702,
             "backordered": 0,
-            "final": 1705,
+            "final": 1702,
             "incoming": 576,
-            "on_hand": 1749,
+            "on_hand": 1745,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -115254,11 +115274,11 @@
             "unavailable": 0
           }
         },
-        "final": 3114,
+        "final": 3111,
         "incoming": 920,
         "name": "Peekaboo Cat Cave - Large - Pink",
-        "on_hand": 3177,
-        "on_hand_updated_at": "2026-12-26T10:12:40-05:00",
+        "on_hand": 3173,
+        "on_hand_updated_at": "2026-12-26T10:39:57-05:00",
         "quarantined": 0,
         "stock_out_days": 164,
         "type": "pick_and_pack",
@@ -115353,8 +115373,8 @@
       },
       "PKCTCV-L-RNG": {
         "active": true,
-        "allocated": 58,
-        "available": 1702,
+        "allocated": 57,
+        "available": 1708,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -115379,11 +115399,11 @@
           },
           "NV3": {
             "allocated": 16,
-            "available": 530,
+            "available": 536,
             "backordered": 0,
-            "final": 529,
-            "incoming": 592,
-            "on_hand": 546,
+            "final": 535,
+            "incoming": 586,
+            "on_hand": 552,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -115398,12 +115418,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 42,
+            "allocated": 41,
             "available": 1172,
             "backordered": 0,
-            "final": 1172,
+            "final": 1171,
             "incoming": 400,
-            "on_hand": 1214,
+            "on_hand": 1213,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -115428,11 +115448,11 @@
             "unavailable": 0
           }
         },
-        "final": 1701,
-        "incoming": 992,
+        "final": 1706,
+        "incoming": 986,
         "name": "Peekaboo, Large, Orange",
-        "on_hand": 1760,
-        "on_hand_updated_at": "2026-12-26T10:11:16-05:00",
+        "on_hand": 1765,
+        "on_hand_updated_at": "2026-12-26T10:40:12-05:00",
         "quarantined": 0,
         "stock_out_days": 166,
         "type": "pick_and_pack",
@@ -115440,8 +115460,8 @@
       },
       "PKCTCV-L-RNW": {
         "active": true,
-        "allocated": 147,
-        "available": 2062,
+        "allocated": 150,
+        "available": 2059,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -115485,10 +115505,10 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 88,
-            "available": 1041,
+            "allocated": 91,
+            "available": 1038,
             "backordered": 0,
-            "final": 1040,
+            "final": 1037,
             "incoming": 406,
             "on_hand": 1129,
             "quarantined": 0,
@@ -115515,20 +115535,20 @@
             "unavailable": 0
           }
         },
-        "final": 2061,
+        "final": 2058,
         "incoming": 988,
         "name": "Peekaboo Cat Cave- Large - Red & White",
         "on_hand": 2209,
-        "on_hand_updated_at": "2026-12-26T10:13:38-05:00",
+        "on_hand_updated_at": "2026-12-26T10:32:26-05:00",
         "quarantined": 0,
-        "stock_out_days": 37,
+        "stock_out_days": 38,
         "type": "pick_and_pack",
         "unavailable": 0
       },
       "PKCTCV-L-SG": {
         "active": true,
-        "allocated": 91,
-        "available": 1048,
+        "allocated": 86,
+        "available": 1047,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -115572,12 +115592,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 55,
-            "available": 708,
+            "allocated": 50,
+            "available": 707,
             "backordered": 0,
-            "final": 704,
+            "final": 702,
             "incoming": 400,
-            "on_hand": 763,
+            "on_hand": 757,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -115602,11 +115622,11 @@
             "unavailable": 0
           }
         },
-        "final": 1043,
+        "final": 1041,
         "incoming": 970,
         "name": "Peekaboo, Large, Sage Mist",
-        "on_hand": 1139,
-        "on_hand_updated_at": "2026-12-26T10:14:10-05:00",
+        "on_hand": 1133,
+        "on_hand_updated_at": "2026-12-26T10:40:30-05:00",
         "quarantined": 0,
         "stock_out_days": 58,
         "type": "pick_and_pack",
@@ -115614,8 +115634,8 @@
       },
       "PKCTCV-L-TN": {
         "active": true,
-        "allocated": 39,
-        "available": 2227,
+        "allocated": 38,
+        "available": 2233,
         "backordered": 0,
         "by_warehouse": {
           "CA1": {
@@ -115640,11 +115660,11 @@
           },
           "NV3": {
             "allocated": 9,
-            "available": 985,
+            "available": 991,
             "backordered": 0,
-            "final": 985,
-            "incoming": 206,
-            "on_hand": 994,
+            "final": 991,
+            "incoming": 200,
+            "on_hand": 1000,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -115659,12 +115679,12 @@
             "unavailable": 0
           },
           "PA2": {
-            "allocated": 30,
+            "allocated": 29,
             "available": 1183,
             "backordered": 0,
             "final": 1182,
             "incoming": 400,
-            "on_hand": 1213,
+            "on_hand": 1212,
             "quarantined": 0,
             "unavailable": 0
           },
@@ -115689,11 +115709,11 @@
             "unavailable": 0
           }
         },
-        "final": 2226,
-        "incoming": 606,
+        "final": 2232,
+        "incoming": 600,
         "name": "Peekaboo Cat Cave - Large - Tan",
-        "on_hand": 2266,
-        "on_hand_updated_at": "2026-12-26T10:11:35-05:00",
+        "on_hand": 2271,
+        "on_hand_updated_at": "2026-12-26T10:43:56-05:00",
         "quarantined": 0,
         "stock_out_days": 244,
         "type": "pick_and_pack",
@@ -118139,7 +118159,7 @@
         "active": true,
         "allocated": 0,
         "available": 0,
-        "backordered": 9,
+        "backordered": 10,
         "by_warehouse": {
           "CA1": {
             "allocated": 0,
@@ -118184,8 +118204,8 @@
           "PA2": {
             "allocated": 0,
             "available": 0,
-            "backordered": 9,
-            "final": -9,
+            "backordered": 10,
+            "final": -10,
             "incoming": 0,
             "on_hand": 1,
             "quarantined": 0,
@@ -118212,7 +118232,7 @@
             "unavailable": 0
           }
         },
-        "final": -9,
+        "final": -10,
         "incoming": 0,
         "name": "Stainless Steel Water Fountain 4L",
         "on_hand": 1,
@@ -119008,9 +119028,9 @@
     },
     "source_endpoint": "POST /v1/integrations/products/search + GET /v1/integrations/products/search/paginate",
     "totals": {
-      "allocated": 3289,
-      "available": 29422,
-      "backordered": 551,
+      "allocated": 3259,
+      "available": 29619,
+      "backordered": 552,
       "by_warehouse": {
         "CA1": {
           "allocated": 0,
@@ -119033,14 +119053,14 @@
           "unavailable": 0
         },
         "NV3": {
-          "allocated": 1353,
-          "available": 12380,
+          "allocated": 1354,
+          "available": 12604,
           "backordered": 40,
-          "final": 12329,
-          "incoming": 19377,
-          "on_hand": 13761,
+          "final": 12553,
+          "incoming": 19161,
+          "on_hand": 13976,
           "quarantined": 0,
-          "unavailable": 28
+          "unavailable": 18
         },
         "PA1": {
           "allocated": 0,
@@ -119053,12 +119073,12 @@
           "unavailable": 0
         },
         "PA2": {
-          "allocated": 1936,
-          "available": 15105,
-          "backordered": 552,
-          "final": 14391,
+          "allocated": 1905,
+          "available": 15078,
+          "backordered": 555,
+          "final": 14360,
           "incoming": 18910,
-          "on_hand": 17042,
+          "on_hand": 16984,
           "quarantined": 6,
           "unavailable": 1
         },
@@ -119083,14 +119103,14 @@
           "unavailable": 0
         }
       },
-      "final": 28657,
-      "incoming": 38287,
-      "on_hand": 32740,
+      "final": 28850,
+      "incoming": 38071,
+      "on_hand": 32897,
       "quarantined": 6,
       "skus": 113,
       "skus_in_stock": 33,
       "skus_out_of_stock": 80,
-      "unavailable": 29
+      "unavailable": 19
     },
     "unit": "units",
     "warehouses": [
@@ -120558,30 +120578,30 @@
         "src": "sync"
       },
       "2026-12-26": {
-        "as_of": "2026-12-26T15:15:08Z",
+        "as_of": "2026-12-26T15:44:01Z",
         "at_dock": {
-          "NV3": 3196
+          "NV3": 2980
         },
         "incoming": {
-          "NV3": 19377,
+          "NV3": 19161,
           "PA2": 18910
         },
         "incoming_by_status": {
           "NV3": {
             "awaiting": 16901,
-            "in_progress": 3196
+            "in_progress": 2980
           },
           "PA2": {
             "awaiting": 21490
           }
         },
         "on_hand": {
-          "NV3": 13761,
-          "PA2": 17042,
+          "NV3": 13976,
+          "PA2": 16984,
           "TO1": 1937
         },
-        "packaging_on_hand": 25010,
-        "samples": 17,
+        "packaging_on_hand": 24980,
+        "samples": 18,
         "src": "sync"
       }
     },
@@ -120597,7 +120617,7 @@
     "last_day": "2026-12-26"
   },
   "meta": {
-    "api_requests": 359,
+    "api_requests": 360,
     "api_retries": 0,
     "chunks": 1,
     "cost_basis": "shipmonk_estimated_order_costs_by_ordered_at",
@@ -120608,26 +120628,26 @@
       "unknown"
     ],
     "counts": {
-      "cost_missing_orders": 14,
+      "cost_missing_orders": 15,
       "fx_converted_charges": 105,
       "fx_unknown_currency_charges": 0,
-      "orders_counted": 33109,
-      "orders_duplicate": 6,
+      "orders_counted": 33123,
+      "orders_duplicate": 11,
       "orders_fulfilled_outside": 210,
-      "orders_onhold_counted": 497,
-      "orders_outside_window": 9,
-      "orders_seen": 35900,
-      "orders_shipped_series_only": 535,
-      "orders_skipped_cancelled": 2028,
+      "orders_onhold_counted": 500,
+      "orders_outside_window": 16,
+      "orders_seen": 36000,
+      "orders_shipped_series_only": 607,
+      "orders_skipped_cancelled": 2030,
       "orders_skipped_store": 0,
       "orders_skipped_type": 3,
       "orders_skipped_unshipped": 0,
-      "orders_unshipped_counted": 2236,
+      "orders_unshipped_counted": 2207,
       "shipping_from_shipment_estimate": 0
     },
     "currencies_seen": {
       "CAD": 105,
-      "USD": 98547
+      "USD": 98832
     },
     "fx": {
       "native_converted_this_run": {
@@ -120666,7 +120686,7 @@
     "inventory": {
       "api_requests": 4,
       "api_retries": 0,
-      "as_of": "2026-12-26T15:15:08Z",
+      "as_of": "2026-12-26T15:44:01Z",
       "bundles": 637,
       "carried_over": false,
       "counts": {
@@ -120680,7 +120700,7 @@
         "products_seen": 138,
         "skus": 113
       },
-      "elapsed_s": 2.2,
+      "elapsed_s": 1.5,
       "error": null,
       "fetched": true,
       "incoming": {
@@ -120727,10 +120747,10 @@
     ],
     "oldest_order_day_seen": "2026-09-06",
     "order_currencies_seen": {
-      "USD": 33644
+      "USD": 33730
     },
     "order_types_seen": {
-      "direct_to_consumer": 35861,
+      "direct_to_consumer": 35956,
       "disposal": 1,
       "removal_liquidation": 1,
       "unknown": 29,
@@ -120743,28 +120763,28 @@
     ],
     "packaging_inference": {
       "bom_bundles_used": 637,
-      "boxes_estimated": 9492,
+      "boxes_estimated": 9518,
       "by_basis": {
-        "fallback": 171,
-        "rule_any": 134,
-        "rule_warehouse": 8865
+        "fallback": 172,
+        "rule_any": 135,
+        "rule_warehouse": 8888
       },
       "by_warehouse": {
         "NV3": {
-          "boxes_estimated": 9224,
-          "orders_estimated": 9067,
-          "orders_without_line": 9246
+          "boxes_estimated": 9248,
+          "orders_estimated": 9091,
+          "orders_without_line": 9270
         },
         "PA2": {
-          "boxes_estimated": 268,
-          "orders_estimated": 103,
-          "orders_without_line": 693
+          "boxes_estimated": 270,
+          "orders_estimated": 104,
+          "orders_without_line": 694
         }
       },
       "note": "orders with no packaging line in the API get the box inferred from orders of the same composition (warehouse first, then any), else one box per cave/donut; counted in packaging_units_est / packaging_orders_est",
-      "orders_estimated": 9170,
+      "orders_estimated": 9195,
       "orders_no_box": 769,
-      "orders_with_lines": 23705,
+      "orders_with_lines": 23766,
       "rules_learned_this_run": 452,
       "rules_prior": 400
     },
@@ -120803,19 +120823,19 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1194
       },
       "*|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1388883
+        "PKCTCVBX-SNGL-Jx1": 1389472
       },
       "*|J\u00d71|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 25251
+        "PKCTCVBX-SNGL-Jx1": 25262
       },
       "*|J\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3537
+        "PKCTCVBX-SNGL-Jx1": 3538
       },
       "*|J\u00d71|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4526
       },
       "*|J\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5873
+        "PKCTCVBX-SNGL-Jx1": 5874
       },
       "*|J\u00d71|O:AP03\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1194
@@ -120827,46 +120847,46 @@
         "PKCTCVBX-SNGL-Jx1": 1246
       },
       "*|J\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 8189
+        "PKCTCVBX-SNGL-Jx1": 8192
       },
       "*|J\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2739
+        "PKCTCVBX-SNGL-Jx1": 2740
       },
       "*|J\u00d71|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 89
       },
       "*|J\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 6950
+        "PKCTCVBX-SNGL-Jx1": 6954
       },
       "*|J\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 86
       },
       "*|J\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9946
+        "PKCTCVBX-SNGL-Jx1": 9951
       },
       "*|J\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1703
       },
       "*|J\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4815
+        "PKCTCVBX-SNGL-Jx1": 4819
       },
       "*|J\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1353
       },
       "*|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 9969277
+        "PKCTCVBX-SNGL-Jx1": 9975349
       },
       "*|J\u00d72|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 489255
+        "PKCTCVBX-SNGL-Jx1": 489539
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 43076
+        "PKCTCVBX-SNGL-Jx1": 43100
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 51546
+        "PKCTCVBX-SNGL-Jx1": 51581
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 34494
+        "PKCTCVBX-SNGL-Jx1": 34509
       },
       "*|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1561
@@ -120878,28 +120898,28 @@
         "PKCTCVBX-SNGL-Jx1": 3430
       },
       "*|J\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1006
+        "PKCTCVBX-SNGL-Jx1": 1007
       },
       "*|J\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 52763
+        "PKCTCVBX-SNGL-Jx1": 52793
       },
       "*|J\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2386
+        "PKCTCVBX-SNGL-Jx1": 2389
       },
       "*|J\u00d72|O:AP03\u00d71|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 631
       },
       "*|J\u00d72|O:AP03\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 73367
+        "PKCTCVBX-SNGL-Jx1": 73411
       },
       "*|J\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7767
+        "PKCTCVBX-SNGL-Jx1": 7772
       },
       "*|J\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4277
+        "PKCTCVBX-SNGL-Jx1": 4279
       },
       "*|J\u00d72|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 21457
+        "PKCTCVBX-SNGL-Jx1": 21467
       },
       "*|J\u00d72|O:AP03\u00d73|O:AP14\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 1338
@@ -120908,13 +120928,13 @@
         "PKCTCVBX-SNGL-Jx1": 1644
       },
       "*|J\u00d72|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 111613
+        "PKCTCVBX-SNGL-Jx1": 111671
       },
       "*|J\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16824
+        "PKCTCVBX-SNGL-Jx1": 16832
       },
       "*|J\u00d72|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 6442
+        "PKCTCVBX-SNGL-Jx1": 6446
       },
       "*|J\u00d72|O:AP14\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 11
@@ -120929,13 +120949,13 @@
         "PKCTCVBX-SNGL-Jx1": 170
       },
       "*|J\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 52840
+        "PKCTCVBX-SNGL-Jx1": 52868
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1195
+        "PKCTCVBX-SNGL-Jx1": 1196
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 17414
+        "PKCTCVBX-SNGL-Jx1": 17423
       },
       "*|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 82
@@ -120944,22 +120964,22 @@
         "PKCTCVBX-SNGL-Jx1": 59
       },
       "*|J\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 135285
+        "PKCTCVBX-SNGL-Jx1": 135358
       },
       "*|J\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 11207
+        "PKCTCVBX-SNGL-Jx1": 11211
       },
       "*|J\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 61176
+        "PKCTCVBX-SNGL-Jx1": 61210
       },
       "*|J\u00d72|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 441
       },
       "*|J\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 290073
+        "PKCTCVBX-SNGL-Jx1": 290270
       },
       "*|J\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 19769
+        "PKCTCVBX-SNGL-Jx1": 19782
       },
       "*|J\u00d73|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 78
@@ -120977,25 +120997,25 @@
         "PKCTCVBX-SNGL-Jx1": 1161
       },
       "*|J\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 2403
+        "PKCTCVBX-SNGL-Jx1": 2405
       },
       "*|J\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10641
+        "PKCTCVBX-SNGL-Jx1": 10642
       },
       "*|J\u00d73|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4123
       },
       "*|J\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 11245
+        "PKCTCVBX-SNGL-Jx1": 11254
       },
       "*|J\u00d73|O:FCNT01\u00d72|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 64
       },
       "*|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3501925
+        "NEW-PKCTCVBX-SNGL-Lx1": 3503893
       },
       "*|L\u00d71|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 55198
+        "NEW-PKCTCVBX-SNGL-Lx1": 55214
       },
       "*|L\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 341
@@ -121025,7 +121045,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 98
       },
       "*|L\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 14037
+        "NEW-PKCTCVBX-SNGL-Lx1": 14038
       },
       "*|L\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 471
@@ -121035,53 +121055,53 @@
       },
       "*|L\u00d71|O:CLMDNT\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2367,
-        "PKCTCVBX-SNGL-Lx1": 1142123
+        "PKCTCVBX-SNGL-Lx1": 1142858
       },
       "*|L\u00d71|O:CLMDNT\u00d71|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 5884
       },
       "*|L\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 8507
+        "NEW-PKCTCVBX-SNGL-Lx1": 8510
       },
       "*|L\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 22172
+        "NEW-PKCTCVBX-SNGL-Lx1": 22176
       },
       "*|L\u00d71|O:PT07C\u00d73": {
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "*|L\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13663
+        "NEW-PKCTCVBX-SNGL-Lx1": 13664
       },
       "*|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 16316632
+        "NEW-PKCTCVBX-SNGL-Lx1": 16327172
       },
       "*|L\u00d72|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 710092
+        "NEW-PKCTCVBX-SNGL-Lx1": 710521
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 45659
+        "NEW-PKCTCVBX-SNGL-Lx1": 45694
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 63688
+        "NEW-PKCTCVBX-SNGL-Lx1": 63732
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 72360
+        "NEW-PKCTCVBX-SNGL-Lx1": 72394
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2947
+        "NEW-PKCTCVBX-SNGL-Lx1": 2949
       },
       "*|L\u00d72|O:AP03\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 20
       },
       "*|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1198,
-        "PKCTCVBX-SNGL-Lx1": 50948
+        "NEW-PKCTCVBX-SNGL-Lx1": 1199,
+        "PKCTCVBX-SNGL-Lx1": 50982
       },
       "*|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 17597
+        "PKCTCVBX-SNGL-Lx1": 17603
       },
       "*|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 14505
+        "NEW-PKCTCVBX-SNGL-Lx1": 14515
       },
       "*|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 3067
@@ -121090,55 +121110,55 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 78
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 149589
+        "NEW-PKCTCVBX-SNGL-Lx1": 149673
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13446
+        "NEW-PKCTCVBX-SNGL-Lx1": 13453
       },
       "*|L\u00d72|O:AP03\u00d71|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5079
+        "NEW-PKCTCVBX-SNGL-Lx1": 5085
       },
       "*|L\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26537
+        "NEW-PKCTCVBX-SNGL-Lx1": 26551
       },
       "*|L\u00d72|O:AP03\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 112003
+        "NEW-PKCTCVBX-SNGL-Lx1": 112071
       },
       "*|L\u00d72|O:AP03\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2879
+        "NEW-PKCTCVBX-SNGL-Lx1": 2881
       },
       "*|L\u00d72|O:AP03\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 6325
+        "PKCTCVBX-SNGL-Lx1": 6328
       },
       "*|L\u00d72|O:AP03\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5191
+        "NEW-PKCTCVBX-SNGL-Lx1": 5192
       },
       "*|L\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26948
+        "NEW-PKCTCVBX-SNGL-Lx1": 26958
       },
       "*|L\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 10203
+        "NEW-PKCTCVBX-SNGL-Lx1": 10212
       },
       "*|L\u00d72|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 9204
+        "NEW-PKCTCVBX-SNGL-Lx1": 9207
       },
       "*|L\u00d72|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 142049
+        "NEW-PKCTCVBX-SNGL-Lx1": 142125
       },
       "*|L\u00d72|O:AP14\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 69
       },
       "*|L\u00d72|O:AP14\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 15860
+        "PKCTCVBX-SNGL-Lx1": 15867
       },
       "*|L\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 40200
+        "NEW-PKCTCVBX-SNGL-Lx1": 40218
       },
       "*|L\u00d72|O:AP14\u00d71|O:PT07C\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4886
+        "NEW-PKCTCVBX-SNGL-Lx1": 4887
       },
       "*|L\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5235
+        "NEW-PKCTCVBX-SNGL-Lx1": 5237
       },
       "*|L\u00d72|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2510
@@ -121153,60 +121173,60 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "*|L\u00d72|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3172,
-        "PKCTCVBX-SNGL-Lx1": 851476
+        "NEW-PKCTCVBX-SNGL-Lx1": 3173,
+        "PKCTCVBX-SNGL-Lx1": 852051
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 12362
+        "PKCTCVBX-SNGL-Lx1": 12370
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 294,
-        "PKCTCVBX-SNGL-Lx1": 17762
+        "PKCTCVBX-SNGL-Lx1": 17771
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 5447
+        "PKCTCVBX-SNGL-Lx1": 5450
       },
       "*|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 805
       },
       "*|L\u00d72|O:EMRCRD\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 6910
+        "NEW-PKCTCVBX-SNGL-Lx1": 6924
       },
       "*|L\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 115258
+        "NEW-PKCTCVBX-SNGL-Lx1": 115319
       },
       "*|L\u00d72|O:FCNT01\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1303
+        "NEW-PKCTCVBX-SNGL-Lx1": 1305
       },
       "*|L\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 27223
+        "NEW-PKCTCVBX-SNGL-Lx1": 27239
       },
       "*|L\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 261350
+        "NEW-PKCTCVBX-SNGL-Lx1": 261486
       },
       "*|L\u00d72|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7167
+        "NEW-PKCTCVBX-SNGL-Lx1": 7169
       },
       "*|L\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 34612
+        "NEW-PKCTCVBX-SNGL-Lx1": 34628
       },
       "*|L\u00d72|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 122049
+        "NEW-PKCTCVBX-SNGL-Lx1": 122121
       },
       "*|L\u00d72|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2954
       },
       "*|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 1002285
+        "PKCTCVBX-TRIO-Lx1": 1003103
       },
       "*|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 35704
+        "PKCTCVBX-TRIO-Lx1": 35732
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 341
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 5728
+        "PKCTCVBX-TRIO-Lx1": 5730
       },
       "*|L\u00d73|O:AP03\u00d71|O:AP15\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 86
@@ -121224,28 +121244,28 @@
         "PKCTCVBX-TRIO-Lx1": 41
       },
       "*|L\u00d73|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4138
+        "PKCTCVBX-TRIO-Lx1": 4141
       },
       "*|L\u00d73|O:AP03\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1507
       },
       "*|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 8338
+        "PKCTCVBX-TRIO-Lx1": 8345
       },
       "*|L\u00d73|O:AP03\u00d72|O:AP14\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-TRIO-Lx1": 970
       },
       "*|L\u00d73|O:AP03\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1617
+        "PKCTCVBX-TRIO-Lx1": 1618
       },
       "*|L\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 8510
+        "PKCTCVBX-TRIO-Lx1": 8516
       },
       "*|L\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 6622
+        "PKCTCVBX-TRIO-Lx1": 6625
       },
       "*|L\u00d73|O:AP14\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1901
+        "PKCTCVBX-TRIO-Lx1": 1902
       },
       "*|L\u00d73|O:AP15\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 237
@@ -121254,26 +121274,26 @@
         "PKCTCVBX-TRIO-Lx1": 223
       },
       "*|L\u00d73|O:CLMDNT\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 12049
+        "PKCTCVBX-TRIO-Lx1": 12058
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 1899
+        "PKCTCVBX-TRIO-Lx1": 1900
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:PT07C\u00d72|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 55
       },
       "*|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 21223
+        "PKCTCVBX-TRIO-Lx1": 21233
       },
       "*|L\u00d73|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4794
+        "PKCTCVBX-TRIO-Lx1": 4798
       },
       "*|L\u00d73|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2104
+        "PKCTCVBX-TRIO-Lx1": 2106
       },
       "*|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1275,
-        "PKCTCVBX-SNGL-Jx1": 1834
+        "PKCTCVBX-SNGL-Jx1": 1837
       },
       "NV3|J\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 6767
@@ -121387,7 +121407,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 86
       },
       "NV3|L\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 249202
+        "PKCTCVBX-SNGL-Lx1": 249406
       },
       "NV3|L\u00d71|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 559
@@ -121408,7 +121428,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1002
       },
       "NV3|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 5007
+        "PKCTCVBX-SNGL-Lx1": 5016
       },
       "NV3|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 98
@@ -121441,7 +121461,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 78
       },
       "NV3|L\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 135745
+        "PKCTCVBX-SNGL-Lx1": 135869
       },
       "NV3|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Lx1": 30
@@ -121465,10 +121485,10 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 492
       },
       "NV3|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 330433
+        "PKCTCVBX-TRIO-Lx1": 330692
       },
       "NV3|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 9442
+        "PKCTCVBX-TRIO-Lx1": 9451
       },
       "NV3|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 341
@@ -121489,7 +121509,7 @@
         "PKCTCVBX-TRIO-Lx1": 1507
       },
       "NV3|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 3232
+        "PKCTCVBX-TRIO-Lx1": 3234
       },
       "NV3|L\u00d73|O:AP03\u00d72|O:AP14\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-TRIO-Lx1": 970
@@ -121498,7 +121518,7 @@
         "PKCTCVBX-TRIO-Lx1": 995
       },
       "NV3|L\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 4375
+        "PKCTCVBX-TRIO-Lx1": 4377
       },
       "NV3|L\u00d73|O:AP14\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 1650
@@ -121516,13 +121536,13 @@
         "PKCTCVBX-TRIO-Lx1": 55
       },
       "NV3|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4711
+        "PKCTCVBX-TRIO-Lx1": 4713
       },
       "NV3|L\u00d73|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4714
+        "PKCTCVBX-TRIO-Lx1": 4716
       },
       "NV3|L\u00d73|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 47
+        "PKCTCVBX-TRIO-Lx1": 48
       },
       "PA2|B\u00d71|L\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 2083
@@ -121558,19 +121578,19 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 1194
       },
       "PA2|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1361545
+        "PKCTCVBX-SNGL-Jx1": 1362128
       },
       "PA2|J\u00d71|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 24748
+        "PKCTCVBX-SNGL-Jx1": 24759
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 3537
+        "PKCTCVBX-SNGL-Jx1": 3538
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4526
       },
       "PA2|J\u00d71|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 5823
+        "PKCTCVBX-SNGL-Jx1": 5824
       },
       "PA2|J\u00d71|O:AP03\u00d72|O:PT07C\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1194
@@ -121582,43 +121602,43 @@
         "PKCTCVBX-SNGL-Jx1": 1246
       },
       "PA2|J\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 8103
+        "PKCTCVBX-SNGL-Jx1": 8106
       },
       "PA2|J\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2739
+        "PKCTCVBX-SNGL-Jx1": 2740
       },
       "PA2|J\u00d71|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 17
       },
       "PA2|J\u00d71|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 6900
+        "PKCTCVBX-SNGL-Jx1": 6904
       },
       "PA2|J\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 9945
+        "PKCTCVBX-SNGL-Jx1": 9950
       },
       "PA2|J\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1703
       },
       "PA2|J\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 4474
+        "PKCTCVBX-SNGL-Jx1": 4478
       },
       "PA2|J\u00d71|O:SLFRLL\u00d72": {
         "PKCTCVBX-SNGL-Jx1": 1353
       },
       "PA2|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 9893305
+        "PKCTCVBX-SNGL-Jx1": 9899365
       },
       "PA2|J\u00d72|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 488237
+        "PKCTCVBX-SNGL-Jx1": 488521
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 42994
+        "PKCTCVBX-SNGL-Jx1": 43018
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 50854
+        "PKCTCVBX-SNGL-Jx1": 50889
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 34153
+        "PKCTCVBX-SNGL-Jx1": 34168
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d73": {
         "PKCTCVBX-SNGL-Jx1": 1561
@@ -121630,28 +121650,28 @@
         "PKCTCVBX-SNGL-Jx1": 3430
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 1006
+        "PKCTCVBX-SNGL-Jx1": 1007
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 52438
+        "PKCTCVBX-SNGL-Jx1": 52468
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 2386
+        "PKCTCVBX-SNGL-Jx1": 2389
       },
       "PA2|J\u00d72|O:AP03\u00d71|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 631
       },
       "PA2|J\u00d72|O:AP03\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 73317
+        "PKCTCVBX-SNGL-Jx1": 73361
       },
       "PA2|J\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 7767
+        "PKCTCVBX-SNGL-Jx1": 7772
       },
       "PA2|J\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 4218
+        "PKCTCVBX-SNGL-Jx1": 4220
       },
       "PA2|J\u00d72|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 21285
+        "PKCTCVBX-SNGL-Jx1": 21295
       },
       "PA2|J\u00d72|O:AP03\u00d73|O:AP14\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 1338
@@ -121660,13 +121680,13 @@
         "PKCTCVBX-SNGL-Jx1": 1644
       },
       "PA2|J\u00d72|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 111467
+        "PKCTCVBX-SNGL-Jx1": 111525
       },
       "PA2|J\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 16824
+        "PKCTCVBX-SNGL-Jx1": 16832
       },
       "PA2|J\u00d72|O:AP14\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 6442
+        "PKCTCVBX-SNGL-Jx1": 6446
       },
       "PA2|J\u00d72|O:AP15\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 964
@@ -121678,31 +121698,31 @@
         "PKCTCVBX-SNGL-Jx1": 170
       },
       "PA2|J\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 52568
+        "PKCTCVBX-SNGL-Jx1": 52596
       },
       "PA2|J\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 17172
+        "PKCTCVBX-SNGL-Jx1": 17181
       },
       "PA2|J\u00d72|O:FCNT01\u00d72|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 59
       },
       "PA2|J\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 134920
+        "PKCTCVBX-SNGL-Jx1": 134993
       },
       "PA2|J\u00d72|O:PT07C\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 11206
+        "PKCTCVBX-SNGL-Jx1": 11210
       },
       "PA2|J\u00d72|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 61176
+        "PKCTCVBX-SNGL-Jx1": 61210
       },
       "PA2|J\u00d72|O:SSWF\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 441
       },
       "PA2|J\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 289437
+        "PKCTCVBX-SNGL-Jx1": 289634
       },
       "PA2|J\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 19769
+        "PKCTCVBX-SNGL-Jx1": 19782
       },
       "PA2|J\u00d73|O:AP03\u00d71|O:AP14\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 78
@@ -121720,22 +121740,22 @@
         "PKCTCVBX-SNGL-Jx1": 1055
       },
       "PA2|J\u00d73|O:AP03\u00d73": {
-        "PKCTCVBX-SNGL-Jx1": 2403
+        "PKCTCVBX-SNGL-Jx1": 2405
       },
       "PA2|J\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10641
+        "PKCTCVBX-SNGL-Jx1": 10642
       },
       "PA2|J\u00d73|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Jx1": 4134
       },
       "PA2|J\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 10621
+        "PKCTCVBX-SNGL-Jx1": 10630
       },
       "PA2|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3449616
+        "NEW-PKCTCVBX-SNGL-Lx1": 3451574
       },
       "PA2|L\u00d71|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 54448
+        "NEW-PKCTCVBX-SNGL-Lx1": 54464
       },
       "PA2|L\u00d71|O:AP03\u00d71|O:AP14\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 341
@@ -121762,7 +121782,7 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 4477
       },
       "PA2|L\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13821
+        "NEW-PKCTCVBX-SNGL-Lx1": 13822
       },
       "PA2|L\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 471
@@ -121772,104 +121792,104 @@
       },
       "PA2|L\u00d71|O:CLMDNT\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2367,
-        "PKCTCVBX-SNGL-Lx1": 887571
+        "PKCTCVBX-SNGL-Lx1": 888098
       },
       "PA2|L\u00d71|O:CLMDNT\u00d71|O:FCNT01\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 5884
       },
       "PA2|L\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7948
+        "NEW-PKCTCVBX-SNGL-Lx1": 7951
       },
       "PA2|L\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 22002
+        "NEW-PKCTCVBX-SNGL-Lx1": 22006
       },
       "PA2|L\u00d71|O:PT07C\u00d73": {
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "PA2|L\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13518
+        "NEW-PKCTCVBX-SNGL-Lx1": 13519
       },
       "PA2|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 16182413
+        "NEW-PKCTCVBX-SNGL-Lx1": 16192933
       },
       "PA2|L\u00d72|O:AP03\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 707786
+        "NEW-PKCTCVBX-SNGL-Lx1": 708215
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 45659
+        "NEW-PKCTCVBX-SNGL-Lx1": 45694
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 62686
+        "NEW-PKCTCVBX-SNGL-Lx1": 62730
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 72360
+        "NEW-PKCTCVBX-SNGL-Lx1": 72394
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2947
+        "NEW-PKCTCVBX-SNGL-Lx1": 2949
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 20
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 1198,
-        "PKCTCVBX-SNGL-Lx1": 45941
+        "NEW-PKCTCVBX-SNGL-Lx1": 1199,
+        "PKCTCVBX-SNGL-Lx1": 45966
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:CLMDNT\u00d72|O:PT07C\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 15924
+        "PKCTCVBX-SNGL-Lx1": 15929
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 14407
+        "NEW-PKCTCVBX-SNGL-Lx1": 14417
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 3067
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 148801
+        "NEW-PKCTCVBX-SNGL-Lx1": 148885
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 13446
+        "NEW-PKCTCVBX-SNGL-Lx1": 13453
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5079
+        "NEW-PKCTCVBX-SNGL-Lx1": 5085
       },
       "PA2|L\u00d72|O:AP03\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26423
+        "NEW-PKCTCVBX-SNGL-Lx1": 26437
       },
       "PA2|L\u00d72|O:AP03\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 111585
+        "NEW-PKCTCVBX-SNGL-Lx1": 111653
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 2879
+        "NEW-PKCTCVBX-SNGL-Lx1": 2881
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 4934
+        "PKCTCVBX-SNGL-Lx1": 4936
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5191
+        "NEW-PKCTCVBX-SNGL-Lx1": 5192
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 26948
+        "NEW-PKCTCVBX-SNGL-Lx1": 26958
       },
       "PA2|L\u00d72|O:AP03\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 369
+        "NEW-PKCTCVBX-SNGL-Lx1": 378
       },
       "PA2|L\u00d72|O:AP03\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 9204
+        "NEW-PKCTCVBX-SNGL-Lx1": 9207
       },
       "PA2|L\u00d72|O:AP14\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 141142
+        "NEW-PKCTCVBX-SNGL-Lx1": 141218
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:CLMDNT\u00d72": {
-        "PKCTCVBX-SNGL-Lx1": 14453
+        "PKCTCVBX-SNGL-Lx1": 14458
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 40200
+        "NEW-PKCTCVBX-SNGL-Lx1": 40218
       },
       "PA2|L\u00d72|O:AP14\u00d71|O:PT07C\u00d73": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 4886
+        "NEW-PKCTCVBX-SNGL-Lx1": 4887
       },
       "PA2|L\u00d72|O:AP14\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 5235
+        "NEW-PKCTCVBX-SNGL-Lx1": 5237
       },
       "PA2|L\u00d72|O:AP15\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1355
@@ -121884,51 +121904,51 @@
         "NEW-PKCTCVBX-SNGL-Lx1": 30
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3172,
-        "PKCTCVBX-SNGL-Lx1": 715694
+        "NEW-PKCTCVBX-SNGL-Lx1": 3173,
+        "PKCTCVBX-SNGL-Lx1": 716145
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:FCNT01\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 13917
+        "PKCTCVBX-SNGL-Lx1": 13924
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 294,
-        "PKCTCVBX-SNGL-Lx1": 13449
+        "PKCTCVBX-SNGL-Lx1": 13455
       },
       "PA2|L\u00d72|O:CLMDNT\u00d72|O:PT07C\u00d73|O:SLFRLL\u00d71": {
         "PKCTCVBX-SNGL-Lx1": 805
       },
       "PA2|L\u00d72|O:EMRCRD\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 3659
+        "NEW-PKCTCVBX-SNGL-Lx1": 3673
       },
       "PA2|L\u00d72|O:FCNT01\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 113033
+        "NEW-PKCTCVBX-SNGL-Lx1": 113094
       },
       "PA2|L\u00d72|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 27066
+        "NEW-PKCTCVBX-SNGL-Lx1": 27082
       },
       "PA2|L\u00d72|O:PT07C\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 260444
+        "NEW-PKCTCVBX-SNGL-Lx1": 260580
       },
       "PA2|L\u00d72|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 7167
+        "NEW-PKCTCVBX-SNGL-Lx1": 7169
       },
       "PA2|L\u00d72|O:PT07C\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 34612
+        "NEW-PKCTCVBX-SNGL-Lx1": 34628
       },
       "PA2|L\u00d72|O:SLFRLL\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 121557
+        "NEW-PKCTCVBX-SNGL-Lx1": 121629
       },
       "PA2|L\u00d72|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 2951
       },
       "PA2|L\u00d73": {
-        "PKCTCVBX-TRIO-Lx1": 670361
+        "PKCTCVBX-TRIO-Lx1": 670919
       },
       "PA2|L\u00d73|O:AP03\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 26262
+        "PKCTCVBX-TRIO-Lx1": 26281
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:AP14\u00d71|O:FCNT01\u00d71|O:PT07C\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2398
+        "PKCTCVBX-TRIO-Lx1": 2400
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:AP15\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 86
@@ -121937,13 +121957,13 @@
         "PKCTCVBX-TRIO-Lx1": 30
       },
       "PA2|L\u00d73|O:AP03\u00d71|O:PT07C\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4138
+        "PKCTCVBX-TRIO-Lx1": 4141
       },
       "PA2|L\u00d73|O:AP03\u00d72": {
-        "PKCTCVBX-TRIO-Lx1": 5106
+        "PKCTCVBX-TRIO-Lx1": 5111
       },
       "PA2|L\u00d73|O:AP14\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 4972
+        "PKCTCVBX-TRIO-Lx1": 4975
       },
       "PA2|L\u00d73|O:AP15\u00d71|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
         "PKCTCVBX-TRIO-Lx1": 59
@@ -121952,35 +121972,35 @@
         "PKCTCVBX-TRIO-Lx1": 64
       },
       "PA2|L\u00d73|O:FCNT01\u00d71|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 16512
+        "PKCTCVBX-TRIO-Lx1": 16520
       },
       "PA2|L\u00d73|O:SLFRLL\u00d71": {
-        "PKCTCVBX-TRIO-Lx1": 2057
+        "PKCTCVBX-TRIO-Lx1": 2058
       },
       "PA2|O:SSWF\u00d71": {
         "NEW-PKCTCVBX-SNGL-Lx1": 1275,
-        "PKCTCVBX-SNGL-Jx1": 1834
+        "PKCTCVBX-SNGL-Jx1": 1837
       },
       "TO1|J\u00d71": {
-        "PKCTCVBX-SNGL-Jx1": 20571
+        "PKCTCVBX-SNGL-Jx1": 20577
       },
       "TO1|J\u00d72": {
-        "PKCTCVBX-SNGL-Jx1": 53135
+        "PKCTCVBX-SNGL-Jx1": 53147
       },
       "TO1|L\u00d71": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 29019
+        "NEW-PKCTCVBX-SNGL-Lx1": 29029
       },
       "TO1|L\u00d71|O:CLMDNT\u00d71": {
-        "PKCTCVBX-SNGL-Lx1": 5350
+        "PKCTCVBX-SNGL-Lx1": 5354
       },
       "TO1|L\u00d72": {
-        "NEW-PKCTCVBX-SNGL-Lx1": 80679
+        "NEW-PKCTCVBX-SNGL-Lx1": 80699
       },
       "TO1|L\u00d72|O:CLMDNT\u00d72": {
         "PKCTCVBX-SNGL-Lx1": 37
       }
     },
-    "pages": 359,
+    "pages": 360,
     "schema": 1,
     "script_version": "1.7.0",
     "storage_model": {
@@ -122003,9 +122023,9 @@
       "TO1": "Toronto"
     },
     "warnings": [
-      "14 orders had no cost estimate from ShipMonk yet - their cost is $0 until ShipMonk fills it in (re-fetched every run)",
+      "15 orders had no cost estimate from ShipMonk yet - their cost is $0 until ShipMonk fills it in (re-fetched every run)",
       "29 orders came back with no order_type (counted as D2C); samples: [{'order_number': '112-4673245-5121842', 'store': 'Cattasaurus - Amazon USA', 'status': 'cancelled', 'shipped': False}, {'order_number': '291140', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'fulfilled', 'shipped': False}, {'order_number': '287777', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'fulfilled', 'shipped': False}, {'order_number': '276403', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'cancelled', 'shipped': False}, {'order_number': '284130', 'store': 'Cattasaurus - shoproxstore - Shopify', 'status': 'cancelled', 'shipped': False}]",
-      "9170 orders had no packaging line in the API - their box (9492 boxes) was inferred from the orders that list it (NV3 9067/9246, PA2 103/693)",
+      "9195 orders had no packaging line in the API - their box (9518 boxes) was inferred from the orders that list it (NV3 9091/9270, PA2 104/694)",
       "charges stated in CAD (163.35 CAD this run) converted to USD at 0.73 - set SHIPMONK_FX_TO_USD to the rate on ShipMonk's invoice if it differs"
     ]
   },
@@ -122207,52 +122227,52 @@
   "timezone": "America/Los_Angeles",
   "totals": {
     "last_30d": {
-      "cost_missing_orders": 14,
-      "orders": 25416,
-      "orders_onhold": 497,
-      "orders_shipped": 23183,
-      "orders_unshipped": 2233,
-      "packages": 23769,
-      "packaging_cost": 327.4,
-      "packaging_orders_est": 6004,
-      "packaging_units": 25204,
-      "packaging_units_est": 6313,
-      "pick_pack_cost": 59672.18,
-      "shipping_cost": 511997.59,
-      "total_cost": 571997.17,
-      "units": 50193
+      "cost_missing_orders": 15,
+      "orders": 25430,
+      "orders_onhold": 500,
+      "orders_shipped": 23226,
+      "orders_unshipped": 2204,
+      "packages": 23807,
+      "packaging_cost": 328.0,
+      "packaging_orders_est": 6008,
+      "packaging_units": 25219,
+      "packaging_units_est": 6318,
+      "pick_pack_cost": 59686.06,
+      "shipping_cost": 512261.38,
+      "total_cost": 572275.44,
+      "units": 50226
     },
     "mtd": {
-      "cost_missing_orders": 14,
-      "orders": 20729,
-      "orders_onhold": 497,
-      "orders_shipped": 18498,
-      "orders_unshipped": 2231,
-      "packages": 19023,
-      "packaging_cost": 265.5,
-      "packaging_orders_est": 4822,
-      "packaging_units": 20623,
-      "packaging_units_est": 5125,
-      "pick_pack_cost": 49386.98,
-      "shipping_cost": 418528.67,
-      "total_cost": 468181.15,
-      "units": 41593
+      "cost_missing_orders": 15,
+      "orders": 20743,
+      "orders_onhold": 500,
+      "orders_shipped": 18541,
+      "orders_unshipped": 2202,
+      "packages": 19061,
+      "packaging_cost": 266.1,
+      "packaging_orders_est": 4826,
+      "packaging_units": 20638,
+      "packaging_units_est": 5130,
+      "pick_pack_cost": 49400.86,
+      "shipping_cost": 418792.46,
+      "total_cost": 468459.42,
+      "units": 41626
     },
     "today": {
-      "cost_missing_orders": 8,
-      "orders": 116,
-      "orders_onhold": 37,
+      "cost_missing_orders": 9,
+      "orders": 130,
+      "orders_onhold": 39,
       "orders_shipped": 0,
-      "orders_unshipped": 116,
+      "orders_unshipped": 130,
       "packages": 0,
       "packaging_cost": 0.0,
-      "packaging_orders_est": 59,
-      "packaging_units": 127,
-      "packaging_units_est": 76,
-      "pick_pack_cost": 359.7,
-      "shipping_cost": 2316.84,
-      "total_cost": 2676.54,
-      "units": 256
+      "packaging_orders_est": 63,
+      "packaging_units": 142,
+      "packaging_units_est": 81,
+      "pick_pack_cost": 402.36,
+      "shipping_cost": 2580.63,
+      "total_cost": 2982.99,
+      "units": 289
     }
   },
   "window": {
