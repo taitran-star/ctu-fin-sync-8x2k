@@ -1,23 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-29T13:38:17Z",
+ "generated_at": "2026-12-29T20:58:35Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2026-12-29",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3828,
-  "charges": 961,
+  "transactions_read": 3833,
+  "charges": 962,
   "stats": {
-   "status:posted": 2943,
+   "status:posted": 2945,
    "rail:rtp": 17,
-   "rail:ach": 1049,
+   "rail:ach": 1052,
    "rail:fee": 120,
    "rail:wire": 40,
-   "status:failed": 885,
-   "rail:card": 2086,
-   "rail:other": 516
+   "status:failed": 886,
+   "rail:card": 2088,
+   "rail:other": 516,
+   "status:pending": 2
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -212,7 +213,7 @@
    "ADS_CARD": 940126.97,
    "AGENCY": 20000.0,
    "KLV": 12105.0,
-   "MC": 8028.48,
+   "MC": 8127.48,
    "MT": 2533.8,
    "SBW": 13000.0,
    "SHOP": 20054.08,
@@ -330,7 +331,7 @@
   "2026-12": {
    "AGENCY": 20000.0,
    "KLV": 12105.0,
-   "MC": 8219.31,
+   "MC": 8318.31,
    "MT": 2846.56,
    "SBW": 13000.0,
    "SHOP": 20054.08,
@@ -391,7 +392,9 @@
    "TAX": 12.5
   }
  },
- "pending": {},
+ "pending": {
+  "SHOP": -54724.98
+ },
  "charges": [
   {
    "d": "2026-04-02",
@@ -8817,6 +8820,14 @@
    "v": "Higgsfield",
    "l": "MC",
    "a": 240.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-29",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 99.0,
    "k": "card",
    "cy": "U"
   },
