@@ -1,0 +1,53 @@
+name: Cattasaurus Amazon Wisconsin raw reports (one-off, encrypted)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/wi_raw.trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-wi-check
+  cancel-in-progress: false
+
+jobs:
+  raw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch original reports
+        env:
+          REPORT_TIMEZONE: America/Los_Angeles
+          TIME_BUDGET_MIN: "85"
+          AMAZON_SP_API_CLIENT_ID: ${{ secrets.AMAZON_SP_API_CLIENT_ID }}
+          AMAZON_SP_API_CLIENT_SECRET: ${{ secrets.AMAZON_SP_API_CLIENT_SECRET }}
+          AMAZON_SP_API_REFRESH_TOKEN: ${{ secrets.AMAZON_SP_API_REFRESH_TOKEN }}
+        run: python fetch_amazon_wi_raw.py
+      - name: Encrypt and commit
+        if: always()
+        run: |
+          mkdir -p wi_raw data
+          tar czf /tmp/wi_raw.tgz wi_raw
+          openssl rand -hex 32 > /tmp/k
+          openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:/tmp/k -in /tmp/wi_raw.tgz -out data/wi_raw.enc
+          openssl pkeyutl -encrypt -pubin -inkey .github/wi_raw_pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k -out data/wi_raw.key.enc
+          rm -rf wi_raw /tmp/k /tmp/wi_raw.tgz
+          ls -la data/wi_raw.enc
+          git config user.name "cattasaurus-amazon-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/wi_raw.enc data/wi_raw.key.enc data/wi_raw_status.json 2>/dev/null || git add data/wi_raw.enc data/wi_raw.key.enc
+          git commit -m "Amazon Wisconsin raw reports, encrypted ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
