@@ -111,6 +111,7 @@ def run_reports(token, jobs, handler):
                 log(f"{j['label']}: createReport HTTP {e.code}")
                 todo.pop(0)
             except RuntimeError:
+                todo.append(todo.pop(0))                # throttled: let the next report type try, come back to this one later
                 next_create = time.time() + 61          # quota: 1 per minute once the burst is used
         for item in list(pending):
             j, rid, t_req = item

@@ -59,7 +59,8 @@ def main():
     def on_full(job, text):
         save(slug(job["label"]) + ".txt", text or "")
         return max(0, len((text or "").splitlines()) - 1)
-    status.update(w.run_reports(tok, jobs, on_full))
+    full_jobs = [j for j in jobs if not j['label'].endswith('2025-07_to_2025-12')]   # that chunk was already exported
+    full_jobs = [j for j in full_jobs if j['type'] != 'GET_LEDGER_SUMMARY_VIEW_DATA'] + [j for j in full_jobs if j['type'] == 'GET_LEDGER_SUMMARY_VIEW_DATA']
 
     # 3) All Orders report: original rows (all columns) of orders shipped to Wisconsin
     header, rows, seen = [None], [], set()
@@ -95,7 +96,9 @@ def main():
             s = datetime(y, 3 * q + 1, 1, tzinfo=timezone.utc)
             e = datetime(y + (q == 3), (3 * q + 4 - 1) % 12 + 1, 1, tzinfo=timezone.utc) - timedelta(seconds=1)
             jobs.append({"label": f"sales_tax_report_{y}Q{q + 1}", "type": "GET_FLAT_FILE_SALES_TAX_DATA", "start": s, "end": e})
-    status.update(w.run_reports(tok, jobs, on_tax))
+    def on_any(job, text):
+        return on_tax(job, text) if job['type'] == 'GET_FLAT_FILE_SALES_TAX_DATA' else on_full(job, text)
+    status.update(w.run_reports(tok, full_jobs + jobs, on_any))
 
     info = {"generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "status": {k: str(v) for k, v in status.items()}, "files": sorted(os.listdir(OUT))}
     save("_status.json", json.dumps(info, indent=1))
