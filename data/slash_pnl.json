@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-30T13:38:07Z",
+ "generated_at": "2026-12-30T20:27:27Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
@@ -8,17 +8,16 @@
   "to": "2026-12-30",
   "timezone": "America/Los_Angeles",
   "transactions_read": 3856,
-  "charges": 965,
+  "charges": 968,
   "stats": {
-   "status:posted": 2956,
+   "status:posted": 2959,
    "rail:rtp": 17,
    "rail:ach": 1055,
    "rail:fee": 120,
    "rail:wire": 40,
    "status:failed": 897,
    "rail:card": 2106,
-   "rail:other": 518,
-   "status:pending": 3
+   "rail:other": 518
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -212,9 +211,10 @@
   "2026-12": {
    "ADS_CARD": 940126.97,
    "AGENCY": 20000.0,
+   "AI": 24.91,
    "KLV": 12105.0,
-   "MC": 8325.48,
-   "MT": 2533.8,
+   "MC": 9185.48,
+   "MT": 2544.97,
    "SBW": 13000.0,
    "SHOP": 20054.08,
    "SUP": 29002.36,
@@ -330,9 +330,10 @@
   },
   "2026-12": {
    "AGENCY": 20000.0,
+   "AI": 24.91,
    "KLV": 12105.0,
-   "MC": 8516.31,
-   "MT": 2846.56,
+   "MC": 9376.31,
+   "MT": 2857.73,
    "SBW": 13000.0,
    "SHOP": 20054.08,
    "SUP": 29002.36,
@@ -392,11 +393,7 @@
    "TAX": 12.5
   }
  },
- "pending": {
-  "MC": 860.0,
-  "AI": 24.91,
-  "MT": 11.17
- },
+ "pending": {},
  "charges": [
   {
    "d": "2026-04-02",
@@ -8851,6 +8848,14 @@
   },
   {
    "d": "2026-12-30",
+   "v": "Cloudflare",
+   "l": "MT",
+   "a": 11.17,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-30",
    "v": "Higgsfield",
    "l": "MC",
    "a": 99.0,
@@ -8864,6 +8869,23 @@
    "a": 99.0,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-30",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 860.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-30",
+   "v": "OpenAI",
+   "l": "AI",
+   "a": 24.91,
+   "k": "card",
+   "cy": "M",
+   "fx": "VND"
   },
   {
    "d": "2026-12-30",
