@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-29T20:58:35Z",
+ "generated_at": "2026-12-30T13:38:07Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-29",
+  "to": "2026-12-30",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3833,
-  "charges": 962,
+  "transactions_read": 3856,
+  "charges": 965,
   "stats": {
-   "status:posted": 2945,
+   "status:posted": 2956,
    "rail:rtp": 17,
-   "rail:ach": 1052,
+   "rail:ach": 1055,
    "rail:fee": 120,
    "rail:wire": 40,
-   "status:failed": 886,
-   "rail:card": 2088,
-   "rail:other": 516,
-   "status:pending": 2
+   "status:failed": 897,
+   "rail:card": 2106,
+   "rail:other": 518,
+   "status:pending": 3
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -213,14 +213,14 @@
    "ADS_CARD": 940126.97,
    "AGENCY": 20000.0,
    "KLV": 12105.0,
-   "MC": 8127.48,
+   "MC": 8325.48,
    "MT": 2533.8,
    "SBW": 13000.0,
    "SHOP": 20054.08,
    "SUP": 29002.36,
    "SW": 1489.58,
    "TAX": 2475.0,
-   "UPW": 1548.09
+   "UPW": 2052.47
   }
  },
  "accrual": {
@@ -331,14 +331,14 @@
   "2026-12": {
    "AGENCY": 20000.0,
    "KLV": 12105.0,
-   "MC": 8318.31,
+   "MC": 8516.31,
    "MT": 2846.56,
    "SBW": 13000.0,
    "SHOP": 20054.08,
    "SUP": 29002.36,
    "SW": 1489.58,
    "TAX": 2393.76,
-   "UPW": 1548.09
+   "UPW": 2052.47
   },
   "2027-01": {
    "MC": 190.83,
@@ -393,7 +393,9 @@
   }
  },
  "pending": {
-  "SHOP": -54724.98
+  "MC": 860.0,
+  "AI": 24.91,
+  "MT": 11.17
  },
  "charges": [
   {
@@ -8846,6 +8848,30 @@
    "a": 99.0,
    "k": "card",
    "cy": "U"
+  },
+  {
+   "d": "2026-12-30",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 99.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-30",
+   "v": "Higgsfield",
+   "l": "MC",
+   "a": 99.0,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2026-12-30",
+   "v": "Upwork",
+   "l": "UPW",
+   "a": 504.38,
+   "k": "card",
+   "cy": "W"
   }
  ],
  "unclassified_card": [
@@ -8983,6 +9009,12 @@
   },
   {
    "v": "VERCEL INC.",
+   "m": "2026-12",
+   "a": 20.0,
+   "n": 1
+  },
+  {
+   "v": "FAL FEATURES LABELS",
    "m": "2026-12",
    "a": 20.0,
    "n": 1
