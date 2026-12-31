@@ -1,16 +1,19 @@
 // Cattasaurus Dashboard — the whole server side in ONE file (Cloudflare Pages Functions catch-all).
 //
 // Every request to the site comes through here:
-//   1. sign-in gate — two kinds of account:
-//        · the OWNER: DASH_PASSWORD (Pages > Settings > Variables and Secrets, type Secret) — email left empty on the
-//          sign-in page; always an admin and sees every page. Not set => the site shows a setup notice.
+//   1. sign-in gate — every person signs in with their own account:
 //        · USERS: email + their own password, stored in the Cloudflare KV namespace bound as USERS
 //          (Pages > Settings > Bindings > KV namespace, variable name USERS). An admin adds a user on /users with the
 //          pages (tabs) that user may see and gets an invite link (valid 7 days, single use) on which the user sets a
 //          password. Password hashes = PBKDF2-SHA256 (100k rounds, per-user salt); the password itself is never stored.
+//        · the shared OWNER password (DASH_PASSWORD, email left empty) is SWITCHED OFF since 31/12/2026: nobody can sign
+//          in with it and every session it ever issued is refused. Emergency only (every admin locked out): add the
+//          Pages variable OWNER_LOGIN = on and retry the deployment, sign in with the email box empty, fix the accounts
+//          on /users, then delete the variable again.
 //      Session = HttpOnly cookie "v2.<exp>.<who>.<pwver>.<signature>", signature = HMAC-SHA256(SESSION_SECRET or
 //      DASH_PASSWORD) valid SESSION_DAYS days; a user's sessions die when their password is reset / they are deactivated
-//      (pwver changes), the owner's when DASH_PASSWORD changes. The old owner cookie "<exp>.<signature>" is still accepted.
+//      (pwver changes). DASH_PASSWORD is therefore still needed as the signing key (unless SESSION_SECRET is set):
+//      do not delete it — changing it signs every user out and kills pending invite links.
 //      Wrong password => 1.5 s delay + 401. Public: /login, /logout, /invite, /robots.txt, brand files.
 //   2. permissions — a user sees only the pages in their list (exec, sales, marketing, pnl, inventory, opex, data on
 //      /pnl; sns = /sns) and only the /data files those pages need (VIEW_FILES); everything else answers 403.
@@ -105,8 +108,8 @@ export async function onRequest(context) {
   if (path === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
   if (path === '/sw.js') return asset(await env.ASSETS.fetch(request), 'no-cache');   // service worker: public, always revalidated so updates land
   if (PUBLIC_ASSET.test(path)) return asset(await env.ASSETS.fetch(request), 'public, max-age=604800');
-  if (!env.DASH_PASSWORD) return setupPage();
-  if (path === '/login') return request.method === 'POST' ? handleLogin(request, env, url) : loginPage(url, null, 200, '');
+  if (!secretOf(env)) return setupPage();
+  if (path === '/login') return request.method === 'POST' ? handleLogin(request, env, url) : loginPage(url, null, 200, '', ownerAllowed(env));
   if (path === '/logout') return logout(url);
   if (path === '/invite') return request.method === 'POST' ? handleInviteAccept(request, env, url) : invitePage(request, env, url, null);
 
@@ -114,7 +117,7 @@ export async function onRequest(context) {
   const me = await currentUser(request, env);
   if (!me) {
     if (path.startsWith('/data/') || path.startsWith('/api/')) return json({ error: 'unauthorized' }, 401);
-    return loginPage(url, null, 401, '');
+    return loginPage(url, null, 401, '', ownerAllowed(env));
   }
 
   if (path === '/api/refresh') return handleRefresh(request, env, url, me);   // V12.18: "Cập nhật ngay" button (Data tab)
@@ -311,13 +314,14 @@ async function currentUser(request, env) {
     if (!(await safeEqual(secretOf(env), sig, want))) return null;
     const epoch = await sessionEpoch(env);
     if (epoch && exp - SESSION_DAYS * 86400000 < epoch) return null;   // issued before "sign out every device"
-    if (sub === 'owner') return ownerIdentity();
+    if (sub === 'owner') return ownerAllowed(env) ? ownerIdentity() : null;   // shared-password sessions: refused unless OWNER_LOGIN = on
     const email = b64uDecode(sub);
     const u = await getUser(env, email);
     if (!u || !u.active || String(u.pwver || 0) !== ver || !u.hash) return null;   // deactivated / password reset / never set
     return userIdentity(u);
   }
   // legacy owner cookie "exp.sig" signed with DASH_PASSWORD — accepted only until the first "sign out every device"
+  if (!ownerAllowed(env)) return null;
   const i = raw.indexOf('.');
   if (i < 0) return null;
   if (await sessionEpoch(env)) return null;
@@ -329,6 +333,8 @@ async function currentUser(request, env) {
 }
 
 function secretOf(env) { return env.SESSION_SECRET || env.DASH_PASSWORD; }
+// The shared owner password is off by default (31/12/2026). Emergency switch: Pages variable OWNER_LOGIN = on.
+function ownerAllowed(env) { return !!env.DASH_PASSWORD && String(env.OWNER_LOGIN || '').trim().toLowerCase() === 'on'; }
 
 // ---------- "sign out every device" (KV meta:session_epoch) ----------
 let epochCache = { store: null, v: 0, at: 0 };
@@ -448,15 +454,16 @@ async function handleLogin(request, env, url) {
     email = normEmail(form.get('email'));
     pw = String(form.get('password') || '');
   } catch (e) { pw = ''; }
-  const fail = async (msg) => { await new Promise((r) => setTimeout(r, 1500)); return loginPage(url, msg, 401, email); };
+  const fail = async (msg) => { await new Promise((r) => setTimeout(r, 1500)); return loginPage(url, msg, 401, email, ownerAllowed(env)); };
   if (!pw) return fail('Nhập mật khẩu.');
   if (!email) {
-    // owner: the shared DASH_PASSWORD
+    if (!ownerAllowed(env)) return fail('Nhập email của bạn — mỗi người đăng nhập bằng tài khoản riêng.');
+    // owner: the shared DASH_PASSWORD (emergency switch only)
     if (!(await safeEqual(env.DASH_PASSWORD, pw, env.DASH_PASSWORD))) return fail('Mật khẩu chưa đúng, thử lại.');
     return new Response(null, { status: 303, headers: { Location: '/', 'Set-Cookie': await sessionCookie(env, 'owner', '0', url) } });
   }
   if (!validEmail(email)) return fail('Email chưa đúng định dạng.');
-  if (!kv(env)) return fail('Đăng nhập bằng email chưa bật (chưa có KV USERS). Dùng mật khẩu chung với ô email để trống.');
+  if (!kv(env)) return fail('Đăng nhập bằng email chưa bật (chưa có KV USERS).' + (ownerAllowed(env) ? ' Dùng mật khẩu chung với ô email để trống.' : ''));
   const u = await getUser(env, email);
   if (!u || !u.active || !u.hash) return fail(u && !u.hash ? 'Tài khoản chưa đặt mật khẩu — mở link mời admin đã gửi.' : 'Email hoặc mật khẩu chưa đúng.');
   if (!(await verifyPassword(u, pw))) return fail('Email hoặc mật khẩu chưa đúng.');
@@ -864,14 +871,14 @@ function shell(title, body, status, extraHead, bodyClass) {
   return new Response(html, { status: status || 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
 }
 
-function loginPage(url, error, status, email) {
+function loginPage(url, error, status, email, owner) {
   const body = `<form class="card" method="post" action="/login" autocomplete="on">
   <div class="band"><div class="band-text"><div class="eyebrow">Dashboard nội bộ</div><img class="wm light" src="/img/logo-h-pine.png" alt="Cattasaurus" width="1000" height="327"><img class="wm dark" src="/img/logo-h-pistachio.png" alt="" aria-hidden="true" width="1000" height="327"><div class="fun">meow… ai đó?</div></div><img class="mascot" src="/img/mascot-curious.png" alt="" aria-hidden="true" width="556" height="720"></div>
   <div class="body">
   <h1>Đăng nhập</h1>
-  <p>Trang nội bộ — nhập email và mật khẩu của bạn. Chủ dashboard: để trống email, nhập mật khẩu chung.</p>
+  <p>Trang nội bộ — nhập email và mật khẩu của bạn.${owner ? ' Chủ dashboard (chế độ khẩn cấp): để trống email, nhập mật khẩu chung.' : ''}</p>
   <label for="email">Email</label>
-  <input id="email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="${escapeHtml(email || '')}" placeholder="ten@cattasaurus.com">
+  <input id="email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="${escapeHtml(email || '')}" placeholder="ten@cattasaurus.com"${owner ? '' : ' required'}>
   <label for="password" style="margin-top:12px">Mật khẩu</label>
   <input id="password" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required>
   ${error ? `<div class="err" role="alert">${escapeHtml(error)}</div>` : ''}

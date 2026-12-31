@@ -52,7 +52,10 @@ Manage DNS settings, hoặc nơi mua domain). Không sửa bản ghi `cattasauru
 
 ## Vận hành
 
-* **Đổi mật khẩu**: sửa `DASH_PASSWORD` → Retry deployment. Mọi thiết bị phải đăng nhập lại.
+* **Đăng nhập**: mỗi người dùng email + mật khẩu riêng (admin mời trên `/users`). Mật khẩu chung đã TẮT từ 31/12/2026 —
+  `DASH_PASSWORD` chỉ còn là khoá ký phiên đăng nhập: đừng xoá; đổi giá trị = mọi người phải đăng nhập lại và link mời đang chờ hết hiệu lực.
+* **Khẩn cấp (mọi admin đều không vào được)**: Cloudflare → Settings → Variables and Secrets → thêm biến `OWNER_LOGIN` = `on` → Retry deployment →
+  đăng nhập với ô email để trống + `DASH_PASSWORD` → sửa tài khoản trên `/users` → xoá biến `OWNER_LOGIN` → Retry deployment.
 * **Đăng xuất một thiết bị**: mở `/logout`.
 * **Sửa bảng P&L**: sửa template `cattasaurus-pnl.html` → chạy `python3 build_site.py` → upload lại
   `pnl.html` và `pnl.js` vào `site/public` trên repo (2 file, ghi đè).
