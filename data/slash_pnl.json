@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T13:37:46Z",
+ "generated_at": "2027-01-01T21:01:50Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
   "to": "2027-01-01",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3880,
-  "charges": 975,
+  "transactions_read": 3882,
+  "charges": 978,
   "stats": {
-   "status:posted": 2972,
+   "status:posted": 2976,
    "rail:rtp": 17,
    "rail:ach": 1059,
-   "rail:fee": 120,
+   "rail:fee": 121,
    "rail:wire": 40,
    "status:failed": 903,
-   "rail:card": 2122,
+   "rail:card": 2123,
    "rail:other": 522,
-   "status:pending": 5
+   "status:pending": 3
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -222,6 +222,10 @@
    "SW": 1489.58,
    "TAX": 2475.0,
    "UPW": 2052.47
+  },
+  "2027-01": {
+   "MC": 263.75,
+   "MT": 52.47
   }
  },
  "accrual": {
@@ -343,8 +347,8 @@
    "UPW": 2052.47
   },
   "2027-01": {
-   "MC": 190.83,
-   "MT": 312.76,
+   "MC": 454.58,
+   "MT": 365.23,
    "TAX": 68.76
   },
   "2027-02": {
@@ -395,9 +399,7 @@
   }
  },
  "pending": {
-  "MC": 105.5,
-  "SW": 95.95,
-  "MT": 52.47
+  "SW": 95.95
  },
  "charges": [
   {
@@ -8956,6 +8958,30 @@
    "a": 11633.26,
    "k": "card",
    "cy": "M"
+  },
+  {
+   "d": "2027-01-01",
+   "v": "Cloudflare",
+   "l": "MT",
+   "a": 52.47,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2027-01-01",
+   "v": "OpenRouter",
+   "l": "MC",
+   "a": 105.5,
+   "k": "card",
+   "cy": "U"
+  },
+  {
+   "d": "2027-01-01",
+   "v": "OpenRouter",
+   "l": "MC",
+   "a": 158.25,
+   "k": "card",
+   "cy": "U"
   }
  ],
  "unclassified_card": [
