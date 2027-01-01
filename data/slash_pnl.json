@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-31T20:42:59Z",
+ "generated_at": "2027-01-01T13:37:46Z",
  "meta": {
   "source": "Slash API (read-only key)",
   "script_version": "1.4",
   "from": "2026-04-01",
-  "to": "2026-12-31",
+  "to": "2027-01-01",
   "timezone": "America/Los_Angeles",
-  "transactions_read": 3868,
-  "charges": 973,
+  "transactions_read": 3880,
+  "charges": 975,
   "stats": {
-   "status:posted": 2968,
+   "status:posted": 2972,
    "rail:rtp": 17,
-   "rail:ach": 1058,
+   "rail:ach": 1059,
    "rail:fee": 120,
    "rail:wire": 40,
-   "status:failed": 899,
-   "rail:card": 2113,
-   "rail:other": 520,
-   "status:pending": 1
+   "status:failed": 903,
+   "rail:card": 2122,
+   "rail:other": 522,
+   "status:pending": 5
   },
   "lines": {
    "SHOP": "Shopify plan + apps billed by Shopify",
@@ -217,7 +217,7 @@
    "MC": 9553.33,
    "MT": 2583.97,
    "SBW": 13000.0,
-   "SHOP": 20054.08,
+   "SHOP": 35936.45,
    "SUP": 29002.36,
    "SW": 1489.58,
    "TAX": 2475.0,
@@ -336,7 +336,7 @@
    "MC": 9744.16,
    "MT": 2896.73,
    "SBW": 13000.0,
-   "SHOP": 20054.08,
+   "SHOP": 35936.45,
    "SUP": 29002.36,
    "SW": 1489.58,
    "TAX": 2393.76,
@@ -394,7 +394,11 @@
    "TAX": 12.5
   }
  },
- "pending": {},
+ "pending": {
+  "MC": 105.5,
+  "SW": 95.95,
+  "MT": 52.47
+ },
  "charges": [
   {
    "d": "2026-04-02",
@@ -8934,6 +8938,22 @@
    "v": "Sellerboard",
    "l": "MT",
    "a": 39.0,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-31",
+   "v": "Shopify",
+   "l": "SHOP",
+   "a": 4249.11,
+   "k": "card",
+   "cy": "M"
+  },
+  {
+   "d": "2026-12-31",
+   "v": "Shopify",
+   "l": "SHOP",
+   "a": 11633.26,
    "k": "card",
    "cy": "M"
   }
