@@ -116,7 +116,7 @@
         "sales": 3129.93
       },
       "unknown": {
-        "orders": 194,
+        "orders": 195,
         "sales": 6604.52
       }
     }
@@ -407344,6 +407344,10 @@
           "meta_paid": {
             "orders": 3,
             "sales": 719.0
+          },
+          "unknown": {
+            "orders": 1,
+            "sales": 0.0
           }
         },
         "journeys": {
@@ -407358,6 +407362,10 @@
           "meta_paid>organic_search": {
             "orders": 1,
             "sales": 129.0
+          },
+          "unknown>unknown": {
+            "orders": 1,
+            "sales": 0.0
           }
         },
         "last_touch": {
@@ -407381,11 +407389,18 @@
             "paid_first": 1,
             "returning": 0,
             "sales": 129.0
+          },
+          "unknown": {
+            "new": 1,
+            "orders": 1,
+            "paid_first": 0,
+            "returning": 0,
+            "sales": 0.0
           }
         },
         "no_journey": 0,
         "orders": 5,
-        "pending": 1
+        "pending": 0
       },
       "discounts": 486.0,
       "fees_missing_orders": 1,
@@ -407482,7 +407497,7 @@
       "total_sales": 867.82
     }
   },
-  "generated_at": "2027-01-01T11:37:14Z",
+  "generated_at": "2027-01-01T12:07:14Z",
   "meta": {
     "api_cost_actual": 127797,
     "api_cost_requested_max": 442,
@@ -407496,9 +407511,9 @@
       "journeys_deferred": 2459,
       "journeys_missing": 0,
       "journeys_moments_truncated": 2,
-      "journeys_no_session": 1109,
-      "journeys_pending": 1,
-      "journeys_ready": 29747,
+      "journeys_no_session": 1110,
+      "journeys_pending": 0,
+      "journeys_ready": 29748,
       "journeys_resolved_by_moments": 2174,
       "journeys_unresolved": 0,
       "late_orders_scanned": 6341,
@@ -407721,7 +407736,6 @@
     "script_version": "2.4",
     "throttled_waits": 0,
     "warnings": [
-      "1 orders not attributed by Shopify yet (customerJourneySummary.ready=false, normal for the newest orders) - counted as pending, refetched next run",
       "76 orders carry the __snowball attribute but no 'Referral - SS - *' tag (Snowball rejected/untracked them) - not counted as referrals",
       "rate for Snowball program '20 % Commision No Discou' inferred from its name (20%) - set SNOWBALL_PROGRAM_RATES to pin it"
     ]
