@@ -69,6 +69,16 @@ Manage DNS settings, hoặc nơi mua domain). Không sửa bản ghi `cattasauru
 * Số liệu trên trang là số lúc tải; nút **↻ Cập nhật** (góc dưới phải) hoặc tải lại trang để lấy số mới.
   Mở lại tab/app sau 15 phút thì trang tự tải lại.
 
+## Tab KPI Marketing (V12.31)
+
+* `public/mktkpi.js` viết tay, **không** do `build_site.py` sinh ra. Khi build lại từ template phải giữ các móc nối ghi `V12.31`
+  trong `pnl.js` (KPI_API, ALL_VIEWS, renderAll, renderSubCtl, renderPageHead), `pnl.html` (nút, `viewMktkpi`, nguồn `meta_kpi`, thẻ script)
+  và `sw.js` (PRECACHE).
+* Số Meta theo tag CS- / ED- / DS-: `data/meta_kpi_monthly.json`, do `fetch_meta_ads.py` ghi khoảng 3 giờ một lần.
+* Số nhập tay (NPS, concept, insight, SLA…) nằm trong KV, khóa `mktkpi:<YYYY-MM>`, không bao giờ ghi vào repo này.
+* Quyền: `mktkpi` xem, `mktkpi_edit` nhập số; quản trị viên có sẵn cả hai.
+* Kế hoạch doanh thu Quý 3, Quý 4 khi ban hành: thêm tháng vào `PLAN` đầu file `mktkpi.js`.
+
 ## Bảo mật — nói thẳng
 
 * Mật khẩu chỉ bảo vệ **trang dashboard**. Các file JSON số liệu nằm trong repo GitHub **public**

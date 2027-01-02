@@ -57,6 +57,7 @@ Output shape (per day, all money in the ad account currency):
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -797,6 +798,104 @@ def fetch_ad_objects(token, account_ids, ids):
     return out
 
 
+# ------------------------------------------- 2.8: monthly totals per person tag -> data/meta_kpi_monthly.json (Marketing KPI tab)
+# Ads are named with CS-<name> (content strategist), ED-<name> (video editor), DS-<name> (designer). The KPI rules score each
+# tag per calendar month, so this keeps one total per tag and month from ALL ads with spend (before the small ones are
+# folded). A month is rewritten while the ad-level window still covers it from its 1st day, then it stays as it was.
+KPI_PATH = os.environ.get("META_KPI_PATH", "data/meta_kpi_monthly.json")
+KPI_TAG_RE = re.compile(r"(?<![A-Za-z])(CS|ED|DS)-([A-Za-z]+)", re.I)
+KPI_CREATOR_RE = re.compile(r"partnership|whitelist", re.I)
+
+
+def kpi_tags(name):
+    return sorted({f"{k.upper()}-{v}" for k, v in KPI_TAG_RE.findall(name or "")})
+
+
+def kpi_month(ads, month, watch=None):
+    """Totals of one calendar month. watch = {ad_id: (seconds x plays, plays)} or None when Meta's watch time was not read."""
+    blank = lambda: {"spend": 0.0, "impr": 0, "purchases": 0, "value": 0.0, "v3": 0, "v_impr": 0, "w_s": 0.0, "w_n": 0, "ads": 0, "new": set()}
+    tags, total, creator, names, untagged = {}, blank(), blank(), {}, []
+    for aid, a in ads.items():
+        t = [0.0] * len(CREATIVE_FIELDS)
+        for d, v in a.get("d", {}).items():
+            if d[:7] == month:
+                t = [x + y for x, y in zip(t, v)]
+        if t[0] <= 0.005:
+            continue
+        nm = a.get("n") or ""
+        tg, video = kpi_tags(nm), t[5] > 0
+        is_creator = bool(KPI_CREATOR_RE.search(nm))
+        kinds = {x[:2] for x in tg}
+        for b in [total] + ([creator] if is_creator else []) + [tags.setdefault(x, blank()) for x in tg]:
+            b["spend"] += t[0]; b["impr"] += t[1]; b["purchases"] += t[3]; b["value"] += t[4]; b["v3"] += t[5]; b["ads"] += 1
+            if video:
+                b["v_impr"] += t[1]
+            if watch and aid in watch:
+                b["w_s"] += watch[aid][0]; b["w_n"] += watch[aid][1]
+            if (a.get("ct") or "")[:7] == month:
+                b["new"].add(("v:" if "ED" in kinds else "i:" if "DS" in kinds else "o:") + nm.strip().lower())
+        if video:
+            g = names.setdefault(nm.strip(), {"n": nm.strip(), "spend": 0.0, "value": 0.0, "creator": is_creator, "tags": tg})
+            g["spend"] += t[0]; g["value"] += t[4]
+        if "CS" not in kinds or not (kinds & {"ED", "DS"}):
+            untagged.append({"n": nm, "cn": a.get("cn"), "spend": round(t[0], 2), "miss": [k for k, ok in (("CS", "CS" in kinds), ("ED/DS", bool(kinds & {"ED", "DS"}))) if not ok]})
+    def fin(b):
+        n = b.pop("new")
+        b["new_video"], b["new_image"] = sum(x[0] == "v" for x in n), sum(x[0] == "i" for x in n)
+        return {k: round(v, 2) if isinstance(v, float) and k in ("spend", "value", "w_s") else int(v) for k, v in b.items()}
+    top = sorted(names.values(), key=lambda x: -x["spend"])[:5]
+    untagged.sort(key=lambda x: -x["spend"])
+    return {"tags": {k: fin(v) for k, v in sorted(tags.items())}, "total": fin(total), "creator": fin(creator),
+            "top5": [dict(x, spend=round(x["spend"], 2), value=round(x["value"], 2)) for x in top],
+            "untagged": {"ads": len(untagged), "spend": round(sum(x["spend"] for x in untagged), 2),
+                         "no_cs": round(sum(x["spend"] for x in untagged if "CS" in x["miss"]), 2), "top": untagged[:20]}}
+
+
+def fetch_watch(token, account_ids, since, until):
+    """{ad_id: (avg seconds x plays, plays)} over one range - Meta's 'video average play time' weighted by plays."""
+    out = {}
+    for account_id in account_ids:
+        for r in _insights_async(account_id, {"access_token": token, "level": "ad", "limit": 500, "time_range": json.dumps({"since": since, "until": until}),
+                                              "fields": "ad_id,video_avg_time_watched_actions,video_play_actions",
+                                              "filtering": json.dumps([{"field": "spend", "operator": "GREATER_THAN", "value": 0}])}):
+            _, sec = pick_action(r.get("video_avg_time_watched_actions"), ["video_view"])
+            _, n = pick_action(r.get("video_play_actions"), ["video_view"])
+            if r.get("ad_id") and n > 0 and sec > 0:
+                out[r["ad_id"]] = (sec * n, n)
+    return out
+
+
+def write_kpi_monthly(ads, since, today, watch_of=None):
+    """watch_of(first_day, last_day) -> fetch_watch result; a failure there only leaves the watch time of the last good run."""
+    try:
+        with open(KPI_PATH) as f:
+            months = json.load(f).get("months") or {}
+    except FileNotFoundError:
+        months = {}
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for m in sorted({since[:7], today[:7]} | {d[:7] for a in ads.values() for d in a.get("d", {})}):
+        if since > m + "-01":
+            continue   # the window no longer holds the whole month: keep what was stored
+        nxt = (datetime.strptime(m + "-28", "%Y-%m-%d") + timedelta(days=4)).replace(day=1)
+        last = min((nxt - timedelta(days=1)).strftime("%Y-%m-%d"), today)
+        watch = None
+        if watch_of:
+            try:
+                watch = watch_of(m + "-01", last)
+            except (Exception, SystemExit) as e:  # noqa: BLE001
+                log(f"watch time of {m} skipped: {str(e)[:150]}")
+        row, old = kpi_month(ads, m, watch), months.get(m) or {}
+        row.update({"through": last, "updated_at": now, "watch_at": now if watch else old.get("watch_at")})
+        if not watch and old.get("watch_at"):
+            for k, v in row["tags"].items():
+                o = (old.get("tags") or {}).get(k) or {}
+                v["w_s"], v["w_n"] = o.get("w_s", 0), o.get("w_n", 0)
+        months[m] = row
+    with open(KPI_PATH, "w") as f:
+        json.dump({"schema": 1, "source": "meta_marketing_api", "generated_at": now, "timezone": REPORT_TIMEZONE, "months": months}, f, separators=(",", ":"), sort_keys=True, ensure_ascii=False)
+    log(f"Wrote {KPI_PATH}: {', '.join(sorted(months))}")
+
+
 def write_creatives(token, account_ids, now_local, currency):
     _CRE_DEADLINE[0] = time.time() + CREATIVE_BUDGET_S
     today = now_local.strftime("%Y-%m-%d")
@@ -806,6 +905,7 @@ def write_creatives(token, account_ids, now_local, currency):
     for account_id in account_ids:
         rows += fetch_ad_daily(token, account_id, since, today, ads)
     spend_of = {k: sum(d[0] for d in v.get("d", {}).values()) for k, v in ads.items()}
+    all_ads = ads   # 2.8: the KPI totals count every ad, also the small ones folded below
     ranked = sorted((k for k in ads if spend_of[k] > 0.005), key=lambda k: -spend_of[k])
     keep_set = set([k for k in ranked if spend_of[k] >= CREATIVE_MIN_SPEND][:CREATIVE_MAX_ADS])
     other = {"n": 0, "spend": 0.0, "d": {}}
@@ -842,10 +942,15 @@ def write_creatives(token, account_ids, now_local, currency):
            "windows": {k: {"start": a, "end": b} for k, (a, b) in windows.items()}, "fields": CREATIVE_FIELDS,
            "attribution": ATTRIBUTION or "account default", "ads": dict(sorted(ads.items())), "other": other,
            "min_spend": CREATIVE_MIN_SPEND,
-           "meta": {"script_version": "2.7.4", "rows": rows, "ads": len(ads)}}
+           "meta": {"script_version": "2.8", "rows": rows, "ads": len(ads)}}
     with open(CREATIVES_PATH, "w") as f:
         json.dump(out, f, separators=(",", ":"), sort_keys=True)
     log(f"Wrote {CREATIVES_PATH}: {len(ads)} ads kept (+{other['n']} small ads folded, ${other['spend']:.0f}), {rows} ad-day rows ({since}..{today}).")
+    try:   # 2.8: never blocks the two files above
+        _CRE_DEADLINE[0] = time.time() + 180
+        write_kpi_monthly(all_ads, since, today, lambda a, b: fetch_watch(token, account_ids, a, b))
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        log(f"{KPI_PATH} skipped: {str(e)[:200]}")
 
 
 def main():

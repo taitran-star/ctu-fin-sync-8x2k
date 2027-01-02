@@ -40,9 +40,9 @@ const EPOCH_KEY = 'meta:session_epoch';   // ms; sessions issued before it are r
 const EPOCH_CACHE_MS = 30 * 1000;         // per-isolate cache of the epoch (KV itself can lag up to ~60 s)
 
 // Pages a user can be given. The first eight are tabs of /pnl, 'sns' is the /sns page.
-const VIEWS = ['exec', 'sales', 'marketing', 'pnl', 'inventory', 'opex', 'cs', 'reports', 'data', 'sns'];   // 'reports' = V12.8 Reports tab; 'cs' = V12.11 Customer service tab
+const VIEWS = ['exec', 'sales', 'marketing', 'mktkpi', 'mktkpi_edit', 'pnl', 'inventory', 'opex', 'cs', 'reports', 'data', 'sns'];   // 'reports' = V12.8 Reports tab; 'cs' = V12.11 Customer service tab; 'mktkpi' = V12.31 Marketing KPI tab, 'mktkpi_edit' = may also type the hand-entered KPI figures there
 const VIEW_LABELS = {
-  exec: 'Tổng quan (Điều hành)', sales: 'Bán hàng & khách hàng', marketing: 'Marketing', pnl: 'P&L (lãi lỗ đầy đủ)',
+  exec: 'Tổng quan (Điều hành)', sales: 'Bán hàng & khách hàng', marketing: 'Marketing', mktkpi: 'KPI Marketing (điểm của cả phòng và từng người; đọc toàn bộ số liệu)', mktkpi_edit: 'KPI Marketing: được nhập phần làm tay (NPS, concept, insight…)', pnl: 'P&L (lãi lỗ đầy đủ)',
   inventory: 'Sản phẩm & tồn kho', opex: 'Tài chính (CFO): P&L tháng, OpEx, vốn lưu động, tiền mặt', cs: 'Chăm sóc khách hàng (ticket Re:amaze, tốc độ, CSAT, hoàn / huỷ, đơn chưa gửi)', reports: 'Báo cáo (bảng số, tải CSV)', data: 'Dữ liệu (sức khoẻ nguồn)', sns: 'Amazon Subscribe & Save (/sns)',
 };
 
@@ -69,6 +69,7 @@ const REPO_FILES = new Set([
   'shopify_payouts.json',        // V12.24: sao kê Shopify Payments theo ngày — phí thực tế (gồm Shop Pay Installments, chargeback)
   'amazon_settlements.json',     // V12.24.2: kỳ thanh toán Amazon + trạng thái chuyển tiền — tiền đang nằm ở Amazon (thẻ Phải trả)
   'nonrevenue_shipments.json',   // V12.24: hàng gửi không doanh thu (influencer, chiến dịch, gửi lại) theo ngày/SKU — giá vốn vào marketing
+  'meta_kpi_monthly.json',       // V12.31: Meta theo tag CS- / ED- / DS- từng tháng (fetch_meta_ads.py) — tab KPI Marketing
   'data_audit.json',             // V12.25: kết quả máy kiểm dữ liệu (tools/data_audit.py, 30 phút/lần) — thẻ "Kiểm tra dữ liệu" ở tab Dữ liệu
 ]);
 const STATIC_FILES = new Set(['shipmonk_invoices.json', 'shipmonk_storage_daily.json', 'klaviyo_invoices.json']);   // in public/ (read by Claude's browser); amazon_ads.json now comes from the repo (sellerboard_ads.yml)
@@ -76,6 +77,7 @@ const ALL_FILES = new Set([...REPO_FILES, ...STATIC_FILES]);
 // Which /data files each page needs. Pages that show the full P&L (exec, pnl, opex, data) need every source; the
 // others get the sources their own cards read. A user's files = the union over their pages.
 const VIEW_FILES = {
+  mktkpi: '*', mktkpi_edit: [],   // V12.31: revenue, marketing cost ratio and Amazon margin are the P&L's own figures
   exec: '*', pnl: '*', opex: '*', data: '*', reports: '*',   // Reports = the full P&L by month/day/channel/SKU
   sales: ['shopify_pnl.json', 'amazon_pnl.json', 'walmart.json', 'tiktok_shop.json', 'loop_subscriptions.json', 'paypal.json', 'klaviyo.json', 'meta_ads.json', 'google_ads.json', 'targets_monthly.json', 'products.json'],
   marketing: ['meta_ads.json', 'google_ads.json', 'applovin.json', 'tiktok_ads.json', 'amazon_ads.json', 'amazon_dsp.json', 'klaviyo.json', 'klaviyo_invoices.json', 'shopify_pnl.json', 'amazon_pnl.json', 'targets_monthly.json', 'products.json', 'slash_pnl.json', 'meta_creatives.json', 'shopify_promos.json', 'shopify_ltv.json', 'amazon_ads_api.json'],
@@ -359,7 +361,11 @@ function ownerIdentity() {
   return { kind: 'owner', email: '', name: 'Chủ dashboard (mật khẩu chung)', admin: true, views: VIEWS.slice(), files: new Set(ALL_FILES) };
 }
 function userIdentity(u) {
-  const views = (u.views || []).filter((v) => VIEWS.includes(v));
+  // V12.31: admins always have the Marketing KPI page (and may type in it); the right to type implies the page itself
+  const has = new Set((u.views || []).filter((v) => VIEWS.includes(v)));
+  if (u.admin) has.add('mktkpi_edit');
+  if (has.has('mktkpi_edit')) has.add('mktkpi');
+  const views = VIEWS.filter((v) => has.has(v));
   return { kind: 'user', email: u.email, name: u.name || u.email, admin: !!u.admin, views, files: new Set(filesFor(views)) };
 }
 function publicMe(me) {
@@ -538,6 +544,7 @@ async function handleApi(path, request, env, url, me) {
   if (request.headers.get('X-Requested-With') !== 'ctu') return json({ error: 'bad request' }, 400);
   if (path === '/api/me') return json({ me: publicMe(me), users_enabled: !!kv(env), mail_enabled: mailEnabled(env) }, 200);
   if (path === '/api/cash') return cashRead(env, me);   // V12.10
+  if (path === '/api/mktkpi') return mktKpi(request, env, url, me);   // V12.31
   if (!me.admin) return json({ error: 'forbidden' }, 403);
   if (path === '/api/sessions/revoke') {
     if (request.method !== 'POST') return json({ error: 'method' }, 405);
@@ -749,6 +756,48 @@ async function cashWrite(request, env) {
   return json({ ok: true, as_of: asOf, accounts: accounts.length, history: history.length }, 200);
 }
 
+// ---------- V12.31: Marketing KPI - the figures people enter by hand (private, KV key mktkpi:<YYYY-MM>) ----------
+// NPS, approved concepts, tested insights, SLA... have no API, so they are typed on the KPI page. They are personal
+// performance data: kept in KV only, never in the public repo. Every change keeps who / when / old -> new value.
+// GET ?months=2027-01,2027-02 (view mktkpi) -> {months: {ym: {values: {id: {v, by, at}}, log: [...]}}, can_edit}
+// PUT {month, changes: {id: number | null}} (mktkpi_edit or admin). null clears a value.
+const KPI_ID = /^[a-z]{2,10}\.[a-z0-9_]{2,24}$/;
+const KPI_MONTH = /^20\d{2}-(0[1-9]|1[0-2])$/;
+async function mktKpi(request, env, url, me) {
+  if (request.headers.get('X-Requested-With') !== 'ctu') return json({ error: 'bad request' }, 400);
+  if (!me.views.includes('mktkpi')) return json({ error: 'forbidden' }, 403);
+  const store = kv(env), canEdit = me.views.includes('mktkpi_edit');
+  if (!store) return json({ error: 'no KV' }, 503);
+  if (request.method === 'GET') {
+    const list = [...new Set((url.searchParams.get('months') || '').split(','))].filter((m) => KPI_MONTH.test(m)).slice(0, 12), months = {};
+    try { await Promise.all(list.map(async (m) => { months[m] = (await store.get('mktkpi:' + m, 'json')) || { values: {}, log: [] }; })); }
+    catch (e) { return json({ error: 'store' }, 503); }   // never answer "empty" when the store could not be read
+    return json({ months, can_edit: canEdit }, 200);
+  }
+  if (request.method !== 'PUT') return json({ error: 'method' }, 405);
+  if (!canEdit) return json({ error: 'forbidden' }, 403);
+  let body = {};
+  try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+  const month = String((body && body.month) || ''), changes = (body && body.changes) || {}, ids = Object.keys(changes);
+  if (!KPI_MONTH.test(month) || !ids.length || ids.length > 60) return json({ error: 'bad request' }, 400);
+  for (const id of ids) {
+    const v = changes[id];
+    if (!KPI_ID.test(id) || !(v === null || (typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1e8))) return json({ error: 'bad value', id }, 400);
+  }
+  let doc;
+  try { doc = (await store.get('mktkpi:' + month, 'json')) || { values: {}, log: [] }; } catch (e) { return json({ error: 'store' }, 503); }   // no write on top of an unread record
+  const at = new Date().toISOString(), by = me.name || me.email || 'owner';
+  for (const id of ids) {
+    const old = doc.values[id] ? doc.values[id].v : null, v = changes[id];
+    if (old === v) continue;
+    if (v === null) delete doc.values[id]; else doc.values[id] = { v, by, at };
+    doc.log.push({ at, by, id, from: old, to: v });
+  }
+  doc.log = doc.log.slice(-500);
+  await store.put('mktkpi:' + month, JSON.stringify(doc));
+  return json({ ok: true, month, doc }, 200);
+}
+
 // ---------- invite e-mail (optional) ----------
 // Provider = whichever secret exists: RESEND_API_KEY (https://resend.com, domain verified in DNS) or BREVO_API_KEY
 // (https://brevo.com, sender verified). MAIL_FROM = 'Name <address>' (default dashboard@cattasaurus.com). No key -> the admin
@@ -920,7 +969,7 @@ function setupPage() {
 // ---------- /users — admin page (server shell + fetches /api/users) ----------
 // Same look as the dashboard: Pine top bar, page on the light/dark surface, one invite card and one list.
 // Editing happens inline under a row; destructive buttons ask for a second click instead of a native dialog.
-const VIEW_SHORT = { exec: 'Tổng quan', sales: 'Bán hàng', marketing: 'Marketing', pnl: 'P&L', inventory: 'Tồn kho', opex: 'Tài chính', cs: 'CSKH', reports: 'Báo cáo', data: 'Dữ liệu', sns: 'S&S' };
+const VIEW_SHORT = { exec: 'Tổng quan', sales: 'Bán hàng', marketing: 'Marketing', mktkpi: 'KPI MKT', mktkpi_edit: 'KPI MKT: nhập', pnl: 'P&L', inventory: 'Tồn kho', opex: 'Tài chính', cs: 'CSKH', reports: 'Báo cáo', data: 'Dữ liệu', sns: 'S&S' };
 
 const USERS_CSS = `
   :root{--a-pine:#05372E;--a-pistachio:#C9E595;--a-page:#f4f6f0;--a-card:#ffffff;--a-card-2:#f5f8ee;--a-ink:#05372E;--a-ink-2:#33544a;--a-ink-3:#6c857a;--a-line:rgba(5,55,46,.10);--a-line-2:rgba(5,55,46,.22);--a-accent:#285D18;--a-solid:#05372E;--a-solid-ink:#C9E595;--a-chip-on:#eaf2da;--a-good:#3f8a1e;--a-warn:#c28a00;--a-bad:#b3261e;--a-focus:#285D18;--a-shadow:0 1px 2px rgba(5,55,46,.05),0 8px 24px rgba(5,55,46,.05);}
