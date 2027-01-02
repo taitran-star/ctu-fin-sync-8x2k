@@ -873,13 +873,13 @@ def write_kpi_monthly(ads, since, today, watch_of=None):
     except FileNotFoundError:
         months = {}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    for m in sorted({since[:7], today[:7]} | {d[:7] for a in ads.values() for d in a.get("d", {})}):
+    for m in sorted({since[:7], today[:7]} | {d[:7] for a in ads.values() for d in a.get("d", {})}, reverse=True):   # the running month first: it must not wait behind last month
         if since > m + "-01":
             continue   # the window no longer holds the whole month: keep what was stored
         nxt = (datetime.strptime(m + "-28", "%Y-%m-%d") + timedelta(days=4)).replace(day=1)
         last = min((nxt - timedelta(days=1)).strftime("%Y-%m-%d"), today)
-        watch = None
-        if watch_of:
+        watch, seen = None, (months.get(m) or {}).get("watch_at") or ""
+        if watch_of and (m == today[:7] or seen < (datetime.now(timezone.utc) - timedelta(hours=20)).strftime("%Y-%m-%dT%H:%M:%SZ")):   # last month: once a day
             try:
                 watch = watch_of(m + "-01", last)
             except (Exception, SystemExit) as e:  # noqa: BLE001
@@ -947,6 +947,8 @@ def write_creatives(token, account_ids, now_local, currency):
         json.dump(out, f, separators=(",", ":"), sort_keys=True)
     log(f"Wrote {CREATIVES_PATH}: {len(ads)} ads kept (+{other['n']} small ads folded, ${other['spend']:.0f}), {rows} ad-day rows ({since}..{today}).")
     try:   # 2.8: never blocks the two files above
+        import signal
+        signal.alarm(200)   # its own time limit: the ad-level pass above may have used up most of the first one
         _CRE_DEADLINE[0] = time.time() + 180
         write_kpi_monthly(all_ads, since, today, lambda a, b: fetch_watch(token, account_ids, a, b))
     except (Exception, SystemExit) as e:  # noqa: BLE001
