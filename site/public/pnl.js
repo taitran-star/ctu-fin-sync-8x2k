@@ -1,4 +1,4 @@
-// Cattasaurus P&L dashboard — built from the template by build_site.py (build 73b64f7ab1).
+// Cattasaurus P&L dashboard — built from the template by build_site.py (build 7a770d59b3).
 // Data arrives in window.__LIVE (see the loader in index.html); do not edit by hand, rebuild instead.
 
   // Brand icon set: 24px grid, 2px round strokes with a 16% tint fill (the mascot's line style); colour = currentColor.
@@ -1624,6 +1624,7 @@
   document.addEventListener('click', ()=>{ document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open')); });
   function renderSubCtl(){
     renderFilterBar();
+    { const own = currentView==='mktkpi'; ['filterBar','shopPicker','modeSeg','subCtl'].forEach(id=>{ const e = document.getElementById(id); if(e) e.style.display = own ? 'none' : ''; }); if(own){ const b = document.getElementById('chBanner'); if(b) b.hidden = true; return; } }   // V12.31: the KPI page has its own month picker and never follows the filters
     const el = document.getElementById('subCtl');
     const seg = document.getElementById('modeSeg'), sp = document.getElementById('shopPicker');
     if(!onPnl()){ if(seg) seg.hidden = true; el.hidden = true; if(sp){ sp.hidden = false; renderShopPicker(); } return; }
@@ -6481,15 +6482,35 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
     const genAt = rzOk && RZ.generated_at ? `<div class="note" style="text-align:right;">${tv('Re:amaze data as of ', 'Số Re:amaze lúc ')}${String(RZ.generated_at).replace('T',' ').slice(0,16)} UTC</div>` : '';
     root.innerHTML = setupH + kpiH + actCard + `<div class="mk-two">${reasonCard}${satCard}</div>` + speedCard + `<div class="mk-two">${refCard}${shipCard}</div>` + genAt;
   }
+  // V12.31: what the Marketing KPI page (mktkpi.js) reads. Every figure is the P&L's own aggregate over ALL channels,
+  // markets and products, so the KPI page can never disagree with the P&L / Marketing tabs.
+  function kpiUnfiltered(fn){
+    const keep = {...CH_MASK}, kf = {market: FILTER.market, product: FILTER.product};
+    CH_KEYS.forEach(k=>{ CH_MASK[k] = true; }); FILTER.market = 'all'; FILTER.product = 'all'; _maskVer++;
+    try { return fn(); } finally { CH_KEYS.forEach(k=>{ CH_MASK[k] = keep[k]; }); Object.assign(FILTER, kf); _maskVer++; }
+  }
+  const KPI_API = {
+    tv, money, me: () => window.__ME || null, meta: () => window.__LIVE && window.__LIVE.meta_kpi || null,
+    loadedAt: () => window.__LOADED_AT || 0, today: () => days[days.length-1].iso, dayShare: () => elapsedShareOfDay('America/Los_Angeles'),
+    months: () => MONTHS.slice(),
+    sum(from, to){ const rows = rowsBetween(from, to); if(!rows) return null; return kpiUnfiltered(()=>{
+      const a = aggregate(rows), ce = channelEcon(a), sl = mkSlash(rows[0].iso, rows[rows.length-1].iso), kl = klaviyoAggregate(rows);
+      const pend = {}; AD_KEYS.forEach(k=>{ const l = adLastDay(k); if(l && l < rows[rows.length-1].iso) pend[k] = l; });
+      return {a, ce, sl, kl, from: rows[0].iso, to: rows[rows.length-1].iso, days: rows.length, pend, amzAds: a.amazonAdsConsoleSpend>0 ? a.amazonAdsConsoleSpend : a.ads.amazonads, dsp: (a.mktDsp||0)+(a.dspLive||0)}; }); },
+  };
+  Object.assign(L.en, {'nav.mktkpi':'Marketing KPI', 'page.mktkpi':'Marketing KPI 2027'});
+  Object.assign(L.vi, {'nav.mktkpi':'KPI Marketing', 'page.mktkpi':'KPI Marketing 2027'});
   function renderAll(){
     applySourceAges();   // V10: source "age" lines in the active language
     renderSubCtl(); renderKpis(); renderTrend(); renderStatement(); renderChannelCosts(); renderBreakeven(); renderRoas(); renderAttribution(); renderKlaviyo(); renderLoopSubscriptions(); renderTax(); renderSources(); renderOpexTable(); renderGaps(); renderAmazonGaps(); renderShipmonk(); renderShopifyRecon(); renderSnowball(); renderMetaCampaigns(); renderGoogleCampaigns();
     renderExec(); renderRev(); renderChannels(); renderProductLines(); renderInventory(); renderShipmonkInventory(); renderOpexPage(); renderUnitEconomics(); renderSensitivity(); renderFunnel(); renderReturnsBySku(); renderProductPnl(); renderLots(); renderFindings(); renderReports(); renderMarketingHub(); renderFinance(); renderCs(); renderPageHead();
+    if(currentView==='mktkpi' && window.MKTKPI) window.MKTKPI.render(KPI_API);   // V12.31
     if(_bannerPaint) _bannerPaint();
   }
   function renderPageHead(){
     const h = document.getElementById('pageTitle'); if(h) h.textContent = tx('page.'+currentView);
     const c = document.getElementById('pageCtx'); if(!c) return;
+    { const own = currentView==='mktkpi'; if(c.parentElement) c.parentElement.style.display = own ? 'none' : ''; if(own) return; }   // V12.31: the period line belongs to the other pages
     const parts = [];
     if(maskPartial()) parts.push(maskLabel());
     if(!onPnl() && EXEC_STATE.cmp!=='none') parts.push(tx('ctx.vs', {cmp: EXEC_STATE.cmp==='year' ? tx('u.lastYear') : likeLabel()}));   // V12.6: + last year
@@ -6501,7 +6522,7 @@ ${tv('Click to show / hide', 'Bấm để ẩn / hiện')}"><span class="sw" sty
   // view list follows the same rule so a saved or typed view outside the list falls back to the first allowed page.
   const ME = window.__ME || null;
   const canView = v => !ME || !Array.isArray(ME.views) || ME.views.includes(v);
-  const ALL_VIEWS = ['exec','sales','marketing','pnl','inventory','opex','cs','reports','data'];   // V12.11: + cs (Customer service)   // V12.8: + reports
+  const ALL_VIEWS = ['exec','sales','marketing','mktkpi','pnl','inventory','opex','cs','reports','data'];   // V12.31: + mktkpi (Marketing KPI, mktkpi.js)   // V12.11: + cs (Customer service)   // V12.8: + reports
   const VIEWS = ALL_VIEWS.filter(canView);
   let booted = false;
   function showView(view){
